@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://3c1ygj0ntsmr"]
+
+[ext_resource type="Script" uid="uid://bahojdc6b1gt1" path="res://scripts/pressure_plate.gd" id="1_djmga"]
+[ext_resource type="Texture2D" uid="uid://0kkotoa6edvd" path="res://art/chp1/puzzle_objects/pressure_plate_off.png" id="2_ec6ob"]
+[ext_resource type="Texture2D" uid="uid://bvycewlam04m1" path="res://art/chp1/puzzle_objects/pressure_plate_on.png" id="3_lhvrj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ecm4"]
+size = Vector2(8, 8)
+
+[node name="PressurePlate" type="Area2D" unique_id=1710476748]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_djmga")
+tex_off = ExtResource("2_ec6ob")
+tex_on = ExtResource("3_lhvrj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=715755950]
+texture = ExtResource("2_ec6ob")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=97373839]
+shape = SubResource("RectangleShape2D_5ecm4")

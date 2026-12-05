@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://c18312xgknnpr"]
+
+[ext_resource type="Script" uid="uid://cnvfrjerdt01l" path="res://door.gd" id="1_v1oua"]
+[ext_resource type="Texture2D" uid="uid://cfsbshduicnce" path="res://art/chp1/lab_tiles/door_locked.png" id="2_ptf7r"]
+[ext_resource type="Texture2D" uid="uid://co8doa4jd48x1" path="res://art/chp1/lab_tiles/door_open.png" id="3_24eas"]
+[ext_resource type="Texture2D" uid="uid://btbc8khnjmiff" path="res://art/chp1/extras_ch1/door_opening_1.png" id="4_xg3tq"]
+[ext_resource type="Texture2D" uid="uid://c4lmq8y65bcn" path="res://art/chp1/extras_ch1/door_opening_2.png" id="5_quvdd"]
+[ext_resource type="Texture2D" uid="uid://n8bqjk5yiljb" path="res://art/chp1/extras_ch1/door_opening_3.png" id="6_ejk4w"]
+[ext_resource type="Texture2D" uid="uid://b7jhfdrpyqkpq" path="res://art/chp1/lab_tiles/door_unlocked.png" id="7_vqe75"]
+[ext_resource type="Script" uid="uid://claww4uwbbigf" path="res://scripts/interactable.gd" id="8_6nm82"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_44w1s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ptf7r")
+}],
+"loop": 1,
+"name": &"locked",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_24eas")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_xg3tq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_quvdd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ejk4w")
+}],
+"loop": 0,
+"name": &"opening",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_vqe75")
+}],
+"loop": 1,
+"name": &"unlocked",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ecm4"]
+size = Vector2(32, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44w1s"]
+size = Vector2(40, 40)
+
+[node name="Door" type="StaticBody2D" unique_id=1188830662]
+collision_mask = 0
+script = ExtResource("1_v1oua")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=90713754]
+sprite_frames = SubResource("SpriteFrames_44w1s")
+animation = &"open"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1164200120]
+position = Vector2(0, 18)
+shape = SubResource("RectangleShape2D_5ecm4")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=1382208395]
+script = ExtResource("8_6nm82")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1395526596]
+position = Vector2(0, 44)
+shape = SubResource("RectangleShape2D_44w1s")

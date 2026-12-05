@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://omgcou8dry1r"]
+
+[ext_resource type="Script" uid="uid://05a31g02rayt" path="res://terminal.gd" id="1_i03jj"]
+[ext_resource type="Texture2D" uid="uid://cfyna6klrr7a2" path="res://art/chp1/story_objects/terminal_off.png" id="2_icv5u"]
+[ext_resource type="Texture2D" uid="uid://cnwigs5oonscw" path="res://art/chp1/story_objects/terminal_insert_device.png" id="3_omadn"]
+[ext_resource type="Texture2D" uid="uid://gd81p51hlw3n" path="res://art/chp1/story_objects/terminal_verifying.png" id="4_17afq"]
+[ext_resource type="Texture2D" uid="uid://d23lwu84bnto5" path="res://art/chp1/story_objects/terminal_granted.png" id="5_luixy"]
+[ext_resource type="Script" uid="uid://claww4uwbbigf" path="res://scripts/interactable.gd" id="6_a3cu2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ecm4"]
+size = Vector2(40, 40)
+
+[node name="Terminal" type="Node2D" unique_id=876596700]
+script = ExtResource("1_i03jj")
+tex_off = ExtResource("2_icv5u")
+tex_insert = ExtResource("3_omadn")
+tex_verifying = ExtResource("4_17afq")
+tex_granted = ExtResource("5_luixy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1127482089]
+texture = ExtResource("2_icv5u")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=815830988]
+script = ExtResource("6_a3cu2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=2032237361]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_5ecm4")

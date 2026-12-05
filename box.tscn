@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ctvwjv1lf0cfo"]
+
+[ext_resource type="Script" uid="uid://c62a47hp3sgpr" path="res://scripts/box.gd" id="1_oq5cr"]
+[ext_resource type="Texture2D" uid="uid://cs2ayrtde620h" path="res://art/chp1/puzzle_objects/box_crate.png" id="2_bqn3j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ecm4"]
+size = Vector2(30, 30)
+
+[node name="Box" type="CharacterBody2D" unique_id=1875800797 groups=["box"]]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_oq5cr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1918122729]
+texture = ExtResource("2_bqn3j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=578330914]
+shape = SubResource("RectangleShape2D_5ecm4")

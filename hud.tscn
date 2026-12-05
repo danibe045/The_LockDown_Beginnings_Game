@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://ds22s6q7jlm3q"]
+
+[ext_resource type="Script" uid="uid://cogxktubn3yn0" path="res://hud.gd" id="1_rftc2"]
+[ext_resource type="Texture2D" uid="uid://d31fh3tom7tuf" path="res://art/chp1/ui_assets/objective_panel_9slice.png" id="2_61f8s"]
+[ext_resource type="Texture2D" uid="uid://0g8avbjrknec" path="res://art/chp1/ui_assets/icon_objective.png" id="3_g10ll"]
+[ext_resource type="FontFile" uid="uid://64xwys1syued" path="res://fonts/Silkscreen/Silkscreen-Regular.ttf" id="4_g10ll"]
+[ext_resource type="Texture2D" uid="uid://b50mxv045rikj" path="res://art/chp1/ui_assets/dialog_box_9slice.png" id="4_gpiub"]
+[ext_resource type="Texture2D" uid="uid://ryo546buc8lg" path="res://art/chp1/ui_assets/name_tag_9slice.png" id="5_amv7k"]
+[ext_resource type="Texture2D" uid="uid://x31ybqi0p3hg" path="res://art/chp1/ui_assets/dialog_next_arrow_1.png" id="6_1fv7p"]
+[ext_resource type="Texture2D" uid="uid://btdlpqyaox0cf" path="res://art/chp1/ui_assets/popup_item_9slice.png" id="7_4u2vk"]
+[ext_resource type="FontFile" uid="uid://bksn5jccanwyv" path="res://fonts/Silkscreen/Silkscreen-Bold.ttf" id="7_gpiub"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1428411324]
+scale = Vector2(2, 2)
+transform = Transform2D(2, 0, 0, 2, 0, 0)
+script = ExtResource("1_rftc2")
+
+[node name="Objective" type="NinePatchRect" parent="." unique_id=1842767506]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 182.0
+offset_bottom = 40.0
+texture = ExtResource("2_61f8s")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="Marker" type="TextureRect" parent="Objective" unique_id=1729134962]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 42.0
+offset_bottom = 43.0
+texture = ExtResource("3_g10ll")
+
+[node name="Label" type="Label" parent="Objective" unique_id=647141531]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 6.0
+offset_right = 170.0
+offset_bottom = 29.0
+theme_override_constants/line_spacing = 1
+theme_override_fonts/font = ExtResource("4_g10ll")
+theme_override_font_sizes/font_size = 8
+autowrap_mode = 2
+
+[node name="Dialog" type="NinePatchRect" parent="." unique_id=1021403521]
+offset_left = 8.0
+offset_top = 196.0
+offset_right = 472.0
+offset_bottom = 262.0
+texture = ExtResource("4_gpiub")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="NameTag" type="NinePatchRect" parent="Dialog" unique_id=1851318727]
+layout_mode = 0
+offset_left = 12.0
+offset_top = -12.0
+offset_right = 84.0
+offset_bottom = 4.0
+texture = ExtResource("5_amv7k")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="Dialog/NameTag" unique_id=730973618]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 1.0
+offset_right = 68.0
+offset_bottom = 24.0
+theme_override_fonts/font = ExtResource("7_gpiub")
+theme_override_font_sizes/font_size = 8
+
+[node name="Text" type="Label" parent="Dialog" unique_id=1735597952]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 452.0
+offset_bottom = 56.0
+theme_override_fonts/font = ExtResource("4_g10ll")
+autowrap_mode = 2
+
+[node name="Arrow" type="TextureRect" parent="Dialog" unique_id=1336231777]
+layout_mode = 0
+offset_left = 446.0
+offset_top = 50.0
+offset_right = 458.0
+offset_bottom = 62.0
+texture = ExtResource("6_1fv7p")
+
+[node name="ItemPopup" type="NinePatchRect" parent="." unique_id=1908345529]
+offset_left = 300.0
+offset_top = 6.0
+offset_right = 472.0
+offset_bottom = 52.0
+texture = ExtResource("7_4u2vk")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Icon" type="TextureRect" parent="ItemPopup" unique_id=1317434587]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 45.0
+offset_bottom = 45.0
+
+[node name="Title" type="Label" parent="ItemPopup" unique_id=890941446]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 8.0
+offset_right = 166.0
+offset_bottom = 38.0
+theme_override_fonts/font = ExtResource("4_g10ll")
+theme_override_font_sizes/font_size = 8
+
+[node name="ItemName" type="Label" parent="ItemPopup" unique_id=367578462]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 24.0
+offset_right = 166.0
+offset_bottom = 47.0
+theme_override_fonts/font = ExtResource("7_gpiub")

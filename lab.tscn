@@ -1,0 +1,252 @@
+[gd_scene format=4 uid="uid://bbnvo1ytbnsjx"]
+
+[ext_resource type="TileSet" uid="uid://bylak78vm5c1t" path="res://art/chp1/lab_tiles/lab_tileset.tres" id="1_6kv01"]
+[ext_resource type="Script" uid="uid://ddiabj6deq77w" path="res://scripts/lab.gd" id="1_ildyr"]
+[ext_resource type="Texture2D" uid="uid://b20hth17w6n2o" path="res://art/chp1/ui_assets/light_soft_256.png" id="2_ga2br"]
+[ext_resource type="PackedScene" uid="uid://dqqmt112ikvvq" path="res://player.tscn" id="2_uw7jv"]
+[ext_resource type="PackedScene" uid="uid://3c1ygj0ntsmr" path="res://pressure_plate.tscn" id="3_ch2a6"]
+[ext_resource type="PackedScene" uid="uid://ch7sndjw4i1sp" path="res://art/chp1/lab_tiles/prop.tscn" id="3_svsek"]
+[ext_resource type="Texture2D" uid="uid://bjeconni5csdq" path="res://art/chp1/lab_props/workstation_desk_off.png" id="4_jx3gx"]
+[ext_resource type="Texture2D" uid="uid://c2v8stm1u07so" path="res://art/chp1/extras_ch1/big_table.png" id="5_l0k52"]
+[ext_resource type="Texture2D" uid="uid://d02a405g0humf" path="res://art/chp1/lab_props/chair_office.png" id="6_brn2n"]
+[ext_resource type="Texture2D" uid="uid://baf1i1lwbn8to" path="res://art/chp1/lab_props/cabinet_tall.png" id="7_kw2w1"]
+[ext_resource type="Texture2D" uid="uid://c1t0btidgggse" path="res://art/chp1/lab_props/shelf_parts.png" id="8_2vetv"]
+[ext_resource type="Texture2D" uid="uid://4yu621brwwe4" path="res://art/chp1/lab_props/cardboard_boxes.png" id="9_dd141"]
+[ext_resource type="Texture2D" uid="uid://dr8vr18xcvux4" path="res://art/chp1/lab_props/workstation_desk_on.png" id="9_rlft0"]
+[ext_resource type="Texture2D" uid="uid://et73ss6q2kax" path="res://art/chp1/extras_ch1/old_pc_tower.png" id="10_ildyr"]
+[ext_resource type="Texture2D" uid="uid://b8tkb1yw3bf2b" path="res://art/chp1/lab_props/trash_bin.png" id="11_41hp0"]
+[ext_resource type="Texture2D" uid="uid://yrd1kr6c2uj4" path="res://art/chp1/lab_props/bag_backpack.png" id="12_ch2a6"]
+[ext_resource type="Texture2D" uid="uid://j4y5hvf6qmcl" path="res://art/chp1/extras_ch1/decor_plant.png" id="13_0dtqj"]
+[ext_resource type="Texture2D" uid="uid://csq0ua58g8gng" path="res://art/chp1/lab_props/whiteboard.png" id="14_2vetv"]
+[ext_resource type="Texture2D" uid="uid://kfthqtm2vp52" path="res://art/chp1/extras_ch1/decor_poster_chip.png" id="15_dd141"]
+[ext_resource type="Texture2D" uid="uid://yqr6dn3jobky" path="res://art/chp1/extras_ch1/decor_poster_code.png" id="16_ildyr"]
+[ext_resource type="Texture2D" uid="uid://bpji52tudqd2s" path="res://art/chp1/extras_ch1/decor_clock_1247.png" id="17_41hp0"]
+[ext_resource type="Texture2D" uid="uid://d3koi23j4oqih" path="res://art/chp1/lab_props/cable_floor.png" id="18_ch2a6"]
+[ext_resource type="Texture2D" uid="uid://duhjow7ps6m0c" path="res://art/chp1/extras_ch1/wall_face_emergency_on.png" id="19_g5ql0"]
+[ext_resource type="PackedScene" uid="uid://ctvwjv1lf0cfo" path="res://box.tscn" id="21_0dtqj"]
+[ext_resource type="PackedScene" uid="uid://qhstrperf0y3" path="res://power_panel.tscn" id="22_evs4j"]
+[ext_resource type="PackedScene" uid="uid://c18312xgknnpr" path="res://door.tscn" id="26_sxeoe"]
+[ext_resource type="PackedScene" uid="uid://omgcou8dry1r" path="res://terminal.tscn" id="27_wpyio"]
+[ext_resource type="PackedScene" uid="uid://dpha8jgvrb0cl" path="res://flashdisk.tscn" id="28_mf1o5"]
+[ext_resource type="PackedScene" uid="uid://ds22s6q7jlm3q" path="res://hud.tscn" id="29_wpyio"]
+
+[node name="Lab" type="Node2D" unique_id=1735430097]
+script = ExtResource("1_ildyr")
+
+[node name="Lights" type="Node2D" parent="." unique_id=1683268578]
+
+[node name="EmergencyLights" type="Node2D" parent="Lights" unique_id=1123995651]
+
+[node name="RedLight1" type="PointLight2D" parent="Lights/EmergencyLights" unique_id=1131377240]
+position = Vector2(88, 60)
+color = Color(1.0039686, 0.23638609, 0.23638609, 1)
+texture = ExtResource("2_ga2br")
+texture_scale = 1.3
+
+[node name="RedLight2" type="PointLight2D" parent="Lights/EmergencyLights" unique_id=1170787507]
+position = Vector2(272, 60)
+color = Color(1, 0.23529412, 0.23529412, 1)
+texture = ExtResource("2_ga2br")
+texture_scale = 1.3
+
+[node name="MonitorLights" type="Node2D" parent="Lights" unique_id=1606224451]
+
+[node name="MonitorLight1" type="PointLight2D" parent="Lights/MonitorLights" unique_id=1656468547]
+position = Vector2(128, 104)
+color = Color(0.3529412, 0.8235294, 0.98039216, 1)
+energy = 0.7
+texture = ExtResource("2_ga2br")
+texture_scale = 0.9
+
+[node name="MonitorLight2" type="PointLight2D" parent="Lights/MonitorLights" unique_id=347169590]
+position = Vector2(256, 104)
+color = Color(0.3529412, 0.8235294, 0.98039216, 1)
+energy = 0.7
+texture = ExtResource("2_ga2br")
+texture_scale = 0.9
+
+[node name="FloorLayer" type="TileMapLayer" parent="." unique_id=380492740]
+z_index = -1
+tile_map_data = PackedByteArray("AAABAAIAAAABAAEAAAABAAMAAAAEAAAAAAABAAQAAAAEAAAAAAABAAUAAAAEAAAAAAABAAYAAAAEAAAAAAACAAIAAAADAAAAAAADAAIAAAADAAAAAAAEAAIAAAADAAAAAAAFAAIAAAADAAAAAAAGAAIAAAADAAAAAAAHAAIAAAADAAAAAAAIAAIAAAADAAAAAAAJAAIAAAADAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAABAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAACAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAACAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAABAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAACAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAABAAAAAAANAAIAAAACAAEAAAANAAMAAAAAAAEAAAANAAQAAAAAAAEAAAANAAUAAAAAAAEAAAANAAYAAAAAAAEAAAAKAAIAAAADAAAAAAALAAIAAAADAAAAAAAMAAIAAAADAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAMAAYAAAACAAAAAAALAAQAAAABAAAAAAAKAAUAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAALAAUAAAAAAAAAAAA=")
+tile_set = ExtResource("1_6kv01")
+
+[node name="WallLayer" type="TileMapLayer" parent="." unique_id=2066424789]
+tile_map_data = PackedByteArray("AAAAAAEAAAADAAEAAAABAAEAAAADAAEAAAACAAEAAAADAAEAAAADAAEAAAADAAEAAAAEAAEAAAADAAEAAAAFAAEAAAADAAEAAAAGAAEAAAADAAEAAAAHAAEAAAADAAEAAAAIAAEAAAADAAEAAAAKAAEAAAADAAEAAAAAAAAAAAACAAMAAAABAAAAAAACAAMAAAACAAAAAAACAAMAAAADAAAAAAACAAMAAAAEAAAAAAACAAMAAAAFAAAAAAACAAMAAAAGAAAAAAACAAMAAAAHAAAAAAACAAMAAAAIAAAAAAACAAMAAAAKAAAAAAACAAMAAAAAAAIAAAAAAAMAAAAAAAMAAAAAAAMAAAAAAAQAAAAAAAMAAAAAAAUAAAAAAAMAAAAAAAYAAAAAAAMAAAAAAAcAAAADAAMAAAABAAcAAAABAAMAAAACAAcAAAABAAMAAAADAAcAAAABAAMAAAAEAAcAAAABAAMAAAAFAAcAAAABAAMAAAAGAAcAAAABAAMAAAAHAAcAAAABAAMAAAAIAAcAAAABAAMAAAAJAAcAAAABAAMAAAAKAAcAAAABAAMAAAAOAAAAAAACAAMAAAAOAAEAAAADAAEAAAAOAAIAAAAEAAIAAAAOAAMAAAAEAAIAAAAOAAQAAAAEAAIAAAAOAAUAAAAEAAIAAAAOAAYAAAAEAAIAAAAOAAcAAAACAAMAAAALAAAAAAACAAMAAAAMAAAAAAACAAMAAAANAAAAAAACAAMAAAALAAcAAAABAAMAAAAMAAcAAAABAAMAAAANAAcAAAABAAMAAAANAAEAAAADAAEAAAAMAAEAAAADAAEAAAALAAEAAAADAAEAAAA=")
+tile_set = ExtResource("1_6kv01")
+
+[node name="FloorObjects" type="Node2D" parent="." unique_id=570948540]
+
+[node name="PressurePlate" parent="FloorObjects" unique_id=1710476748 instance=ExtResource("3_ch2a6")]
+position = Vector2(176, 80)
+
+[node name="CableFloor" type="Sprite2D" parent="FloorObjects" unique_id=894507965]
+position = Vector2(423, 172)
+texture = ExtResource("18_ch2a6")
+
+[node name="CableFloor2" type="Sprite2D" parent="FloorObjects" unique_id=1928386371]
+position = Vector2(78, 73)
+texture = ExtResource("18_ch2a6")
+
+[node name="World" type="Node2D" parent="." unique_id=1819772580]
+y_sort_enabled = true
+
+[node name="Player" parent="World" unique_id=1785323334 instance=ExtResource("2_uw7jv")]
+position = Vector2(192, 144)
+
+[node name="Desk1" parent="World" unique_id=442445999 instance=ExtResource("3_svsek")]
+position = Vector2(128, 112)
+texture = ExtResource("4_jx3gx")
+texture_on = ExtResource("9_rlft0")
+collision_size = Vector2(62, 22)
+collision_offset = Vector2(0, 5)
+
+[node name="Desk2" parent="World" unique_id=74275518 instance=ExtResource("3_svsek")]
+position = Vector2(256, 112)
+texture = ExtResource("4_jx3gx")
+texture_on = ExtResource("9_rlft0")
+collision_size = Vector2(62, 22)
+collision_offset = Vector2(0, 5)
+
+[node name="Desk3" parent="World" unique_id=580010512 instance=ExtResource("3_svsek")]
+position = Vector2(356, 112)
+texture = ExtResource("4_jx3gx")
+texture_on = ExtResource("9_rlft0")
+collision_size = Vector2(62, 22)
+collision_offset = Vector2(0, 5)
+
+[node name="BigTable" parent="World" unique_id=195925829 instance=ExtResource("3_svsek")]
+position = Vector2(176, 176)
+texture = ExtResource("5_l0k52")
+collision_size = Vector2(94, 20)
+collision_offset = Vector2(0, 4)
+
+[node name="BigTable2" parent="World" unique_id=1123408093 instance=ExtResource("3_svsek")]
+position = Vector2(304, 176)
+texture = ExtResource("5_l0k52")
+collision_size = Vector2(94, 20)
+collision_offset = Vector2(0, 4)
+
+[node name="Chair1" parent="World" unique_id=1765783613 instance=ExtResource("3_svsek")]
+position = Vector2(112, 140)
+texture = ExtResource("6_brn2n")
+collision_size = Vector2(16, 10)
+collision_offset = Vector2(0, 8)
+
+[node name="Chair2" parent="World" unique_id=1393327088 instance=ExtResource("3_svsek")]
+position = Vector2(144, 140)
+texture = ExtResource("6_brn2n")
+collision_size = Vector2(16, 10)
+collision_offset = Vector2(0, 8)
+
+[node name="Chair3" parent="World" unique_id=70509360 instance=ExtResource("3_svsek")]
+position = Vector2(240, 135)
+texture = ExtResource("6_brn2n")
+collision_size = Vector2(16, 10)
+collision_offset = Vector2(0, 8)
+
+[node name="Chair4" parent="World" unique_id=1645012526 instance=ExtResource("3_svsek")]
+position = Vector2(272, 135)
+texture = ExtResource("6_brn2n")
+collision_size = Vector2(16, 10)
+collision_offset = Vector2(0, 8)
+
+[node name="Chair5" parent="World" unique_id=47600503 instance=ExtResource("3_svsek")]
+position = Vector2(340, 135)
+texture = ExtResource("6_brn2n")
+collision_size = Vector2(16, 10)
+collision_offset = Vector2(0, 8)
+
+[node name="Cabinet" parent="World" unique_id=118482676 instance=ExtResource("3_svsek")]
+position = Vector2(48, 64)
+texture = ExtResource("7_kw2w1")
+collision_size = Vector2(30, 40)
+collision_offset = Vector2(0, 12)
+
+[node name="SelfParts" parent="World" unique_id=1252785994 instance=ExtResource("3_svsek")]
+position = Vector2(432, 62)
+texture = ExtResource("8_2vetv")
+collision_size = Vector2(30, 40)
+collision_offset = Vector2(0, 12)
+
+[node name="CardBoard" parent="World" unique_id=1526990415 instance=ExtResource("3_svsek")]
+position = Vector2(400, 208)
+texture = ExtResource("9_dd141")
+collision_size = Vector2(28, 18)
+collision_offset = Vector2(0, 6)
+
+[node name="OldPcTower" parent="World" unique_id=1697925462 instance=ExtResource("3_svsek")]
+position = Vector2(400, 175)
+texture = ExtResource("10_ildyr")
+collision_size = Vector2(22, 20)
+collision_offset = Vector2(0, 4)
+
+[node name="TrashBin" parent="World" unique_id=1993895502 instance=ExtResource("3_svsek")]
+position = Vector2(80, 208)
+texture = ExtResource("11_41hp0")
+collision_size = Vector2(14, 12)
+collision_offset = Vector2(0, 7)
+
+[node name="Bag" parent="World" unique_id=1833717306 instance=ExtResource("3_svsek")]
+position = Vector2(208, 208)
+texture = ExtResource("12_ch2a6")
+collision_size = Vector2(14, 10)
+collision_offset = Vector2(0, 8)
+
+[node name="DecorPlant1" parent="World" unique_id=1306905388 instance=ExtResource("3_svsek")]
+position = Vector2(48, 208)
+texture = ExtResource("13_0dtqj")
+collision_size = Vector2(14, 10)
+collision_offset = Vector2(0, 8)
+
+[node name="DecorPlant2" parent="World" unique_id=144066558 instance=ExtResource("3_svsek")]
+position = Vector2(432, 208)
+texture = ExtResource("13_0dtqj")
+collision_size = Vector2(14, 10)
+collision_offset = Vector2(0, 8)
+
+[node name="ELamp1" type="Sprite2D" parent="World" unique_id=1141466551]
+position = Vector2(80, 48)
+texture = ExtResource("19_g5ql0")
+
+[node name="Whiteboard" type="Sprite2D" parent="World" unique_id=1418617681]
+position = Vector2(128, 48)
+texture = ExtResource("14_2vetv")
+
+[node name="DecorPoster1" type="Sprite2D" parent="World" unique_id=1415335374]
+position = Vector2(370, 49)
+texture = ExtResource("15_dd141")
+
+[node name="ELamp2" type="Sprite2D" parent="World" unique_id=1637650174]
+position = Vector2(401, 48)
+texture = ExtResource("19_g5ql0")
+
+[node name="DecorPoster2" type="Sprite2D" parent="World" unique_id=623321176]
+position = Vector2(209, 50)
+texture = ExtResource("16_ildyr")
+
+[node name="DecorClock" type="Sprite2D" parent="World" unique_id=1510068860]
+position = Vector2(339.125, 48.625)
+texture = ExtResource("17_41hp0")
+
+[node name="Box" parent="World" unique_id=1875800797 instance=ExtResource("21_0dtqj")]
+position = Vector2(176, 122)
+
+[node name="PowerPanel" parent="World" unique_id=151607985 instance=ExtResource("22_evs4j")]
+position = Vector2(176, 48)
+
+[node name="Door" parent="World" unique_id=1188830662 instance=ExtResource("26_sxeoe")]
+position = Vector2(304, 32)
+
+[node name="Terminal" parent="World" unique_id=876596700 instance=ExtResource("27_wpyio")]
+position = Vector2(246, 48)
+
+[node name="Flashdisk" parent="World" unique_id=914547537 instance=ExtResource("28_mf1o5")]
+position = Vector2(205, 176)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1463328730]
+position = Vector2(240, 128)
+zoom = Vector2(2, 2)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=591064819]
+
+[node name="HUD" parent="." unique_id=1428411324 instance=ExtResource("29_wpyio")]
