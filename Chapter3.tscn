@@ -1,0 +1,1520 @@
+[gd_scene load_steps=69 format=3]
+
+[ext_resource type="Script" path="res://scripts/Chapter3Controller.gd" id="1_res"]
+[ext_resource type="Script" path="res://scripts/PlayerController.gd" id="2_res"]
+[ext_resource type="Script" path="res://scripts/SecurityPatrolUnit.gd" id="3_res"]
+[ext_resource type="Script" path="res://scripts/OverdriveSyncPuzzle.gd" id="4_res"]
+[ext_resource type="FontFile" path="res://fonts/Silkscreen/Silkscreen-Regular.ttf" id="5_res"]
+[ext_resource type="FontFile" path="res://fonts/Silkscreen/Silkscreen-Bold.ttf" id="6_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/corridor_tiles/wall_c_cap.png" id="7_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_idle_down.png" id="8_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_idle_up.png" id="9_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_idle_left.png" id="10_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_idle_right.png" id="11_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_walk_down_1.png" id="12_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_walk_down_2.png" id="13_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_walk_down_3.png" id="14_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_walk_down_4.png" id="15_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_walk_up_1.png" id="16_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_walk_up_2.png" id="17_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_walk_up_3.png" id="18_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_walk_up_4.png" id="19_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_walk_left_1.png" id="20_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_walk_left_2.png" id="21_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_walk_left_3.png" id="22_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_walk_left_4.png" id="23_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_walk_right_1.png" id="24_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_walk_right_2.png" id="25_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_walk_right_3.png" id="26_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/player_frames/player_walk_right_4.png" id="27_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/ui_assets/objective_panel_9slice.png" id="28_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/ui_assets/dialog_box_9slice.png" id="29_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/ui_assets/name_tag_9slice.png" id="30_res"]
+[ext_resource type="Texture2D" path="res://art/chp1/ui_assets/popup_item_9slice.png" id="31_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/admin_tiles/floor_adm_1.png" id="32_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/admin_tiles/floor_adm_2.png" id="33_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/admin_tiles/floor_adm_carpet.png" id="34_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/admin_tiles/floor_adm_warning.png" id="35_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/admin_tiles/wall_adm_face.png" id="36_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/admin_tiles/wall_adm_glass.png" id="37_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/admin_tiles/wall_adm_emblem.png" id="38_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/admin_tiles/door_lobby_locked.png" id="39_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/admin_tiles/door_exit_locked.png" id="40_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/security_props/reception_desk.png" id="41_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/security_props/admin_pillar.png" id="42_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/security_props/locker_cover.png" id="43_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/security_props/camera_mount_off.png" id="44_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/security_props/vision_cone_patrol.png" id="45_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/security_props/drone_patrol_1.png" id="46_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/security_props/drone_patrol_2.png" id="47_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/story_objects/terminal_node_a_off.png" id="48_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/story_objects/terminal_node_b_off.png" id="49_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/story_objects/alarm_beacon_off.png" id="50_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/story_objects/override_chip_1.png" id="51_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/story_objects/override_chip_2.png" id="52_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/ui_assets/overdrive_board_9slice.png" id="53_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/ui_assets/alert_vignette.png" id="54_res"]
+[ext_resource type="Texture2D" path="res://art/chp3/ui_assets/chapter3_complete_banner_9slice.png" id="55_res"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_res")
+}],
+"loop": true,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_res")
+}],
+"loop": true,
+"name": &"idle_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_res")
+}],
+"loop": true,
+"name": &"idle_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_res")
+}],
+"loop": true,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_res")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_res")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_res")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_res")
+}],
+"loop": true,
+"name": &"walk_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_res")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_res")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_res")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_res")
+}],
+"loop": true,
+"name": &"walk_left",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_res")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_res")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_res")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_res")
+}],
+"loop": true,
+"name": &"walk_right",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_res")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_res")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_res")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_res")
+}],
+"loop": true,
+"name": &"walk_up",
+"speed": 8.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_chip"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("51_res")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_res")
+}],
+"loop": true,
+"name": &"float",
+"speed": 4.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_drone"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("46_res")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_res")
+}],
+"loop": true,
+"name": &"hover",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectShape_player_body"]
+size = Vector2(16, 12)
+
+[sub_resource type="CircleShape2D" id="CircleShape_player_interact"]
+radius = 22.0
+
+[sub_resource type="CircleShape2D" id="CircleShape_interact_26"]
+radius = 26.0
+
+[sub_resource type="RectangleShape2D" id="RectShape_gate_block"]
+size = Vector2(24, 48)
+
+[sub_resource type="RectangleShape2D" id="RectShape_desk_col"]
+size = Vector2(56, 20)
+
+[sub_resource type="RectangleShape2D" id="RectShape_pillar_col"]
+size = Vector2(20, 20)
+
+[sub_resource type="RectangleShape2D" id="RectShape_wall_h_full"]
+size = Vector2(960, 32)
+
+[sub_resource type="RectangleShape2D" id="RectShape_wall_v_full"]
+size = Vector2(32, 256)
+
+[sub_resource type="RectangleShape2D" id="RectShape_divider_half"]
+size = Vector2(32, 64)
+
+[sub_resource type="ConvexPolygonShape2D" id="Convex_vision_cone"]
+points = PackedVector2Array(0, 4, -26, 54, 26, 54)
+
+[node name="Chapter3" type="Node2D"]
+script = ExtResource("1_res")
+
+[node name="WorldMap" type="Node2D" parent="."]
+
+[node name="Tiles" type="Node2D" parent="WorldMap"]
+
+[node name="CapT_0" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(16, 16)
+texture = ExtResource("7_res")
+[node name="Wall_0" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(16, 48)
+texture = ExtResource("36_res")
+[node name="Floor_0_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(16, 80)
+texture = ExtResource("32_res")
+[node name="Floor_0_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(16, 112)
+texture = ExtResource("33_res")
+[node name="Floor_0_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(16, 144)
+texture = ExtResource("34_res")
+[node name="Floor_0_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(16, 176)
+texture = ExtResource("33_res")
+[node name="Floor_0_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(16, 208)
+texture = ExtResource("32_res")
+[node name="CapB_0" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(16, 240)
+texture = ExtResource("7_res")
+[node name="CapT_1" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(48, 16)
+texture = ExtResource("7_res")
+[node name="Wall_1" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(48, 48)
+texture = ExtResource("36_res")
+[node name="Floor_1_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(48, 80)
+texture = ExtResource("33_res")
+[node name="Floor_1_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(48, 112)
+texture = ExtResource("32_res")
+[node name="Floor_1_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(48, 144)
+texture = ExtResource("34_res")
+[node name="Floor_1_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(48, 176)
+texture = ExtResource("32_res")
+[node name="Floor_1_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(48, 208)
+texture = ExtResource("33_res")
+[node name="CapB_1" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(48, 240)
+texture = ExtResource("7_res")
+[node name="CapT_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(80, 16)
+texture = ExtResource("7_res")
+[node name="Wall_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(80, 48)
+texture = ExtResource("36_res")
+[node name="Floor_2_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(80, 80)
+texture = ExtResource("32_res")
+[node name="Floor_2_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(80, 112)
+texture = ExtResource("33_res")
+[node name="Floor_2_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(80, 144)
+texture = ExtResource("34_res")
+[node name="Floor_2_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(80, 176)
+texture = ExtResource("33_res")
+[node name="Floor_2_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(80, 208)
+texture = ExtResource("32_res")
+[node name="CapB_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(80, 240)
+texture = ExtResource("7_res")
+[node name="CapT_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(112, 16)
+texture = ExtResource("7_res")
+[node name="Wall_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(112, 48)
+texture = ExtResource("37_res")
+[node name="Floor_3_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(112, 80)
+texture = ExtResource("33_res")
+[node name="Floor_3_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(112, 112)
+texture = ExtResource("32_res")
+[node name="Floor_3_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(112, 144)
+texture = ExtResource("34_res")
+[node name="Floor_3_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(112, 176)
+texture = ExtResource("32_res")
+[node name="Floor_3_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(112, 208)
+texture = ExtResource("33_res")
+[node name="CapB_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(112, 240)
+texture = ExtResource("7_res")
+[node name="CapT_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(144, 16)
+texture = ExtResource("7_res")
+[node name="Wall_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(144, 48)
+texture = ExtResource("36_res")
+[node name="Floor_4_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(144, 80)
+texture = ExtResource("32_res")
+[node name="Floor_4_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(144, 112)
+texture = ExtResource("33_res")
+[node name="Floor_4_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(144, 144)
+texture = ExtResource("34_res")
+[node name="Floor_4_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(144, 176)
+texture = ExtResource("33_res")
+[node name="Floor_4_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(144, 208)
+texture = ExtResource("32_res")
+[node name="CapB_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(144, 240)
+texture = ExtResource("7_res")
+[node name="CapT_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(176, 16)
+texture = ExtResource("7_res")
+[node name="Wall_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(176, 48)
+texture = ExtResource("36_res")
+[node name="Floor_5_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(176, 80)
+texture = ExtResource("33_res")
+[node name="Floor_5_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(176, 112)
+texture = ExtResource("32_res")
+[node name="Floor_5_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(176, 144)
+texture = ExtResource("34_res")
+[node name="Floor_5_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(176, 176)
+texture = ExtResource("32_res")
+[node name="Floor_5_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(176, 208)
+texture = ExtResource("33_res")
+[node name="CapB_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(176, 240)
+texture = ExtResource("7_res")
+[node name="CapT_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(208, 16)
+texture = ExtResource("7_res")
+[node name="Wall_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(208, 48)
+texture = ExtResource("37_res")
+[node name="Floor_6_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(208, 80)
+texture = ExtResource("32_res")
+[node name="Floor_6_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(208, 112)
+texture = ExtResource("33_res")
+[node name="Floor_6_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(208, 144)
+texture = ExtResource("34_res")
+[node name="Floor_6_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(208, 176)
+texture = ExtResource("33_res")
+[node name="Floor_6_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(208, 208)
+texture = ExtResource("32_res")
+[node name="CapB_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(208, 240)
+texture = ExtResource("7_res")
+[node name="CapT_7" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(240, 16)
+texture = ExtResource("7_res")
+[node name="Wall_7" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(240, 48)
+texture = ExtResource("36_res")
+[node name="Floor_7_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(240, 80)
+texture = ExtResource("33_res")
+[node name="Floor_7_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(240, 112)
+texture = ExtResource("32_res")
+[node name="Floor_7_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(240, 144)
+texture = ExtResource("34_res")
+[node name="Floor_7_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(240, 176)
+texture = ExtResource("32_res")
+[node name="Floor_7_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(240, 208)
+texture = ExtResource("33_res")
+[node name="CapB_7" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(240, 240)
+texture = ExtResource("7_res")
+[node name="CapT_8" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(272, 16)
+texture = ExtResource("7_res")
+[node name="Wall_8" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(272, 48)
+texture = ExtResource("36_res")
+[node name="Floor_8_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(272, 80)
+texture = ExtResource("32_res")
+[node name="Floor_8_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(272, 112)
+texture = ExtResource("33_res")
+[node name="Floor_8_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(272, 144)
+texture = ExtResource("34_res")
+[node name="Floor_8_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(272, 176)
+texture = ExtResource("33_res")
+[node name="Floor_8_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(272, 208)
+texture = ExtResource("32_res")
+[node name="CapB_8" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(272, 240)
+texture = ExtResource("7_res")
+[node name="CapT_9" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(304, 16)
+texture = ExtResource("7_res")
+[node name="Wall_9" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(304, 48)
+texture = ExtResource("36_res")
+[node name="Floor_9_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(304, 80)
+texture = ExtResource("33_res")
+[node name="Floor_9_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(304, 112)
+texture = ExtResource("32_res")
+[node name="Floor_9_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(304, 144)
+texture = ExtResource("34_res")
+[node name="Floor_9_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(304, 176)
+texture = ExtResource("32_res")
+[node name="Floor_9_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(304, 208)
+texture = ExtResource("33_res")
+[node name="CapB_9" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(304, 240)
+texture = ExtResource("7_res")
+[node name="CapT_10" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(336, 16)
+texture = ExtResource("7_res")
+[node name="Wall_10" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(336, 48)
+texture = ExtResource("36_res")
+[node name="Floor_10_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(336, 80)
+texture = ExtResource("32_res")
+[node name="Floor_10_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(336, 112)
+texture = ExtResource("33_res")
+[node name="Floor_10_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(336, 144)
+texture = ExtResource("34_res")
+[node name="Floor_10_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(336, 176)
+texture = ExtResource("33_res")
+[node name="Floor_10_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(336, 208)
+texture = ExtResource("32_res")
+[node name="CapB_10" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(336, 240)
+texture = ExtResource("7_res")
+[node name="CapT_11" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(368, 16)
+texture = ExtResource("7_res")
+[node name="Wall_11" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(368, 48)
+texture = ExtResource("36_res")
+[node name="Floor_11_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(368, 80)
+texture = ExtResource("33_res")
+[node name="Floor_11_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(368, 112)
+texture = ExtResource("32_res")
+[node name="Floor_11_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(368, 144)
+texture = ExtResource("34_res")
+[node name="Floor_11_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(368, 176)
+texture = ExtResource("32_res")
+[node name="Floor_11_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(368, 208)
+texture = ExtResource("33_res")
+[node name="CapB_11" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(368, 240)
+texture = ExtResource("7_res")
+[node name="CapT_12" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(400, 16)
+texture = ExtResource("7_res")
+[node name="Wall_12" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(400, 48)
+texture = ExtResource("37_res")
+[node name="Floor_12_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(400, 80)
+texture = ExtResource("32_res")
+[node name="Floor_12_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(400, 112)
+texture = ExtResource("33_res")
+[node name="Floor_12_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(400, 144)
+texture = ExtResource("34_res")
+[node name="Floor_12_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(400, 176)
+texture = ExtResource("33_res")
+[node name="Floor_12_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(400, 208)
+texture = ExtResource("32_res")
+[node name="CapB_12" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(400, 240)
+texture = ExtResource("7_res")
+[node name="CapT_13" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(432, 16)
+texture = ExtResource("7_res")
+[node name="Wall_13" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(432, 48)
+texture = ExtResource("36_res")
+[node name="Floor_13_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(432, 80)
+texture = ExtResource("33_res")
+[node name="Floor_13_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(432, 112)
+texture = ExtResource("32_res")
+[node name="Floor_13_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(432, 144)
+texture = ExtResource("34_res")
+[node name="Floor_13_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(432, 176)
+texture = ExtResource("32_res")
+[node name="Floor_13_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(432, 208)
+texture = ExtResource("33_res")
+[node name="CapB_13" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(432, 240)
+texture = ExtResource("7_res")
+[node name="CapT_14" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(464, 16)
+texture = ExtResource("7_res")
+[node name="Wall_14" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(464, 48)
+texture = ExtResource("36_res")
+[node name="Floor_14_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(464, 80)
+texture = ExtResource("32_res")
+[node name="Floor_14_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(464, 112)
+texture = ExtResource("33_res")
+[node name="Floor_14_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(464, 144)
+texture = ExtResource("34_res")
+[node name="Floor_14_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(464, 176)
+texture = ExtResource("33_res")
+[node name="Floor_14_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(464, 208)
+texture = ExtResource("32_res")
+[node name="CapB_14" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(464, 240)
+texture = ExtResource("7_res")
+[node name="CapT_15" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(496, 16)
+texture = ExtResource("7_res")
+[node name="Wall_15" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(496, 48)
+texture = ExtResource("38_res")
+[node name="Floor_15_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(496, 80)
+texture = ExtResource("33_res")
+[node name="Floor_15_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(496, 112)
+texture = ExtResource("32_res")
+[node name="Floor_15_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(496, 144)
+texture = ExtResource("34_res")
+[node name="Floor_15_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(496, 176)
+texture = ExtResource("32_res")
+[node name="Floor_15_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(496, 208)
+texture = ExtResource("33_res")
+[node name="CapB_15" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(496, 240)
+texture = ExtResource("7_res")
+[node name="CapT_16" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(528, 16)
+texture = ExtResource("7_res")
+[node name="Wall_16" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(528, 48)
+texture = ExtResource("36_res")
+[node name="Floor_16_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(528, 80)
+texture = ExtResource("32_res")
+[node name="Floor_16_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(528, 112)
+texture = ExtResource("33_res")
+[node name="Floor_16_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(528, 144)
+texture = ExtResource("34_res")
+[node name="Floor_16_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(528, 176)
+texture = ExtResource("33_res")
+[node name="Floor_16_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(528, 208)
+texture = ExtResource("32_res")
+[node name="CapB_16" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(528, 240)
+texture = ExtResource("7_res")
+[node name="CapT_17" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(560, 16)
+texture = ExtResource("7_res")
+[node name="Wall_17" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(560, 48)
+texture = ExtResource("36_res")
+[node name="Floor_17_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(560, 80)
+texture = ExtResource("33_res")
+[node name="Floor_17_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(560, 112)
+texture = ExtResource("32_res")
+[node name="Floor_17_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(560, 144)
+texture = ExtResource("34_res")
+[node name="Floor_17_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(560, 176)
+texture = ExtResource("32_res")
+[node name="Floor_17_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(560, 208)
+texture = ExtResource("33_res")
+[node name="CapB_17" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(560, 240)
+texture = ExtResource("7_res")
+[node name="CapT_18" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(592, 16)
+texture = ExtResource("7_res")
+[node name="Wall_18" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(592, 48)
+texture = ExtResource("37_res")
+[node name="Floor_18_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(592, 80)
+texture = ExtResource("32_res")
+[node name="Floor_18_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(592, 112)
+texture = ExtResource("33_res")
+[node name="Floor_18_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(592, 144)
+texture = ExtResource("34_res")
+[node name="Floor_18_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(592, 176)
+texture = ExtResource("33_res")
+[node name="Floor_18_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(592, 208)
+texture = ExtResource("32_res")
+[node name="CapB_18" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(592, 240)
+texture = ExtResource("7_res")
+[node name="CapT_19" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(624, 16)
+texture = ExtResource("7_res")
+[node name="Wall_19" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(624, 48)
+texture = ExtResource("36_res")
+[node name="Floor_19_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(624, 80)
+texture = ExtResource("33_res")
+[node name="Floor_19_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(624, 112)
+texture = ExtResource("32_res")
+[node name="Floor_19_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(624, 144)
+texture = ExtResource("34_res")
+[node name="Floor_19_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(624, 176)
+texture = ExtResource("32_res")
+[node name="Floor_19_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(624, 208)
+texture = ExtResource("33_res")
+[node name="CapB_19" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(624, 240)
+texture = ExtResource("7_res")
+[node name="CapT_20" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(656, 16)
+texture = ExtResource("7_res")
+[node name="Wall_20" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(656, 48)
+texture = ExtResource("36_res")
+[node name="Floor_20_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(656, 80)
+texture = ExtResource("32_res")
+[node name="Floor_20_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(656, 112)
+texture = ExtResource("33_res")
+[node name="Floor_20_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(656, 144)
+texture = ExtResource("34_res")
+[node name="Floor_20_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(656, 176)
+texture = ExtResource("33_res")
+[node name="Floor_20_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(656, 208)
+texture = ExtResource("32_res")
+[node name="CapB_20" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(656, 240)
+texture = ExtResource("7_res")
+[node name="CapT_21" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(688, 16)
+texture = ExtResource("7_res")
+[node name="Wall_21" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(688, 48)
+texture = ExtResource("36_res")
+[node name="Floor_21_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(688, 80)
+texture = ExtResource("33_res")
+[node name="Floor_21_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(688, 112)
+texture = ExtResource("32_res")
+[node name="Floor_21_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(688, 144)
+texture = ExtResource("34_res")
+[node name="Floor_21_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(688, 176)
+texture = ExtResource("32_res")
+[node name="Floor_21_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(688, 208)
+texture = ExtResource("33_res")
+[node name="CapB_21" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(688, 240)
+texture = ExtResource("7_res")
+[node name="CapT_22" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(720, 16)
+texture = ExtResource("7_res")
+[node name="Wall_22" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(720, 48)
+texture = ExtResource("36_res")
+[node name="Floor_22_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(720, 80)
+texture = ExtResource("32_res")
+[node name="Floor_22_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(720, 112)
+texture = ExtResource("33_res")
+[node name="Floor_22_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(720, 144)
+texture = ExtResource("34_res")
+[node name="Floor_22_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(720, 176)
+texture = ExtResource("33_res")
+[node name="Floor_22_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(720, 208)
+texture = ExtResource("32_res")
+[node name="CapB_22" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(720, 240)
+texture = ExtResource("7_res")
+[node name="CapT_23" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(752, 16)
+texture = ExtResource("7_res")
+[node name="Wall_23" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(752, 48)
+texture = ExtResource("36_res")
+[node name="Floor_23_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(752, 80)
+texture = ExtResource("33_res")
+[node name="Floor_23_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(752, 112)
+texture = ExtResource("32_res")
+[node name="Floor_23_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(752, 144)
+texture = ExtResource("34_res")
+[node name="Floor_23_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(752, 176)
+texture = ExtResource("32_res")
+[node name="Floor_23_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(752, 208)
+texture = ExtResource("33_res")
+[node name="CapB_23" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(752, 240)
+texture = ExtResource("7_res")
+[node name="CapT_24" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(784, 16)
+texture = ExtResource("7_res")
+[node name="Wall_24" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(784, 48)
+texture = ExtResource("37_res")
+[node name="Floor_24_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(784, 80)
+texture = ExtResource("32_res")
+[node name="Floor_24_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(784, 112)
+texture = ExtResource("33_res")
+[node name="Floor_24_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(784, 144)
+texture = ExtResource("34_res")
+[node name="Floor_24_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(784, 176)
+texture = ExtResource("33_res")
+[node name="Floor_24_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(784, 208)
+texture = ExtResource("32_res")
+[node name="CapB_24" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(784, 240)
+texture = ExtResource("7_res")
+[node name="CapT_25" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(816, 16)
+texture = ExtResource("7_res")
+[node name="Wall_25" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(816, 48)
+texture = ExtResource("36_res")
+[node name="Floor_25_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(816, 80)
+texture = ExtResource("33_res")
+[node name="Floor_25_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(816, 112)
+texture = ExtResource("32_res")
+[node name="Floor_25_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(816, 144)
+texture = ExtResource("34_res")
+[node name="Floor_25_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(816, 176)
+texture = ExtResource("32_res")
+[node name="Floor_25_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(816, 208)
+texture = ExtResource("33_res")
+[node name="CapB_25" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(816, 240)
+texture = ExtResource("7_res")
+[node name="CapT_26" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(848, 16)
+texture = ExtResource("7_res")
+[node name="Wall_26" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(848, 48)
+texture = ExtResource("36_res")
+[node name="Floor_26_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(848, 80)
+texture = ExtResource("32_res")
+[node name="Floor_26_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(848, 112)
+texture = ExtResource("33_res")
+[node name="Floor_26_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(848, 144)
+texture = ExtResource("34_res")
+[node name="Floor_26_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(848, 176)
+texture = ExtResource("33_res")
+[node name="Floor_26_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(848, 208)
+texture = ExtResource("32_res")
+[node name="CapB_26" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(848, 240)
+texture = ExtResource("7_res")
+[node name="CapT_27" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(880, 16)
+texture = ExtResource("7_res")
+[node name="Wall_27" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(880, 48)
+texture = ExtResource("38_res")
+[node name="Floor_27_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(880, 80)
+texture = ExtResource("33_res")
+[node name="Floor_27_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(880, 112)
+texture = ExtResource("32_res")
+[node name="Floor_27_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(880, 144)
+texture = ExtResource("34_res")
+[node name="Floor_27_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(880, 176)
+texture = ExtResource("32_res")
+[node name="Floor_27_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(880, 208)
+texture = ExtResource("33_res")
+[node name="CapB_27" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(880, 240)
+texture = ExtResource("7_res")
+[node name="CapT_28" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(912, 16)
+texture = ExtResource("7_res")
+[node name="Wall_28" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(912, 48)
+texture = ExtResource("36_res")
+[node name="Floor_28_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(912, 80)
+texture = ExtResource("32_res")
+[node name="Floor_28_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(912, 112)
+texture = ExtResource("35_res")
+[node name="Floor_28_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(912, 144)
+texture = ExtResource("35_res")
+[node name="Floor_28_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(912, 176)
+texture = ExtResource("35_res")
+[node name="Floor_28_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(912, 208)
+texture = ExtResource("32_res")
+[node name="CapB_28" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(912, 240)
+texture = ExtResource("7_res")
+[node name="CapT_29" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(944, 16)
+texture = ExtResource("7_res")
+[node name="Wall_29" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(944, 48)
+texture = ExtResource("36_res")
+[node name="Floor_29_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(944, 80)
+texture = ExtResource("33_res")
+[node name="Floor_29_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(944, 112)
+texture = ExtResource("32_res")
+[node name="Floor_29_4" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(944, 144)
+texture = ExtResource("33_res")
+[node name="Floor_29_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(944, 176)
+texture = ExtResource("32_res")
+[node name="Floor_29_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(944, 208)
+texture = ExtResource("33_res")
+[node name="CapB_29" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(944, 240)
+texture = ExtResource("7_res")
+[node name="DivWall_2" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(272, 80)
+texture = ExtResource("36_res")
+[node name="DivWall_3" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(272, 112)
+texture = ExtResource("36_res")
+[node name="DivWall_5" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(272, 176)
+texture = ExtResource("36_res")
+[node name="DivWall_6" type="Sprite2D" parent="WorldMap/Tiles"]
+position = Vector2(272, 208)
+texture = ExtResource("36_res")
+
+[node name="Props" type="Node2D" parent="WorldMap"]
+
+[node name="LockerLeft" type="Sprite2D" parent="WorldMap/Props"]
+position = Vector2(48, 72)
+texture = ExtResource("43_res")
+
+[node name="AdminPillar1" type="Sprite2D" parent="WorldMap/Props"]
+position = Vector2(448, 160)
+texture = ExtResource("42_res")
+
+[node name="AdminPillar2" type="Sprite2D" parent="WorldMap/Props"]
+position = Vector2(672, 112)
+texture = ExtResource("42_res")
+
+[node name="LockerEast" type="Sprite2D" parent="WorldMap/Props"]
+position = Vector2(848, 72)
+texture = ExtResource("43_res")
+
+[node name="AlarmBeacon1" type="Sprite2D" parent="WorldMap"]
+position = Vector2(704, 48)
+texture = ExtResource("50_res")
+
+[node name="AlarmBeacon2" type="Sprite2D" parent="WorldMap"]
+position = Vector2(864, 48)
+texture = ExtResource("50_res")
+
+[node name="CheckpointMarker" type="Marker2D" parent="WorldMap"]
+position = Vector2(320, 144)
+
+[node name="SecurityDesk" type="Sprite2D" parent="WorldMap" groups=["interactable"]]
+position = Vector2(144, 96)
+texture = ExtResource("41_res")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldMap/SecurityDesk"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/SecurityDesk/StaticBody2D"]
+position = Vector2(0, 4)
+shape = SubResource("RectShape_desk_col")
+
+[node name="InteractZone" type="Area2D" parent="WorldMap/SecurityDesk"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/SecurityDesk/InteractZone"]
+position = Vector2(0, 12)
+shape = SubResource("CircleShape_interact_26")
+
+[node name="OverrideChipPickup" type="AnimatedSprite2D" parent="WorldMap" groups=["interactable"]]
+position = Vector2(208, 112)
+sprite_frames = SubResource("SpriteFrames_chip")
+animation = &"float"
+
+[node name="InteractZone" type="Area2D" parent="WorldMap/OverrideChipPickup"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/OverrideChipPickup/InteractZone"]
+shape = SubResource("CircleShape_interact_26")
+
+[node name="LobbyGate" type="Sprite2D" parent="WorldMap" groups=["interactable"]]
+position = Vector2(272, 136)
+texture = ExtResource("39_res")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldMap/LobbyGate"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/LobbyGate/StaticBody2D"]
+position = Vector2(0, 8)
+shape = SubResource("RectShape_gate_block")
+
+[node name="InteractZone" type="Area2D" parent="WorldMap/LobbyGate"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/LobbyGate/InteractZone"]
+position = Vector2(-12, 8)
+shape = SubResource("CircleShape_interact_26")
+
+[node name="PatrolCamera1" type="Node2D" parent="WorldMap"]
+position = Vector2(448, 56)
+script = ExtResource("3_res")
+patrol_mode = "sweep_camera"
+sweep_angle_deg = 38.0
+sweep_speed = 1.35
+
+[node name="CamSprite" type="Sprite2D" parent="WorldMap/PatrolCamera1"]
+texture = ExtResource("44_res")
+
+[node name="ConePivot" type="Node2D" parent="WorldMap/PatrolCamera1"]
+position = Vector2(0, 6)
+
+[node name="VisionSprite" type="Sprite2D" parent="WorldMap/PatrolCamera1/ConePivot"]
+position = Vector2(0, 32)
+texture = ExtResource("45_res")
+
+[node name="VisionArea" type="Area2D" parent="WorldMap/PatrolCamera1/ConePivot"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/PatrolCamera1/ConePivot/VisionArea"]
+shape = SubResource("Convex_vision_cone")
+
+[node name="PatrolDrone1" type="Node2D" parent="WorldMap"]
+position = Vector2(576, 84)
+script = ExtResource("3_res")
+patrol_mode = "patrol_drone"
+patrol_distance = 96.0
+patrol_speed = 40.0
+
+[node name="DroneSprite" type="AnimatedSprite2D" parent="WorldMap/PatrolDrone1"]
+sprite_frames = SubResource("SpriteFrames_drone")
+animation = &"hover"
+autoplay = "hover"
+
+[node name="ConePivot" type="Node2D" parent="WorldMap/PatrolDrone1"]
+position = Vector2(0, 6)
+
+[node name="VisionSprite" type="Sprite2D" parent="WorldMap/PatrolDrone1/ConePivot"]
+position = Vector2(0, 32)
+texture = ExtResource("45_res")
+
+[node name="VisionArea" type="Area2D" parent="WorldMap/PatrolDrone1/ConePivot"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/PatrolDrone1/ConePivot/VisionArea"]
+shape = SubResource("Convex_vision_cone")
+
+[node name="OverdriveTerminalA" type="Sprite2D" parent="WorldMap" groups=["interactable"]]
+position = Vector2(736, 84)
+texture = ExtResource("48_res")
+
+[node name="InteractZone" type="Area2D" parent="WorldMap/OverdriveTerminalA"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/OverdriveTerminalA/InteractZone"]
+position = Vector2(0, 12)
+shape = SubResource("CircleShape_interact_26")
+
+[node name="OverdriveTerminalB" type="Sprite2D" parent="WorldMap" groups=["interactable"]]
+position = Vector2(800, 196)
+texture = ExtResource("49_res")
+
+[node name="InteractZone" type="Area2D" parent="WorldMap/OverdriveTerminalB"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/OverdriveTerminalB/InteractZone"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape_interact_26")
+
+[node name="MainExitDoor" type="Sprite2D" parent="WorldMap" groups=["interactable"]]
+position = Vector2(912, 136)
+texture = ExtResource("40_res")
+
+[node name="InteractZone" type="Area2D" parent="WorldMap/MainExitDoor"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/MainExitDoor/InteractZone"]
+position = Vector2(-12, 8)
+shape = SubResource("CircleShape_interact_26")
+
+[node name="Collisions" type="StaticBody2D" parent="WorldMap"]
+
+[node name="WallTop" type="CollisionShape2D" parent="WorldMap/Collisions"]
+position = Vector2(480, 48)
+shape = SubResource("RectShape_wall_h_full")
+
+[node name="WallBottom" type="CollisionShape2D" parent="WorldMap/Collisions"]
+position = Vector2(480, 240)
+shape = SubResource("RectShape_wall_h_full")
+
+[node name="WallLeft" type="CollisionShape2D" parent="WorldMap/Collisions"]
+position = Vector2(-16, 128)
+shape = SubResource("RectShape_wall_v_full")
+
+[node name="WallRight" type="CollisionShape2D" parent="WorldMap/Collisions"]
+position = Vector2(944, 128)
+shape = SubResource("RectShape_wall_v_full")
+
+[node name="DividerTop" type="CollisionShape2D" parent="WorldMap/Collisions"]
+position = Vector2(272, 96)
+shape = SubResource("RectShape_divider_half")
+
+[node name="DividerBottom" type="CollisionShape2D" parent="WorldMap/Collisions"]
+position = Vector2(272, 192)
+shape = SubResource("RectShape_divider_half")
+
+[node name="Pillar1Col" type="CollisionShape2D" parent="WorldMap/Collisions"]
+position = Vector2(448, 178)
+shape = SubResource("RectShape_pillar_col")
+
+[node name="Pillar2Col" type="CollisionShape2D" parent="WorldMap/Collisions"]
+position = Vector2(672, 130)
+shape = SubResource("RectShape_pillar_col")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(64, 144)
+script = ExtResource("2_res")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+sprite_frames = SubResource("SpriteFrames_player")
+animation = &"idle_right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, 8)
+shape = SubResource("RectShape_player_body")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(3, 3)
+limit_left = 0
+limit_top = 0
+limit_right = 960
+limit_bottom = 256
+
+[node name="InteractArea" type="Area2D" parent="Player"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/InteractArea"]
+shape = SubResource("CircleShape_player_interact")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ObjectivePanel" type="NinePatchRect" parent="UI/HUD"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 490.0
+offset_bottom = 64.0
+texture = ExtResource("28_res")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Label" type="Label" parent="UI/HUD/ObjectivePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 8.0
+offset_right = -14.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_res")
+theme_override_font_sizes/font_size = 13
+text = "Ambil Security Override Chip di meja pos keamanan."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="TimerPanel" type="NinePatchRect" parent="UI/HUD"]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 60.0
+grow_horizontal = 0
+texture = ExtResource("28_res")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Label" type="Label" parent="UI/HUD/TimerPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.38, 0.42, 1)
+theme_override_fonts/font = ExtResource("6_res")
+theme_override_font_sizes/font_size = 14
+text = "OVERRIDE SYNC: 30.0s"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DialogBox" type="NinePatchRect" parent="UI/HUD"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -132.0
+offset_right = 320.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("29_res")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="NameTag" type="NinePatchRect" parent="UI/HUD/DialogBox"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = -18.0
+offset_right = 214.0
+offset_bottom = 10.0
+texture = ExtResource("30_res")
+patch_margin_left = 6
+patch_margin_top = 4
+patch_margin_right = 6
+patch_margin_bottom = 4
+
+[node name="Label" type="Label" parent="UI/HUD/DialogBox/NameTag"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.35, 0.85, 1, 1)
+theme_override_fonts/font = ExtResource("6_res")
+theme_override_font_sizes/font_size = 12
+text = "SYSTEM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextLabel" type="Label" parent="UI/HUD/DialogBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_res")
+theme_override_font_sizes/font_size = 15
+text = "..."
+autowrap_mode = 2
+
+[node name="AlertFlash" type="TextureRect" parent="UI/HUD"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("54_res")
+expand_mode = 1
+
+[node name="ItemPopup" type="NinePatchRect" parent="UI/HUD"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 80.0
+offset_right = 200.0
+offset_bottom = 144.0
+grow_horizontal = 2
+texture = ExtResource("31_res")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Icon" type="TextureRect" parent="UI/HUD/ItemPopup"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 54.0
+offset_bottom = 52.0
+texture = ExtResource("51_res")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/HUD/ItemPopup"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 12.0
+offset_right = 386.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.45, 0.95, 1, 1)
+theme_override_fonts/font = ExtResource("6_res")
+theme_override_font_sizes/font_size = 13
+text = "ITEM ACQUIRED:
+Security Override Chip"
+vertical_alignment = 1
+
+[node name="ChapterCompleteBanner" type="NinePatchRect" parent="UI/HUD"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -52.0
+offset_right = 260.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("55_res")
+patch_margin_left = 10
+patch_margin_top = 8
+patch_margin_right = 10
+patch_margin_bottom = 8
+
+[node name="Label" type="Label" parent="UI/HUD/ChapterCompleteBanner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.45, 1, 0.65, 1)
+theme_override_fonts/font = ExtResource("6_res")
+theme_override_font_sizes/font_size = 18
+text = "CHAPTER 3 - COMPLETED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FadeRect" type="ColorRect" parent="UI/HUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="EndScreen" type="Control" parent="UI/HUD"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/HUD/EndScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -50.0
+offset_right = 320.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.45, 0.95, 1, 1)
+theme_override_fonts/font = ExtResource("6_res")
+theme_override_font_sizes/font_size = 18
+text = "THE LOCKDOWN: BEGINNINGS
+CHAPTER 3 COMPLETED!
+
+(Set Next Chapter Scene di Inspector
+untuk lanjut ke Chapter 4)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OverdriveSyncUI" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_res")
+
+[node name="DimBg" type="ColorRect" parent="UI/OverdriveSyncUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.04, 0.08, 0.8)
+
+[node name="Board" type="NinePatchRect" parent="UI/OverdriveSyncUI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -135.0
+offset_right = 220.0
+offset_bottom = 135.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("53_res")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="TitleLabel" type="Label" parent="UI/OverdriveSyncUI/Board"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 14.0
+offset_bottom = 38.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.35, 0.85, 1, 1)
+theme_override_fonts/font = ExtResource("6_res")
+theme_override_font_sizes/font_size = 14
+text = "OVERDRIVE NODE A // SECURITY SYNC"
+horizontal_alignment = 1
+
+[node name="TargetLabel" type="Label" parent="UI/OverdriveSyncUI/Board"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 46.0
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_fonts/font = ExtResource("6_res")
+theme_override_font_sizes/font_size = 14
+text = "TARGET CODE: [ 04 ] [ 07 ] [ 02 ] [ 09 ]"
+horizontal_alignment = 1
+
+[node name="TumblerRow" type="HBoxContainer" parent="UI/OverdriveSyncUI/Board"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = -34.0
+offset_right = 152.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="StatusLabel" type="Label" parent="UI/OverdriveSyncUI/Board"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -38.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("5_res")
+theme_override_font_sizes/font_size = 12
+text = "ALIGNED: 0 / 4"
+horizontal_alignment = 1
+

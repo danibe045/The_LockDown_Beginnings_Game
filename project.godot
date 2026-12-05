@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="the_lockdown_beginnings"
-config/features=PackedStringArray("4.7", "Mobile")
+config/features=PackedStringArray("4.4", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]

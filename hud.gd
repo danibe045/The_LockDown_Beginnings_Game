@@ -17,13 +17,6 @@ var dialog_active: bool = false
 var _popup_tween: Tween
 
 func _ready() -> void:
-	print("objective_label: ", objective_label)
-	print("dialog_name: ", dialog_name)
-	print("dialog_text: ", dialog_text)
-	print("popup_title: ", popup_title)
-	print("popup_name: ", popup_name)
-	for label in [objective_label, dialog_name, dialog_text, popup_title, popup_name]:
-		label.add_theme_font_size_override("font_size", FONT_SIZE)
 	for label in [objective_label, dialog_name, dialog_text, popup_title, popup_name]:
 		label.add_theme_font_size_override("font_size", FONT_SIZE)
 	popup_title.text = "ITEM ACQUIRED"
@@ -52,10 +45,19 @@ func show_dialog(speaker: String, lines: Array) -> void:
 	_set_player_can_move(false)
 	dialog_name.text = speaker
 	dialog_box.show()
-	await get_tree().create_timer(0.15).timeout   # E yang sama tidak langsung menutup dialog
+	var tree := get_tree()
+	if tree == null:
+		return
+	await tree.create_timer(0.15).timeout
+	if not is_inside_tree():
+		return
 	for line in lines:
 		await _type_line(str(line))
+		if not is_inside_tree():
+			return
 		await _wait_for_confirm()
+		if not is_inside_tree():
+			return
 	dialog_box.hide()
 	dialog_active = false
 	_set_player_can_move(true)
@@ -65,18 +67,28 @@ func _type_line(line: String) -> void:
 	dialog_text.visible_characters = 0
 	var total := line.length()
 	var elapsed := 0.0
-	while dialog_text.visible_characters < total:
-		await get_tree().process_frame
+	while dialog_text.visible_characters < total and is_inside_tree():
+		var tree := get_tree()
+		if tree == null:
+			return
+		await tree.process_frame
+		if not is_inside_tree():
+			return
 		if Input.is_action_just_pressed("interact"):
-			break   # tekan E saat mengetik: tampilkan semua teks
+			break
 		elapsed += get_process_delta_time()
 		dialog_text.visible_characters = mini(total, int(elapsed * CHARS_PER_SEC))
 	dialog_text.visible_characters = -1
 
 func _wait_for_confirm() -> void:
 	dialog_arrow.show()
-	while true:
-		await get_tree().process_frame
+	while is_inside_tree():
+		var tree := get_tree()
+		if tree == null:
+			return
+		await tree.process_frame
+		if not is_inside_tree():
+			return
 		if Input.is_action_just_pressed("interact"):
 			break
 	dialog_arrow.hide()
@@ -95,4 +107,6 @@ func show_item(item_name: String, icon: Texture2D) -> void:
 	_popup_tween.tween_callback(popup.hide)
 
 func _set_player_can_move(value: bool) -> void:
-	get_tree().call_group("player", "set", "can_move", value)
+	var tree := get_tree()
+	if tree != null:
+		tree.call_group("player", "set", "can_move", value)

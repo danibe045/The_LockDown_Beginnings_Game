@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" format=3 uid="uid://bylak78vm5c1t"]
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://bylak78vm5c1t"]
 
 [ext_resource type="Texture2D" uid="uid://bcv3ejd3tun6l" path="res://art/chp1/lab_tiles/lab_tileset_32x32.png" id="1_rc8qu"]
 
