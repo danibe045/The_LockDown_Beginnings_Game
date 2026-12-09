@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://ct50dnff8oeph"]
+
+[ext_resource type="Script" uid="uid://clvgbri06qid0" path="res://main_menu.gd" id="1_06t4h"]
+[ext_resource type="Texture2D" uid="uid://b3je772qrm3fm" path="res://art/loading_screen/Main_menu.png" id="2_7vrkn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7vrkn"]
+bg_color = Color(0.043137256, 0.101960786, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.30980393, 0.8784314, 0.9411765, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jix8l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fu7sn"]
+bg_color = Color(0.07058824, 0.1882353, 0.36078432, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wou77"]
+bg_color = Color(0.019607844, 0.050980393, 0.12156863, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.30980393, 0.8784314, 0.9411765, 1)
+
+[node name="MainMenu" type="Control" unique_id=1864130222]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06t4h")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1688655909]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 4.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_7vrkn")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1425069270]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -147.125
+offset_top = -245.25
+offset_right = 147.125
+offset_bottom = -137.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=1084361054]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.30980393, 0.8784314, 0.9411765, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07058824, 0.1882353, 0.36078432, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_7vrkn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_jix8l")
+text = "Mulai"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1333677102]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_7vrkn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_jix8l")
+text = "Keluar"
+
+[node name="ConfirmQuit" type="Control" parent="." unique_id=171646712]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="ConfirmQuit" unique_id=1882503403]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="Panel" type="PanelContainer" parent="ConfirmQuit" unique_id=1799367152]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wou77")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ConfirmQuit/Panel" unique_id=338667790]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="ConfirmQuit/Panel/VBoxContainer" unique_id=1380631464]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Keluar dari game?"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ConfirmQuit/Panel/VBoxContainer" unique_id=1130037344]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="YesButton" type="Button" parent="ConfirmQuit/Panel/VBoxContainer/HBoxContainer" unique_id=1615370788]
+layout_mode = 2
+text = "Ya"
+
+[node name="NoButton" type="Button" parent="ConfirmQuit/Panel/VBoxContainer/HBoxContainer" unique_id=222331078]
+layout_mode = 2
+text = "Tidak"

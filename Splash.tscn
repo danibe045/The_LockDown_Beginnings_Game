@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b1lwv7nqrhs87"]
+
+[ext_resource type="Script" uid="uid://douv1d3crf8jt" path="res://splash.gd" id="1_0vf8b"]
+[ext_resource type="Texture2D" uid="uid://b3v52gtdmj1fd" path="res://art/loading_screen/Splash.png" id="2_wx0j5"]
+
+[node name="Splash" type="Control" unique_id=235571526]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0vf8b")
+
+[node name="Background" type="TextureRect" parent="." unique_id=2131420527]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_wx0j5")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Glow" type="TextureRect" parent="Background" unique_id=1062667887]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="PromptLabel" type="Label" parent="." unique_id=992488179]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.5
+offset_top = -98.0
+offset_right = 120.5
+offset_bottom = -75.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "\"TEKAN SEMBARANG TOMBOL\""
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1932681138]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
