@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cyhsuwpsr1rku"]
+
+[ext_resource type="Script" uid="uid://bp0sakrtjcrw2" path="res://loading_screen.gd" id="1_dhqi2"]
+[ext_resource type="Texture2D" uid="uid://cqccelsuxlpqy" path="res://art/loading_screen/loading_bg.png" id="1_ghsbh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dhqi2"]
+bg_color = Color(0.4828611, 0.5543928, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ghsbh"]
+bg_color = Color(0.30980393, 0.8784314, 0.9411765, 1)
+
+[node name="LoadingScreen" type="Control" unique_id=141516238]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dhqi2")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=32604762]
+layout_mode = 0
+offset_right = 958.0
+offset_bottom = 539.0
+texture = ExtResource("1_ghsbh")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="StatusLabel" type="Label" parent="." unique_id=355888160]
+layout_mode = 0
+offset_left = 279.0
+offset_top = 354.0
+offset_right = 409.0
+offset_bottom = 377.0
+text = "MEMUAT DATA..."
+
+[node name="PercentLabel" type="Label" parent="." unique_id=1132690625]
+layout_mode = 0
+offset_left = 629.0
+offset_top = 359.0
+offset_right = 669.0
+offset_bottom = 382.0
+text = "0%"
+horizontal_alignment = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1031919103]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 393.0
+offset_right = 677.0
+offset_bottom = 420.0
+theme_override_styles/background = SubResource("StyleBoxFlat_dhqi2")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ghsbh")
+show_percentage = false
