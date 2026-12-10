@@ -29,6 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://omgcou8dry1r" path="res://terminal.tscn" id="27_wpyio"]
 [ext_resource type="PackedScene" uid="uid://dpha8jgvrb0cl" path="res://flashdisk.tscn" id="28_mf1o5"]
 [ext_resource type="PackedScene" uid="uid://ds22s6q7jlm3q" path="res://hud.tscn" id="29_wpyio"]
+[ext_resource type="PackedScene" uid="uid://c0730unfiqfq0" path="res://PauseMenu.tscn" id="30_mf1o5"]
 
 [node name="Lab" type="Node2D" unique_id=1735430097]
 script = ExtResource("1_ildyr")
@@ -250,3 +251,5 @@ zoom = Vector2(2, 2)
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=591064819]
 
 [node name="HUD" parent="." unique_id=1428411324 instance=ExtResource("29_wpyio")]
+
+[node name="PauseMenu" parent="." unique_id=1295742905 instance=ExtResource("30_mf1o5")]
