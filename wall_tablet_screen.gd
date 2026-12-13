@@ -39,4 +39,8 @@ func interact(_player: Node = null) -> void:
 		return
 	
 	if Events.has_signal("dialog_requested"):
-		Events.dialog_requested.emit(judul_layar, isi_pesan)
+		var pin_berwarna := "[color=#4dffbe]" + GameState.airlock_pin + "[/color]"
+		var pesan_tampil: Array[String] = []
+		for baris in isi_pesan:
+			pesan_tampil.append(baris.replace("1247", pin_berwarna))
+		Events.dialog_requested.emit(judul_layar, pesan_tampil)

@@ -5,6 +5,8 @@ var is_valve_turned: bool = false
 var is_running: bool = false
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@onready var start_audio: AudioStreamPlayer2D = $StartAudio
+@onready var hum_loop_audio: AudioStreamPlayer2D = $HumLoopAudio
 
 func _ready() -> void:
 	if anim and anim.sprite_frames and anim.sprite_frames.has_animation("off"):
@@ -16,6 +18,8 @@ func _ready() -> void:
 		Events.fuse_installed.connect(_on_fuse_installed)
 	if Events.has_signal("valve_turned"):
 		Events.valve_turned.connect(_on_valve_turned)
+	if not start_audio.finished.is_connected(_on_start_audio_finished):
+		start_audio.finished.connect(_on_start_audio_finished)
 
 func _on_fuse_installed() -> void:
 	has_fuse_installed = true
@@ -49,6 +53,8 @@ func nyalakan_generator() -> void:
 	if anim and anim.sprite_frames and anim.sprite_frames.has_animation("on"):
 		anim.play("on")
 	
+	start_audio.play()
+	
 	# Nyalakan kabel lantai jika node kabel dimasukkan ke grup "generator_cables"
 	get_tree().call_group("generator_cables", "set_powered", true)
 	
@@ -60,3 +66,7 @@ func nyalakan_generator() -> void:
 		if body.is_in_group("player"):
 			body.current_interactable = null
 	$Interactable.set_deferred("monitoring", false)
+
+func _on_start_audio_finished() -> void:
+	if is_running:
+		hum_loop_audio.play()

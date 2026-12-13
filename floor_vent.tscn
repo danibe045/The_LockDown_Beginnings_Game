@@ -32,17 +32,17 @@ texture_closed = ExtResource("1_4q18q")
 texture_open = ExtResource("3_dpqe7")
 fuse_icon = ExtResource("4_d76m8")
 
-[node name="CoverSprite" type="Sprite2D" parent="." unique_id=943465703]
-visible = false
-texture = ExtResource("4_lqpwr")
+[node name="VentSprite" type="Sprite2D" parent="." unique_id=809986630]
+texture = ExtResource("1_4q18q")
 
 [node name="FuseSprite" type="AnimatedSprite2D" parent="." unique_id=1192690538]
 scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_5ecm4")
 animation = &"blink"
 
-[node name="VentSprite" type="Sprite2D" parent="." unique_id=809986630]
-texture = ExtResource("1_4q18q")
+[node name="CoverSprite" type="Sprite2D" parent="." unique_id=943465703]
+visible = false
+texture = ExtResource("4_lqpwr")
 
 [node name="Interactable" type="Area2D" parent="." unique_id=896062452]
 script = ExtResource("2_ycgxe")

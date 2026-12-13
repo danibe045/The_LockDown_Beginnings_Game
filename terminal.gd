@@ -1,14 +1,14 @@
 extends Node2D
 
-const REQUIRED_PIN := "1247"
-
 @export var tex_off: Texture2D
 @export var tex_insert: Texture2D
 @export var tex_verifying: Texture2D
 @export var tex_granted: Texture2D
-@export var pixel_font: Font  # Opsional: seret file font dari HUD ke slot ini di Inspector
+@export var pixel_font: Font 
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var unlock_audio: AudioStreamPlayer2D = $UnlockAudio
+@onready var denied_audio: AudioStreamPlayer2D = $DeniedAudio
 
 var busy: bool = false
 var unlocked: bool = false
@@ -33,9 +33,11 @@ func _on_interacted(_player: Node) -> void:
 		Events.dialog_requested.emit("SISTEM", ["Terminal tidak merespons."])
 		return
 	if not GameState.is_server_active:
+		denied_audio.play()
 		Events.dialog_requested.emit("TERMINAL", ["KONEKSI SERVER TERPUTUS. AKTIFKAN SERVER RACK TERLEBIH DAHULU."])
 		return
 	if not GameState.has_access_disk:
+		denied_audio.play()
 		Events.dialog_requested.emit("TERMINAL", ["INSERT ACCESS DEVICE"])
 		return
 
@@ -171,10 +173,11 @@ func _on_tombol_pin(tombol: String) -> void:
 	if tombol == "CLR":
 		pin_input = ""
 	elif tombol == "OK":
-		if pin_input == REQUIRED_PIN:
+		if pin_input == GameState.airlock_pin:
 			_tutup_keypad_pin()
 			_proses_otorisasi()
 		else:
+			denied_audio.play()
 			pin_input = ""
 			pin_display.text = "SALAH!"
 			return
@@ -196,8 +199,9 @@ func _proses_otorisasi() -> void:
 	busy = false
 	unlocked = true
 	sprite.texture = tex_granted
+	unlock_audio.play()
 
-	Events.dialog_requested.emit("TERMINAL", ["PIN 1247 DITERIMA. PINTU AIRLOCK TERBUKA!"])
+	Events.dialog_requested.emit("TERMINAL", ["PIN " + GameState.airlock_pin + " DITERIMA. PINTU AIRLOCK TERBUKA!"])
 	Events.door_unlocked.emit()
 
 	for body in $Interactable.get_overlapping_bodies():
