@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cdbcwrrpu45vo"]
+
+[ext_resource type="Script" uid="uid://7hwx1pm76r5d" path="res://server_rack.gd" id="1_blkro"]
+[ext_resource type="Texture2D" uid="uid://cqva4etpkl5cy" path="res://art/chp1/story_objects/server_rack_off.png" id="2_pf3ip"]
+[ext_resource type="Texture2D" uid="uid://cklbmb8axtrtg" path="res://art/chp1/story_objects/server_rack_on_1.png" id="3_7qyia"]
+[ext_resource type="Texture2D" uid="uid://c1lhlk44f4w2u" path="res://art/chp1/story_objects/server_rack_on_2.png" id="4_h8mxr"]
+[ext_resource type="Script" uid="uid://claww4uwbbigf" path="res://scripts/interactable.gd" id="5_8xjj6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ecm4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pf3ip")
+}],
+"loop": 1,
+"name": &"off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_7qyia")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_h8mxr")
+}],
+"loop": 1,
+"name": &"on",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ecm4"]
+size = Vector2(30, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44w1s"]
+size = Vector2(36, 48)
+
+[node name="ServerRack" type="StaticBody2D" unique_id=1785402875]
+script = ExtResource("1_blkro")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1066150164]
+sprite_frames = SubResource("SpriteFrames_5ecm4")
+animation = &"on"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=359035173]
+position = Vector2(0, 14)
+shape = SubResource("RectangleShape2D_5ecm4")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=1259266719]
+script = ExtResource("5_8xjj6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1025388236]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_44w1s")

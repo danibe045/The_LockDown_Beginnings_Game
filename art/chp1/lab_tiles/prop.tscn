@@ -2,10 +2,15 @@
 
 [ext_resource type="Script" uid="uid://cmuqem0mbqfl3" path="res://scripts/prop.gd" id="1_kypbe"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ooav6"]
+size = Vector2(63, 20)
+
 [node name="Prop" type="StaticBody2D" unique_id=442445999]
 collision_mask = 0
 script = ExtResource("1_kypbe")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=764935209]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=841900592]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=270010869]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_ooav6")
