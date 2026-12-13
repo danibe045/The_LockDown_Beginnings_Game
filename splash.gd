@@ -30,7 +30,6 @@ func _ready():
 	var blink = create_tween().set_loops()
 	blink.tween_property(prompt, "modulate:a", 0.2, 0.8)
 	blink.tween_property(prompt, "modulate:a", 1.0, 0.8)
-	AudioManager.play_music("menu", 2.0)
 
 func _setup_glow():
 	var g = Gradient.new()
@@ -68,7 +67,7 @@ func _unhandled_input(event):
 
 func _play_intro():
 	prompt.hide()
-	AudioManager.play_sfx("door")
+	# $DoorSound.play()  # aktifkan kalau sudah ada AudioStreamPlayer
 
 	var t = create_tween().set_parallel(true)
 
