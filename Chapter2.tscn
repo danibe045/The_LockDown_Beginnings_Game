@@ -98,6 +98,9 @@
 [ext_resource type="AudioStream" uid="uid://cu8ij74lvvbl0" path="res://sound/09_sfx_system_beep.wav" id="95_jp4rs"]
 [ext_resource type="AudioStream" uid="uid://barip1fjgjpxi" path="res://sound/07_sfx_item_pickup.wav" id="96_ecwjo"]
 
+[sub_resource type="CircleShape2D" id="CircleShape_interact"]
+radius = 24.0
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_server_door"]
 animations = [{
 "frames": [{
@@ -142,9 +145,6 @@ func _process(_delta: float) -> void:
 	if shape and has_node(\"BlockerShape\"):
 		$BlockerShape.disabled = shape.disabled
 "
-
-[sub_resource type="CircleShape2D" id="CircleShape_interact"]
-radius = 24.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_core_server"]
 animations = [{
@@ -513,9 +513,15 @@ texture = ExtResource("8_res")
 position = Vector2(208, 16)
 texture = ExtResource("8_res")
 
-[node name="C_Wall_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="C_Wall_6" type="Sprite2D" parent="WorldMap/Tiles" groups=["interactable"]]
 position = Vector2(208, 48)
 texture = ExtResource("11_res")
+
+[node name="InteractZone" type="Area2D" parent="WorldMap/Tiles/C_Wall_6"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/Tiles/C_Wall_6/InteractZone"]
+position = Vector2(0, 24)
+shape = SubResource("CircleShape_interact")
 
 [node name="C_Floor_6_2" type="Sprite2D" parent="WorldMap/Tiles"]
 position = Vector2(208, 80)
@@ -1023,9 +1029,15 @@ texture = ExtResource("22_res")
 position = Vector2(112, 72)
 texture = ExtResource("20_res")
 
-[node name="VendingMachine" type="Sprite2D" parent="WorldMap/Props"]
+[node name="VendingMachine" type="Sprite2D" parent="WorldMap/Props" groups=["interactable"]]
 position = Vector2(208, 60)
 texture = ExtResource("19_res")
+
+[node name="InteractZone" type="Area2D" parent="WorldMap/Props/VendingMachine"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/Props/VendingMachine/InteractZone"]
+position = Vector2(0, 16)
+shape = SubResource("CircleShape_interact")
 
 [node name="CorridorPuddle" type="Sprite2D" parent="WorldMap/Props"]
 position = Vector2(272, 128)
@@ -1036,17 +1048,35 @@ position = Vector2(416, 112)
 rotation = -1.5708
 texture = ExtResource("23_res")
 
-[node name="SwitchPanel" type="Sprite2D" parent="WorldMap/Props"]
+[node name="SwitchPanel" type="Sprite2D" parent="WorldMap/Props" groups=["interactable"]]
 position = Vector2(336, 48)
 texture = ExtResource("32_res")
 
-[node name="ServerRackLeft" type="Sprite2D" parent="WorldMap/Props"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/Props/SwitchPanel"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/Props/SwitchPanel/InteractZone"]
+position = Vector2(0, 24)
+shape = SubResource("CircleShape_interact")
+
+[node name="ServerRackLeft" type="Sprite2D" parent="WorldMap/Props" groups=["interactable"]]
 position = Vector2(528, 56)
 texture = ExtResource("39_res")
 
-[node name="ServerRackRight" type="Sprite2D" parent="WorldMap/Props"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/Props/ServerRackLeft"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/Props/ServerRackLeft/InteractZone"]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape_interact")
+
+[node name="ServerRackRight" type="Sprite2D" parent="WorldMap/Props" groups=["interactable"]]
 position = Vector2(688, 56)
 texture = ExtResource("39_res")
+
+[node name="InteractZone" type="Area2D" parent="WorldMap/Props/ServerRackRight"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/Props/ServerRackRight/InteractZone"]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape_interact")
 
 [node name="FlickerLight" type="Sprite2D" parent="WorldMap"]
 position = Vector2(160, 44)
@@ -1117,10 +1147,16 @@ position = Vector2(608, 60)
 sprite_frames = SubResource("SpriteFrames_core_server")
 animation = &"off"
 
-[node name="ServerFan" type="AnimatedSprite2D" parent="WorldMap"]
+[node name="ServerFan" type="AnimatedSprite2D" parent="WorldMap" groups=["interactable"]]
 position = Vector2(656, 48)
 sprite_frames = SubResource("SpriteFrames_server_fan")
 animation = &"idle"
+
+[node name="InteractZone" type="Area2D" parent="WorldMap/ServerFan"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/ServerFan/InteractZone"]
+position = Vector2(0, 24)
+shape = SubResource("CircleShape_interact")
 
 [node name="CoreTerminal" type="Sprite2D" parent="WorldMap" groups=["interactable"]]
 position = Vector2(560, 112)
