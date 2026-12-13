@@ -28,6 +28,11 @@ func _ready() -> void:
 	minimap.player = $World/Player
 	add_child(minimap)
 	move_child(minimap, $HUD.get_index())
+
+	# Menu jeda (Esc) - ditambahkan paling akhir agar Esc diperiksa lebih dulu
+	var pause_menu := preload("res://PauseMenu.tscn").instantiate()
+	pause_menu.player = $World/Player
+	add_child(pause_menu)
 	Events.door_unlocked.connect(func(): _door_unlocked = true)
 	ambient.color = DARK
 	emergency.visible = true
