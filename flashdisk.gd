@@ -10,7 +10,3 @@ func _on_interacted(_player: Node) -> void:
 	GameState.has_access_disk = true
 	Events.item_acquired.emit("Security Access Disk", icon)
 	queue_free()
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

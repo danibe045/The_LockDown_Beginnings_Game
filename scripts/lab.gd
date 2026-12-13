@@ -7,6 +7,8 @@ const POWERED := Color(0.8, 0.86, 0.96)    # terang setelah listrik menyala
 @onready var emergency: Node2D = $Lights/EmergencyLights
 @onready var monitors: Node2D = $Lights/MonitorLights
 
+@onready var rect: Rect2i = $WallLayer.get_used_rect()
+@onready var cam: Camera2D = $World/Player/Camera2D
 var pulse: Tween
 
 func _ready() -> void:
@@ -15,12 +17,69 @@ func _ready() -> void:
 	emergency.visible = true
 	monitors.visible = false
 	_start_pulse()
-	$FloorObjects/PressurePlate.pressed.connect($World/PowerPanel.activate)
+
+	# Hubungkan pelat tekan gudang ke PowerPanel (aman untuk nama PressurePlate / PressurePlateGudang)
+	var plate := get_node_or_null("FloorObjects/PressurePlateGudang")
+	if not plate:
+		plate = get_node_or_null("FloorObjects/PressurePlate")
+	if plate and has_node("World/PowerPanel"):
+		plate.pressed.connect($World/PowerPanel.activate)
+
+	# Efek pencahayaan saat listrik utama pulih
 	Events.power_restored.connect(_on_power_restored)
-	Events.objective_changed.emit("Temukan cara keluar dari lab.")
-	Events.power_restored.connect(func(): Events.objective_changed.emit("Cari perangkat akses untuk terminal."))
-	Events.item_acquired.connect(func(_n, _i): Events.objective_changed.emit("Gunakan perangkat di terminal."))
-	Events.door_unlocked.connect(func(): Events.objective_changed.emit("Keluar lewat pintu."))
+
+	# --- ALUR PETUNJUK OBJECTIVE HUD (KIRI ATAS) ---
+	Events.objective_changed.emit("Jelajahi lab dan cari cara memulihkan daya listrik.")
+	Events.item_acquired.connect(_on_item_acquired)
+
+	Events.maintenance_door_opened.connect(func():
+		Events.objective_changed.emit("Cari peralatan di dalam ruang maintenance."))
+
+	Events.wrench_collected.connect(func():
+		Events.objective_changed.emit("Bongkar ventilasi lantai di ruang maintenance."))
+
+	Events.fuse_collected.connect(func():
+		Events.objective_changed.emit("Pasang sekering ke kotak sekering (Fuse Box)."))
+
+	Events.fuse_installed.connect(func():
+		Events.objective_changed.emit("Putar katup pipa dan nyalakan generator."))
+
+	Events.generator_started.connect(func():
+		Events.objective_changed.emit("Dorong peti ke atas pelat tekan di gudang."))
+
+	Events.power_restored.connect(func():
+		Events.objective_changed.emit("Aktifkan server utama, baca kode PIN, dan ambil access disk."))
+
+	if Events.has_signal("server_activated"):
+		Events.server_activated.connect(func():
+			Events.objective_changed.emit("Masukkan access disk dan PIN di terminal."))
+
+	Events.door_unlocked.connect(func():
+		Events.objective_changed.emit("Keluar melalui pintu airlock."))
+
+	Events.fuse_installed.connect(_cek_siap_nyalakan_generator)
+	Events.valve_turned.connect(_cek_siap_nyalakan_generator)
+
+	# Batas kamera mengikuti ukuran TileMap WallLayer
+	cam.limit_left = rect.position.x * 32
+	cam.limit_top = rect.position.y * 32
+	cam.limit_right = (rect.position.x + rect.size.x) * 32
+	cam.limit_bottom = (rect.position.y + rect.size.y) * 32
+	cam.limit_smoothed = true
+
+func _on_item_acquired(item_name: String, _icon: Texture2D) -> void:
+	match item_name:
+		"Maintenance Keycard":
+			Events.objective_changed.emit("Buka pintu ruang maintenance dengan keycard.")
+		"Wrench":
+			Events.objective_changed.emit("Bongkar ventilasi lantai di ruang maintenance.")
+		"Industrial Fuse":
+			Events.objective_changed.emit("Pasang sekering ke kotak sekering (Fuse Box).")
+		"Security Access Disk":
+			if GameState.is_server_active:
+				Events.objective_changed.emit("Masukkan access disk dan PIN di terminal.")
+			else:
+				Events.objective_changed.emit("Aktifkan server utama dan baca kode PIN.")
 
 func _start_pulse() -> void:
 	pulse = create_tween().set_loops()
@@ -46,6 +105,10 @@ func _finish_power_on() -> void:
 	for lamp in get_tree().get_nodes_in_group("emergency_lamp"):
 		lamp.texture = preload("res://art/chp1/extras_ch1/wall_face_emergency_off.png")
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _cek_siap_nyalakan_generator() -> void:
+	if GameState.is_fuse_installed and GameState.is_valve_turned:
+		Events.objective_changed.emit("Nyalakan generator utama.")
+	elif GameState.is_fuse_installed:
+		Events.objective_changed.emit("Putar katup pipa bahan bakar.")
+	elif GameState.is_valve_turned:
+		Events.objective_changed.emit("Pasang sekering ke kotak sekering (Fuse Box).")

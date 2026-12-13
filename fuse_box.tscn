@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ca2qk1c7h084c"]
+
+[ext_resource type="Script" uid="uid://cbmmu4p8g76as" path="res://fuse_box.gd" id="1_wp4kf"]
+[ext_resource type="Texture2D" uid="uid://dyqjqyqjxomao" path="res://art/chp1/group2_props/wall_props/fuse_box_open_missing.png" id="2_eee03"]
+[ext_resource type="Texture2D" uid="uid://vvt05m73q4k2" path="res://art/chp1/group2_props/wall_props/fuse_box_open_full.png" id="3_s4g3k"]
+[ext_resource type="Script" uid="uid://claww4uwbbigf" path="res://scripts/interactable.gd" id="5_phy72"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ecm4"]
+size = Vector2(25, 18)
+
+[node name="FuseBox" type="Node2D" unique_id=73274646]
+script = ExtResource("1_wp4kf")
+texture_missing = ExtResource("2_eee03")
+texture_full = ExtResource("3_s4g3k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1515711929]
+texture = ExtResource("2_eee03")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=1071714616]
+script = ExtResource("5_phy72")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1184835180]
+position = Vector2(0, 18)
+shape = SubResource("RectangleShape2D_5ecm4")
