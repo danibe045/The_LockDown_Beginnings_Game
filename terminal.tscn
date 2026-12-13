@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://omgcou8dry1r"]
+[gd_scene load_steps=8 format=3 uid="uid://omgcou8dry1r"]
 
 [ext_resource type="Script" uid="uid://05a31g02rayt" path="res://terminal.gd" id="1_i03jj"]
 [ext_resource type="Texture2D" uid="uid://cfyna6klrr7a2" path="res://art/chp1/story_objects/terminal_off.png" id="2_icv5u"]
@@ -6,10 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://gd81p51hlw3n" path="res://art/chp1/story_objects/terminal_verifying.png" id="4_17afq"]
 [ext_resource type="Texture2D" uid="uid://d23lwu84bnto5" path="res://art/chp1/story_objects/terminal_granted.png" id="5_luixy"]
 [ext_resource type="Script" uid="uid://claww4uwbbigf" path="res://scripts/interactable.gd" id="6_a3cu2"]
-[ext_resource type="AudioStream" uid="uid://cu8ij74lvvbl0" path="res://sound/09_sfx_system_beep.wav" id="7_icv5u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5ecm4"]
-size = Vector2(40, 40)
+size = Vector2(35, 30)
 
 [node name="Terminal" type="Node2D"]
 script = ExtResource("1_i03jj")
@@ -25,8 +24,5 @@ texture = ExtResource("2_icv5u")
 script = ExtResource("6_a3cu2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
-position = Vector2(0, 32)
+position = Vector2(0, 25)
 shape = SubResource("RectangleShape2D_5ecm4")
-
-[node name="SFXSystemBeep" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("7_icv5u")

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ex2h8k3nr2jx" path="res://scripts/Chapter2Controller.gd" id="1_res"]
 [ext_resource type="Script" path="res://scripts/PlayerController.gd" id="2_res"]
-[ext_resource type="Script" path="res://scripts/NetworkRoutingPuzzle.gd" id="3_res"]
+[ext_resource type="Script" uid="uid://biiv7owa5mejg" path="res://scripts/NetworkRoutingPuzzle.gd" id="3_res"]
 [ext_resource type="Script" path="res://scripts/CCTVMonitorUI.gd" id="4_res"]
 [ext_resource type="Script" path="res://scripts/FloorCableSegment.gd" id="5_res"]
 [ext_resource type="FontFile" uid="uid://64xwys1syued" path="res://fonts/Silkscreen/Silkscreen-Regular.ttf" id="6_res"]

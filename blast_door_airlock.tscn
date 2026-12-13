@@ -1,0 +1,81 @@
+[gd_scene load_steps=0 format=3 uid="uid://diqjqsr2hnd5f"]
+
+[ext_resource type="Script" uid="uid://norba0xe201r" path="res://blast_door_airlock.gd" id="1_6efes"]
+[ext_resource type="Texture2D" uid="uid://b72lb1ln28m2b" path="res://art/chp1/group1_structure/doors/blast_door_3x3_locked.png" id="2_cigvc"]
+[ext_resource type="Texture2D" uid="uid://f64ayghkn33k" path="res://art/chp1/group1_structure/doors/blast_door_3x3_open.png" id="3_fsxlf"]
+[ext_resource type="Texture2D" uid="uid://bvlwfnb1kc3o7" path="res://art/chp1/group1_structure/doors/blast_door_3x3_opening_1.png" id="4_gytx5"]
+[ext_resource type="Texture2D" uid="uid://dedj1p3nenit4" path="res://art/chp1/group1_structure/doors/blast_door_3x3_opening_2.png" id="5_dvst1"]
+[ext_resource type="Texture2D" uid="uid://bgqu76gflaf4g" path="res://art/chp1/group1_structure/doors/blast_door_3x3_closed_unlocked.png" id="6_5lj1l"]
+[ext_resource type="AudioStream" uid="uid://dklp1ysrmbtmy" path="res://sound/02_sfx_door_locked.wav" id="7_locked"]
+[ext_resource type="AudioStream" uid="uid://cfdjdc8avxxdn" path="res://sound/08_sfx_door_open.wav" id="8_open"]
+[ext_resource type="AudioStream" uid="uid://cu8ij74lvvbl0" path="res://sound/09_sfx_system_beep.wav" id="9_beep"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ecm4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_cigvc")
+}],
+"loop": 1,
+"name": &"locked",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_fsxlf")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_gytx5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dvst1")
+}],
+"loop": 0,
+"name": &"opening",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_5lj1l")
+}],
+"loop": 0,
+"name": &"unlocked",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ecm4"]
+size = Vector2(100, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44w1s"]
+size = Vector2(70, 32)
+
+[node name="BlastDoorAirlock" type="StaticBody2D" unique_id=1727840992]
+script = ExtResource("1_6efes")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=376484263]
+sprite_frames = SubResource("SpriteFrames_5ecm4")
+animation = &"open"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=254938910]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_5ecm4")
+
+[node name="ExitArea" type="Area2D" parent="." unique_id=1382919936]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" unique_id=273706942]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_44w1s")
+
+[node name="SFXDoorLocked" type="AudioStreamPlayer" parent="." unique_id=801000001]
+stream = ExtResource("7_locked")
+
+[node name="SFXDoorOpen" type="AudioStreamPlayer" parent="." unique_id=801000002]
+stream = ExtResource("8_open")
+
+[node name="SFXSystemBeep" type="AudioStreamPlayer" parent="." unique_id=801000003]
+stream = ExtResource("9_beep")

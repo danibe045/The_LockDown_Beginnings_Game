@@ -1,0 +1,25 @@
+[gd_scene load_steps=0 format=3 uid="uid://demm1qctav1hh"]
+
+[ext_resource type="Script" uid="uid://behwffpnxrsss" path="res://pipe_wall_valve.gd" id="1_oovhd"]
+[ext_resource type="Texture2D" uid="uid://bp2ogx33ikljj" path="res://art/chp1/group3_paths_items/pipes/pipe_wall_valve.png" id="2_wjsld"]
+[ext_resource type="Script" uid="uid://claww4uwbbigf" path="res://scripts/interactable.gd" id="3_oovhd"]
+[ext_resource type="AudioStream" uid="uid://df1qhehg8pvun" path="res://sound/12_sfx_cable_rotate.wav" id="4_turn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ecm4"]
+size = Vector2(25, 40)
+
+[node name="PipeWallValve" type="Node2D" unique_id=486682520]
+script = ExtResource("1_oovhd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=479747549]
+texture = ExtResource("2_wjsld")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=680332741]
+script = ExtResource("3_oovhd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=123336018]
+position = Vector2(6, 0)
+shape = SubResource("RectangleShape2D_5ecm4")
+
+[node name="SFXTurn" type="AudioStreamPlayer" parent="." unique_id=123336019]
+stream = ExtResource("4_turn")

@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://cwoi78au6q7uq" path="res://art/chp1/player_frames/player_walk_up_3.png" id="20_ny14h"]
 [ext_resource type="Texture2D" uid="uid://bvebo5qrcrkgs" path="res://art/chp1/player_frames/player_walk_up_4.png" id="21_ibah8"]
 [ext_resource type="Texture2D" uid="uid://c458nlfbs2xln" path="res://art/chp1/ui_assets/key_e.png" id="22_3iwfv"]
+[ext_resource type="AudioStream" uid="uid://c82737jmflrt0" path="res://audio/sfx/jalan2.mp3" id="23_7lmhl"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_44w1s"]
 animations = [{
@@ -112,7 +113,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5ecm4"]
-size = Vector2(18, 10)
+size = Vector2(16, 10)
 
 [node name="Player" type="CharacterBody2D" unique_id=1785323334 groups=["player"]]
 collision_layer = 2
@@ -133,3 +134,7 @@ shape = SubResource("RectangleShape2D_5ecm4")
 visible = false
 position = Vector2(0, -34)
 texture = ExtResource("22_3iwfv")
+
+[node name="Footsteps" type="AudioStreamPlayer" parent="." unique_id=1069455770]
+stream = ExtResource("23_7lmhl")
+bus = &"SFX"
