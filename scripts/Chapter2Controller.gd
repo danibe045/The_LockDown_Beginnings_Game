@@ -48,6 +48,11 @@ var tex_console_cctv := preload("res://art/chp2/story_objects/security_console_c
 var tex_console_glitch := preload("res://art/chp2/story_objects/security_console_glitch.png")
 
 func _ready() -> void:
+	# Menu jeda (Esc) - ditambahkan paling akhir agar Esc diperiksa lebih dulu
+	var pause_menu := preload("res://PauseMenu.tscn").instantiate()
+	pause_menu.player = player
+	add_child(pause_menu)
+
 	player.interacted_with.connect(_on_player_interact)
 	routing_ui.puzzle_solved.connect(_on_routing_puzzle_solved)
 	routing_ui.puzzle_closed.connect(func(): player.can_move = true)

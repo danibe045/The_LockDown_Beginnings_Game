@@ -61,6 +61,11 @@ var tex_beacon_off := preload("res://art/chp3/story_objects/alarm_beacon_off.png
 var tex_beacon_on := preload("res://art/chp3/story_objects/alarm_beacon_on.png")
 
 func _ready() -> void:
+	# Menu jeda (Esc) - ditambahkan paling akhir agar Esc diperiksa lebih dulu
+	var pause_menu := preload("res://PauseMenu.tscn").instantiate()
+	pause_menu.player = player
+	add_child(pause_menu)
+
 	player.interacted_with.connect(_on_player_interact)
 	patrol_cam.player_spotted.connect(_on_player_spotted)
 	patrol_drone.player_spotted.connect(_on_player_spotted)
