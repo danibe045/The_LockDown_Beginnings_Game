@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://gd81p51hlw3n" path="res://art/chp1/story_objects/terminal_verifying.png" id="4_17afq"]
 [ext_resource type="Texture2D" uid="uid://d23lwu84bnto5" path="res://art/chp1/story_objects/terminal_granted.png" id="5_luixy"]
 [ext_resource type="Script" uid="uid://claww4uwbbigf" path="res://scripts/interactable.gd" id="6_a3cu2"]
+[ext_resource type="AudioStream" uid="uid://cn426khtx32pg" path="res://audio/beep_unlock_b_chime.wav" id="7_omadn"]
+[ext_resource type="AudioStream" uid="uid://2gyshy0oornf" path="res://audio/beep_denied_c_buzzer.wav" id="8_17afq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5ecm4"]
 size = Vector2(35, 30)
@@ -26,3 +28,9 @@ script = ExtResource("6_a3cu2")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=2032237361]
 position = Vector2(0, 25)
 shape = SubResource("RectangleShape2D_5ecm4")
+
+[node name="UnlockAudio" type="AudioStreamPlayer2D" parent="." unique_id=1661320871]
+stream = ExtResource("7_omadn")
+
+[node name="DeniedAudio" type="AudioStreamPlayer2D" parent="." unique_id=1266605458]
+stream = ExtResource("8_17afq")

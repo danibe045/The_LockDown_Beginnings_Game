@@ -15,6 +15,15 @@ var is_power_restored: bool = false
 var is_server_active: bool = false
 
 var power_on: bool = false
+var airlock_pin: String = "1247"
+
+
+func _ready() -> void:
+	acak_pin()
+
+
+func acak_pin() -> void:
+	airlock_pin = "%04d" % randi_range(0, 9999)
 
 
 func reset() -> void:
@@ -29,3 +38,4 @@ func reset() -> void:
 	is_power_restored = false
 	is_server_active = false
 	power_on = false
+	acak_pin()

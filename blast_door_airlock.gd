@@ -10,6 +10,8 @@ var state: DoorState = DoorState.LOCKED
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var door_col: CollisionShape2D = $CollisionShape2D
 @onready var exit_area: Area2D = $ExitArea
+@onready var unlock_audio: AudioStreamPlayer2D = $UnlockAudio
+@onready var denied_audio: AudioStreamPlayer2D = $DeniedAudio
 
 func _ready() -> void:
 	state = DoorState.LOCKED
@@ -52,6 +54,7 @@ func unlock_and_open() -> void:
 	# 1. Indikator berubah kuning/hijau (unlocked)
 	state = DoorState.UNLOCKED
 	_play_anim("unlocked")
+	unlock_audio.play()
 	await get_tree().create_timer(0.4).timeout
 	
 	# 2. Pintu bergeser membuka (opening)
@@ -69,8 +72,10 @@ func unlock_and_open() -> void:
 		exit_area.set_deferred("monitoring", true)
 
 func interact(_player: Node = null) -> void:
-	if state == DoorState.LOCKED and Events.has_signal("dialog_requested"):
-		Events.dialog_requested.emit("AIRLOCK", ["PINTU KELUAR TERKUNCI. OTORISASI MELALUI TERMINAL UTAMA."])
+	if state == DoorState.LOCKED:
+		denied_audio.play()
+		if Events.has_signal("dialog_requested"):
+			Events.dialog_requested.emit("AIRLOCK", ["PINTU KELUAR TERKUNCI. OTORISASI MELALUI TERMINAL UTAMA."])
 
 func _on_exit_area_body_entered(body: Node2D) -> void:
 	if state != DoorState.OPEN:

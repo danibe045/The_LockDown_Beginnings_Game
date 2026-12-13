@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://bvlwfnb1kc3o7" path="res://art/chp1/group1_structure/doors/blast_door_3x3_opening_1.png" id="4_gytx5"]
 [ext_resource type="Texture2D" uid="uid://dedj1p3nenit4" path="res://art/chp1/group1_structure/doors/blast_door_3x3_opening_2.png" id="5_dvst1"]
 [ext_resource type="Texture2D" uid="uid://bgqu76gflaf4g" path="res://art/chp1/group1_structure/doors/blast_door_3x3_closed_unlocked.png" id="6_5lj1l"]
+[ext_resource type="AudioStream" uid="uid://clq5tlei6e4t8" path="res://audio/beep_unlock_c_klunk.wav" id="7_fsxlf"]
+[ext_resource type="AudioStream" uid="uid://coj1o3avmrlfi" path="res://audio/beep_denied_a_keycard.wav" id="8_gytx5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5ecm4"]
 animations = [{
@@ -67,3 +69,9 @@ shape = SubResource("RectangleShape2D_5ecm4")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" unique_id=273706942]
 position = Vector2(0, -16)
 shape = SubResource("RectangleShape2D_44w1s")
+
+[node name="UnlockAudio" type="AudioStreamPlayer2D" parent="." unique_id=1483620604]
+stream = ExtResource("7_fsxlf")
+
+[node name="DeniedAudio" type="AudioStreamPlayer2D" parent="." unique_id=13146523]
+stream = ExtResource("8_gytx5")

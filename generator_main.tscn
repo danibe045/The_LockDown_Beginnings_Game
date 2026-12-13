@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://bw5kdsis65k7y" path="res://art/chp1/group2_props/machines/generator_on_1.png" id="3_2uu04"]
 [ext_resource type="Texture2D" uid="uid://0poktcenyxdg" path="res://art/chp1/group2_props/machines/generator_on_2.png" id="4_0xhqu"]
 [ext_resource type="Script" uid="uid://claww4uwbbigf" path="res://scripts/interactable.gd" id="5_5o4il"]
+[ext_resource type="AudioStream" uid="uid://5dbgsejj1o41" path="res://audio/generator_start.wav" id="6_2uu04"]
+[ext_resource type="AudioStream" uid="uid://dmnwck4h5p7np" path="res://audio/generator_hum_loop.wav" id="7_0xhqu"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5ecm4"]
 animations = [{
@@ -51,3 +53,11 @@ script = ExtResource("5_5o4il")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1662883614]
 position = Vector2(0, 11)
 shape = SubResource("RectangleShape2D_5ecm4")
+
+[node name="StartAudio" type="AudioStreamPlayer2D" parent="." unique_id=1740727910]
+stream = ExtResource("6_2uu04")
+
+[node name="HumLoopAudio" type="AudioStreamPlayer2D" parent="." unique_id=1223122700]
+stream = ExtResource("7_0xhqu")
+volume_db = -4.0
+max_distance = 450.0
