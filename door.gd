@@ -1,24 +1,19 @@
 extends StaticBody2D
 
-enum State { LOCKED, UNLOCKED, OPEN }
-var state: State = State.LOCKED
+var is_open: bool = false
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
-@onready var shape: CollisionShape2D = $CollisionShape2D
 
 func _ready() -> void:
-	anim.play("locked")
-	Events.door_unlocked.connect(unlock)
+	_play_anim("locked")
 	$Interactable.interacted.connect(_on_interacted)
 
-func unlock() -> void:
-	if state != State.LOCKED:
+func _on_interacted(_player: Node) -> void:
+	if is_open:
 		return
-	state = State.UNLOCKED
-	anim.play("unlocked")
 
-func open() -> void:
-	if state != State.UNLOCKED:
+	if not GameState.has_keycard:
+		Events.dialog_requested.emit("SISTEM", ["PINTU TERKUNCI. BUTUH MAINTENANCE KEYCARD."])
 		return
 	state = State.OPEN
 	anim.play("opening")
@@ -31,13 +26,19 @@ func open() -> void:
 			body.current_interactable = null
 	$Interactable.set_deferred("monitoring", false)
 
-func _on_interacted(_player: Node) -> void:
-	match state:
-		State.LOCKED:
-			Events.dialog_requested.emit("SISTEM", ["DOOR LOCKED"])
-		State.UNLOCKED:
-			open()
+	Events.dialog_requested.emit("SISTEM", ["AKSES DITERIMA. PINTU MAINTENANCE TERBUKA."])
+	Events.maintenance_door_opened.emit()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	# Urutan 4 animasi: locked -> unlocked -> opening -> open
+	_play_anim("unlocked")
+	await get_tree().create_timer(0.35).timeout
+
+	if anim and anim.sprite_frames and anim.sprite_frames.has_animation("opening"):
+		anim.play("opening")
+		await anim.animation_finished
+
+	_play_anim("open")
+
+func _play_anim(nama: String) -> void:
+	if anim and anim.sprite_frames and anim.sprite_frames.has_animation(nama):
+		anim.play(nama)

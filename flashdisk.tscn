@@ -21,7 +21,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5ecm4"]
-size = Vector2(40, 40)
+size = Vector2(37, 30)
 
 [node name="Flashdisk" type="Node2D" unique_id=914547537]
 script = ExtResource("1_suihk")
@@ -35,4 +35,5 @@ animation = &"blink"
 script = ExtResource("5_0565s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1920749524]
+position = Vector2(9, 6)
 shape = SubResource("RectangleShape2D_5ecm4")

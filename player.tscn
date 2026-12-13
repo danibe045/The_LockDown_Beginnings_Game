@@ -113,7 +113,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5ecm4"]
-size = Vector2(18, 10)
+size = Vector2(16, 10)
 
 [node name="Player" type="CharacterBody2D" unique_id=1785323334 groups=["player"]]
 collision_layer = 2
