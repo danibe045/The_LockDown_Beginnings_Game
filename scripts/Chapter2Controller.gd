@@ -227,7 +227,6 @@ func _interact_core_terminal() -> void:
 	if not server_door_unlocked:
 		return
 
-	# Tahap 1: Percobaan booting pertama gagal (Overheat & Unsynced)
 	if not core_boot_attempted:
 		core_boot_attempted = true
 		current_state = SeqState.SEQ_2_4B_COOLING_AND_RACKS
@@ -238,7 +237,6 @@ func _interact_core_terminal() -> void:
 		objective_label.text = "Nyalakan Server Fan dan periksa kedua Rak Server."
 		return
 
-	# Tahap 2: Mengecek kesiapan kipas & kedua rak
 	if not fan_activated or not rack_left_checked or not rack_right_checked:
 		sfx_system_beep.play()
 		var missing := []
@@ -251,7 +249,6 @@ func _interact_core_terminal() -> void:
 		await _show_dialogue("TERMINAL", "DIAGNOSTIK BELUM LENGKAP. PERIKSA: " + ", ".join(missing) + ".")
 		return
 
-	# Tahap 3: Booting Core Server berhasil
 	if not core_server_online:
 		core_server_online = true
 		sfx_server_boot.play()
@@ -264,7 +261,6 @@ func _interact_core_terminal() -> void:
 		await _show_dialogue("SYSTEM", "CORE SERVER ONLINE. REKAMAN CCTV SIAP DIAKSES.")
 		return
 
-	# Tahap 4: Registrasi Master Keycard sebelum membuka AdminDoor
 	if has_master_keycard and not keycard_registered:
 		keycard_registered = true
 		sfx_keycard_beep.play()

@@ -15,6 +15,7 @@ var digit_buttons: Array[Button] = []
 @onready var sfx_click: AudioStreamPlayer = $SFXClick
 @onready var sfx_match: AudioStreamPlayer = $SFXMatch
 
+
 func _ready() -> void:
 	visible = false
 	for i in range(4):
@@ -25,27 +26,34 @@ func _ready() -> void:
 		grid_box.add_child(btn)
 		digit_buttons.append(btn)
 
-func open_puzzle(terminal_id: String) -> void:
+
+func open_puzzle(terminal_id: String, custom_code: Array[int], clue_found: bool) -> void:
 	current_terminal = terminal_id
+	target_digits = custom_code
 	visible = true
+
 	if terminal_id == "A":
 		title_label.text = "OVERDRIVE NODE A // SECURITY SYNC"
-		target_digits = [4, 7, 2, 9]
 	else:
 		title_label.text = "OVERDRIVE NODE B // FINAL LOCKDOWN"
-		target_digits = [8, 3, 5, 1]
 
-	target_label.text = "TARGET CODE:  [ %02d ]  [ %02d ]  [ %02d ]  [ %02d ]" % [
-		target_digits[0], target_digits[1], target_digits[2], target_digits[3]
-	]
+	if clue_found:
+		target_label.text = "DECRYPTED PIN:  [ %02d ]  [ %02d ]  [ %02d ]  [ %02d ]" % [
+			target_digits[0], target_digits[1], target_digits[2], target_digits[3]
+		]
+	else:
+		target_label.text = "PIN UNKNOWN: [ ?? ] [ ?? ] [ ?? ] [ ?? ] (CEK LOKER!)"
+
 	for i in range(4):
 		current_digits[i] = (target_digits[i] + 3 + i) % 10
 	_refresh_ui()
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("ui_cancel"):
 		visible = false
 		puzzle_closed.emit()
+
 
 func _on_tumbler_pressed(idx: int) -> void:
 	current_digits[idx] = (current_digits[idx] + 1) % 10
@@ -55,6 +63,7 @@ func _on_tumbler_pressed(idx: int) -> void:
 		sfx_click.play()
 	_refresh_ui()
 	_check_solved()
+
 
 func _refresh_ui() -> void:
 	var matched := 0
@@ -69,6 +78,7 @@ func _refresh_ui() -> void:
 			btn.text = "%02d\n[+]" % current_digits[i]
 			btn.modulate = Color(0.65, 0.9, 1.0, 1.0)
 	status_label.text = "ALIGNED: %d / 4  (CLICK TUMBLERS OR ESC)" % matched
+
 
 func _check_solved() -> void:
 	for i in range(4):
