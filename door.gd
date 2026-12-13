@@ -22,6 +22,7 @@ func open() -> void:
 		return
 	state = State.OPEN
 	anim.play("opening")
+	AudioManager.play_sfx("door")   # <-- di sini
 	await anim.animation_finished
 	anim.play("open")
 	shape.set_deferred("disabled", true)

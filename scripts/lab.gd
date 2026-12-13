@@ -10,6 +10,7 @@ const POWERED := Color(0.8, 0.86, 0.96)    # terang setelah listrik menyala
 var pulse: Tween
 
 func _ready() -> void:
+	AudioManager.stop_music(1.0)
 	GameState.reset()
 	ambient.color = DARK
 	emergency.visible = true

@@ -28,6 +28,8 @@ static func style_button(b: Button, width: float = 240.0):
 	b.add_theme_color_override("font_pressed_color", DARK)
 	b.add_theme_font_size_override("font_size", 22)
 	b.custom_minimum_size = Vector2(width, 48)
+	b.custom_minimum_size = Vector2(width, 48)
+	AudioManager.hook_button(b)
 
 static func style_slider(s: HSlider):
 	var track = make_box(DARK, NEON, 1, 0)

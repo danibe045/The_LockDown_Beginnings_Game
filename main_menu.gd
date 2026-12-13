@@ -13,6 +13,7 @@ const DARK_HOVER := Color("0a2a40")
 @onready var no_btn: Button = $ConfirmQuit/Panel/VBoxContainer/HBoxContainer/NoButton
 
 func _ready():
+	AudioManager.play_music("menu")
 	for b in [start_btn, settings_btn, quit_btn, yes_btn, no_btn]:
 		_style_neon(b)
 	settings_btn.pressed.connect(_on_settings_pressed)
@@ -21,6 +22,10 @@ func _ready():
 	for b in [yes_btn, no_btn]:
 		b.custom_minimum_size = Vector2(120, 44)
 		b.pivot_offset = b.custom_minimum_size / 2.0
+		
+	for b in [start_btn, settings_btn, quit_btn, yes_btn, no_btn]:
+		_style_neon(b)
+		AudioManager.hook_button(b)
 
 	start_btn.pressed.connect(_on_start_pressed)
 	quit_btn.pressed.connect(_on_quit_pressed)

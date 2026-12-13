@@ -253,3 +253,5 @@ zoom = Vector2(2, 2)
 [node name="HUD" parent="." unique_id=1428411324 instance=ExtResource("29_wpyio")]
 
 [node name="PauseMenu" parent="." unique_id=1295742905 instance=ExtResource("30_mf1o5")]
+
+[editable path="World/Player"]
