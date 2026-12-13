@@ -15,15 +15,12 @@ func _on_interacted(_player: Node) -> void:
 	if not GameState.has_keycard:
 		Events.dialog_requested.emit("SISTEM", ["PINTU TERKUNCI. BUTUH MAINTENANCE KEYCARD."])
 		return
-
-	_buka_pintu()
-
-func _buka_pintu() -> void:
-	is_open = true
-	GameState.is_maintenance_open = true
-
-	# Matikan kolisi pintu dan sensor interaksi lebih dulu
-	$CollisionShape2D.set_deferred("disabled", true)
+	state = State.OPEN
+	anim.play("opening")
+	AudioManager.play_sfx("door")   # <-- di sini
+	await anim.animation_finished
+	anim.play("open")
+	shape.set_deferred("disabled", true)
 	for body in $Interactable.get_overlapping_bodies():
 		if body.is_in_group("player"):
 			body.current_interactable = null

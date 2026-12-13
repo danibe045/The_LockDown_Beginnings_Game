@@ -9,10 +9,11 @@ var current_interactable: Node = null:
 		$KeyPrompt.visible = value != null
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var footsteps: AudioStreamPlayer = $Footsteps
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	print("Footsteps stream: ", footsteps.stream.resource_path if footsteps.stream else "KOSONG")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -54,10 +55,14 @@ func _update_animation(dir: Vector2) -> void:
 		else:
 			facing = "down" if dir.y > 0 else "up"
 		sprite.play("walk_" + facing)
+		if not footsteps.playing:
+			footsteps.play()
 	else:
 		sprite.animation = "idle"
 		sprite.frame = IDLE_FRAME[facing]
 		sprite.pause()
+		if footsteps.playing:
+			footsteps.stop()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and current_interactable and can_move:

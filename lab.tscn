@@ -60,32 +60,9 @@
 [ext_resource type="Texture2D" uid="uid://c4nkp2iikd0am" path="res://art/chp1/group1_structure/doors/glass_partition_side.png" id="29_66uki"]
 [ext_resource type="Texture2D" uid="uid://bbvlwctghereu" path="res://art/chp1/group2_props/furniture/desk_side_left_monitor_on.png" id="29_nmuo6"]
 [ext_resource type="PackedScene" uid="uid://ds22s6q7jlm3q" path="res://hud.tscn" id="29_wpyio"]
-[ext_resource type="Texture2D" uid="uid://pwpaowfh46kq" path="res://art/chp1/group3_paths_items/items/wrench_icon.png" id="39_k7cml"]
-[ext_resource type="Texture2D" uid="uid://ca3lkw0dpb7rj" path="res://art/chp1/group2_props/furniture/desk_drawers.png" id="45_k7cml"]
-[ext_resource type="Texture2D" uid="uid://tqsxofh2tx5v" path="res://art/chp1/group2_props/wall_props/fuse_box_closed.png" id="45_oa47u"]
-[ext_resource type="Texture2D" uid="uid://dxsh7bonuftgm" path="res://art/chp1/extras_ch1/broken_chair.png" id="46_33u8x"]
-[ext_resource type="PackedScene" uid="uid://ca2qk1c7h084c" path="res://fuse_box.tscn" id="46_76grk"]
-[ext_resource type="Texture2D" uid="uid://cmmsnu4g5a0c4" path="res://art/chp1/group2_props/machines/water_dispenser.png" id="46_orqe4"]
-[ext_resource type="Texture2D" uid="uid://c5l2lni717ot0" path="res://art/chp1/group2_props/wall_props/wall_cables_hang_1.png" id="49_3e3qr"]
-[ext_resource type="Texture2D" uid="uid://dfthcqy47l6sy" path="res://art/chp1/group2_props/wall_props/wall_cables_hang_2.png" id="50_ejout"]
-[ext_resource type="Texture2D" uid="uid://ciw62c6uu8j7x" path="res://art/chp1/group2_props/wall_props/pegboard_tools.png" id="51_dnyki"]
-[ext_resource type="Texture2D" uid="uid://db77bcvnefjcg" path="res://art/chp1/group2_props/machines/kiosk_console_long_off.png" id="51_uj36r"]
-[ext_resource type="Texture2D" uid="uid://b2oay3dgl8o6n" path="res://art/chp1/group2_props/machines/kiosk_console_long_on.png" id="52_u3f1w"]
-[ext_resource type="Texture2D" uid="uid://yc7k7fp4ha4o" path="res://art/chp1/group2_props/machines/kiosk_machine_off.png" id="53_7a2ri"]
-[ext_resource type="Texture2D" uid="uid://4u50baoajo17" path="res://art/chp1/group2_props/machines/kiosk_machine_on.png" id="54_u0myv"]
-[ext_resource type="Texture2D" uid="uid://bg6m5bfdjiulu" path="res://art/chp1/group2_props/furniture/office_printer_off.png" id="57_jnxxs"]
-[ext_resource type="PackedScene" uid="uid://8l21ud2nmoh2" path="res://generator_main.tscn" id="58_8gy5o"]
-[ext_resource type="Texture2D" uid="uid://uq8ovbhb13gm" path="res://art/chp1/group2_props/furniture/office_printer_on.png" id="58_au1g5"]
-[ext_resource type="Texture2D" uid="uid://c0gibhyuuetel" path="res://art/chp1/group3_paths_items/pipes/pipe_wall_v.png" id="63_c0amk"]
-[ext_resource type="PackedScene" uid="uid://demm1qctav1hh" path="res://pipe_wall_valve.tscn" id="64_8gy5o"]
-[ext_resource type="Texture2D" uid="uid://dk6xomagf22dw" path="res://art/chp2/corridor_props/corridor_pipe_wall_v.png" id="64_dxpc3"]
-[ext_resource type="PackedScene" uid="uid://cdbcwrrpu45vo" path="res://server_rack.tscn" id="66_jdkf2"]
-[ext_resource type="PackedScene" uid="uid://b7jhpor3x4ryx" path="res://wall_tablet_screen.tscn" id="68_8oykj"]
-[ext_resource type="PackedScene" uid="uid://diqjqsr2hnd5f" path="res://blast_door_airlock.tscn" id="76_uj36r"]
-[ext_resource type="PackedScene" uid="uid://bvmdr754fy2ex" path="res://key_card.tscn" id="81_ej4rg"]
-[ext_resource type="Texture2D" uid="uid://7ro6u87bc8or" path="res://art/chp1/group3_paths_items/items/keycard_icon.png" id="82_g56bb"]
+[ext_resource type="PackedScene" uid="uid://c0730unfiqfq0" path="res://PauseMenu.tscn" id="30_mf1o5"]
 
-[node name="Lab" type="Node2D" unique_id=264297620]
+[node name="Lab" type="Node2D" unique_id=1735430097]
 script = ExtResource("1_ildyr")
 
 [node name="Lights" type="Node2D" parent="." unique_id=1835903697]
@@ -816,4 +793,8 @@ icon = ExtResource("82_g56bb")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1898507586]
 
-[node name="HUD" parent="." unique_id=339921257 instance=ExtResource("29_wpyio")]
+[node name="HUD" parent="." unique_id=1428411324 instance=ExtResource("29_wpyio")]
+
+[node name="PauseMenu" parent="." unique_id=1295742905 instance=ExtResource("30_mf1o5")]
+
+[editable path="World/Player"]
