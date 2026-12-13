@@ -1,4 +1,4 @@
-[gd_scene load_steps=104 format=3 uid="uid://beyn0htsei655"]
+[gd_scene load_steps=114 format=3 uid="uid://beyn0htsei655"]
 
 [ext_resource type="Script" uid="uid://ex2h8k3nr2jx" path="res://scripts/Chapter2Controller.gd" id="1_res"]
 [ext_resource type="Script" uid="uid://4kdmg3un8wjt" path="res://scripts/PlayerController.gd" id="2_res"]
@@ -82,11 +82,21 @@
 [ext_resource type="Texture2D" uid="uid://btdlpqyaox0cf" path="res://art/chp1/ui_assets/popup_item_9slice.png" id="80_res"]
 [ext_resource type="Texture2D" uid="uid://d3581m1xeuem7" path="res://art/chp2/ui_assets/error_flash_overlay.png" id="81_res"]
 [ext_resource type="Texture2D" uid="uid://dky8qfxsevyut" path="res://art/chp2/ui_assets/chapter2_complete_banner_9slice.png" id="82_res"]
+[ext_resource type="AudioStream" uid="uid://df1qhehg8pvun" path="res://sound/12_sfx_cable_rotate.wav" id="83_6rwid"]
 [ext_resource type="Texture2D" uid="uid://bt7c6q3mopbn7" path="res://art/chp2/ui_assets/routing_board_9slice.png" id="83_res"]
 [ext_resource type="Texture2D" uid="uid://beknio7t5k218" path="res://art/chp2/ui_assets/cctv_frame_9slice.png" id="84_res"]
 [ext_resource type="Texture2D" uid="uid://dsdmkomwd1c65" path="res://art/chp2/ui_assets/cctv_feed_admin_clean.png" id="85_res"]
 [ext_resource type="Texture2D" uid="uid://dfaxnfsx6kbfd" path="res://art/chp2/ui_assets/cctv_rec_dot_1.png" id="86_res"]
 [ext_resource type="Texture2D" uid="uid://c0e7mqbaxufdh" path="res://art/chp1/ui_assets/scanlines_tile.png" id="87_res"]
+[ext_resource type="AudioStream" uid="uid://2k0145hfq7lh" path="res://sound/10_ambient_server_room.wav" id="88_wg3s7"]
+[ext_resource type="AudioStream" uid="uid://cc8qoqevadwj7" path="res://sound/11_sfx_flicker_spark.wav" id="89_dra4p"]
+[ext_resource type="AudioStream" uid="uid://cpcm20xqhmggn" path="res://sound/13_sfx_server_boot.wav" id="90_6rwid"]
+[ext_resource type="AudioStream" uid="uid://b2tmvjixgd6eh" path="res://sound/14_sfx_cctv_static.wav" id="91_ecwjo"]
+[ext_resource type="AudioStream" uid="uid://d18uefif07gi4" path="res://sound/15_sfx_keycard_beep.wav" id="92_tkrlw"]
+[ext_resource type="AudioStream" uid="uid://dklp1ysrmbtmy" path="res://sound/02_sfx_door_locked.wav" id="93_a57y1"]
+[ext_resource type="AudioStream" uid="uid://cfdjdc8avxxdn" path="res://sound/08_sfx_door_open.wav" id="94_lwig5"]
+[ext_resource type="AudioStream" uid="uid://cu8ij74lvvbl0" path="res://sound/09_sfx_system_beep.wav" id="95_jp4rs"]
+[ext_resource type="AudioStream" uid="uid://barip1fjgjpxi" path="res://sound/07_sfx_item_pickup.wav" id="96_ecwjo"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_server_door"]
 animations = [{
@@ -1499,6 +1509,9 @@ theme_override_font_sizes/font_size = 12
 text = "ROUTING INCOMPLETE - CLICK NODES TO ALIGN"
 horizontal_alignment = 1
 
+[node name="SFXRotate" type="AudioStreamPlayer" parent="UI/NetworkPuzzleUI"]
+stream = ExtResource("83_6rwid")
+
 [node name="CCTVMonitorUI" type="Control" parent="UI"]
 visible = false
 layout_mode = 3
@@ -1586,3 +1599,33 @@ offset_right = 454.0
 offset_bottom = 36.0
 texture = ExtResource("86_res")
 stretch_mode = 5
+
+[node name="AmbientServer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("88_wg3s7")
+volume_db = -6.0
+autoplay = true
+
+[node name="SFXFlickerSpark" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("89_dra4p")
+volume_db = -10.0
+
+[node name="SFXServerBoot" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("90_6rwid")
+
+[node name="SFXCCTVStatic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("91_ecwjo")
+
+[node name="SFXKeycardBeep" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("92_tkrlw")
+
+[node name="SFXDoorLocked" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("93_a57y1")
+
+[node name="SFXDoorOpen" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("94_lwig5")
+
+[node name="SFXItemPickup" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("96_ecwjo")
+
+[node name="SFXSystemBeep" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("95_jp4rs")

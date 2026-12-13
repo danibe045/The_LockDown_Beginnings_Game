@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=4 uid="uid://bbnvo1ytbnsjx"]
+[gd_scene load_steps=33 format=4 uid="uid://bbnvo1ytbnsjx"]
 
 [ext_resource type="TileSet" uid="uid://bylak78vm5c1t" path="res://art/chp1/lab_tiles/lab_tileset.tres" id="1_6kv01"]
 [ext_resource type="Script" uid="uid://ddiabj6deq77w" path="res://scripts/lab.gd" id="1_ildyr"]
@@ -29,6 +29,9 @@
 [ext_resource type="PackedScene" uid="uid://omgcou8dry1r" path="res://terminal.tscn" id="27_wpyio"]
 [ext_resource type="PackedScene" uid="uid://dpha8jgvrb0cl" path="res://flashdisk.tscn" id="28_mf1o5"]
 [ext_resource type="PackedScene" uid="uid://ds22s6q7jlm3q" path="res://hud.tscn" id="29_wpyio"]
+[ext_resource type="AudioStream" uid="uid://10ajdf7gswvq" path="res://sound/01_ambient_lab_hum.wav" id="30_mf1o5"]
+[ext_resource type="AudioStream" uid="uid://drtvl0v1ly8w2" path="res://sound/03_sfx_blackout_powerdown.wav" id="31_hsbix"]
+[ext_resource type="AudioStream" uid="uid://cwqmennmryucc" path="res://sound/06_sfx_power_restored.wav" id="32_h0cwk"]
 
 [node name="Lab" type="Node2D"]
 script = ExtResource("1_ildyr")
@@ -250,3 +253,13 @@ zoom = Vector2(2, 2)
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
 
 [node name="HUD" parent="." instance=ExtResource("29_wpyio")]
+
+[node name="AmbientLab" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("30_mf1o5")
+autoplay = true
+
+[node name="SFXBlackout" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("31_hsbix")
+
+[node name="SFXPowerRestored" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("32_h0cwk")

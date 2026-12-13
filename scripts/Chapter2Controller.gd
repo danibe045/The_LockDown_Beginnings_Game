@@ -39,6 +39,16 @@ var has_master_keycard: bool = false
 @onready var routing_ui: Control = $UI/NetworkPuzzleUI
 @onready var cctv_ui: Control = $UI/CCTVMonitorUI
 
+# Referensi Node Audio Chapter 2
+@onready var sfx_flicker_spark: AudioStreamPlayer = $SFXFlickerSpark
+@onready var sfx_server_boot: AudioStreamPlayer = $SFXServerBoot
+@onready var sfx_cctv_static: AudioStreamPlayer = $SFXCCTVStatic
+@onready var sfx_keycard_beep: AudioStreamPlayer = $SFXKeycardBeep
+@onready var sfx_door_locked: AudioStreamPlayer = $SFXDoorLocked
+@onready var sfx_door_open: AudioStreamPlayer = $SFXDoorOpen
+@onready var sfx_item_pickup: AudioStreamPlayer = $SFXItemPickup
+@onready var sfx_system_beep: AudioStreamPlayer = $SFXSystemBeep
+
 var tex_light_off := preload("res://art/chp2/corridor_props/corridor_light_flicker_off.png")
 var tex_light_on := preload("res://art/chp2/corridor_props/corridor_light_flicker_on.png")
 var tex_box_open := preload("res://art/chp2/puzzle_objects/network_dist_box_open.png")
@@ -70,6 +80,7 @@ func _run_seq_1_13() -> void:
 	tw.tween_property(fade_rect, "modulate:a", 0.0, 1.2)
 	await tw.finished
 
+	sfx_system_beep.play()
 	await _show_dialogue("SYSTEM", "BEEP... CORE SERVER OFFLINE.")
 	await _show_dialogue("PLAYER", "Cahaya biru itu dari ruang server di ujung koridor...")
 
@@ -97,10 +108,12 @@ func _on_player_interact(target: Node) -> void:
 func _interact_server_door() -> void:
 	if not server_door_unlocked:
 		current_state = SeqState.SEQ_2_2_LOCKOUT
+		sfx_door_locked.play()
 		_trigger_error_flash()
 		await _show_dialogue("SECURITY SYSTEM", "ACCESS DENIED. NETWORK SIGNAL OFFLINE.")
 		objective_label.text = "Buka Kotak Distribusi Jaringan & hubungkan jalur sinyal."
 	else:
+		sfx_door_open.play()
 		server_door.play("opening")
 		await server_door.animation_finished
 		server_door.play("open")
@@ -109,9 +122,11 @@ func _interact_server_door() -> void:
 # --- Seq 2.3: Network Cable Routing Puzzle ---
 func _interact_network_box() -> void:
 	if server_door_unlocked:
+		sfx_system_beep.play()
 		await _show_dialogue("SYSTEM", "NETWORK ROUTING: 100% STABLE.")
 		return
 	current_state = SeqState.SEQ_2_3_ROUTING_PUZZLE
+	sfx_system_beep.play()
 	dist_box.texture = tex_box_open
 	player.can_move = false
 	routing_ui.open_puzzle()
@@ -119,9 +134,11 @@ func _interact_network_box() -> void:
 func _on_routing_puzzle_solved() -> void:
 	server_door_unlocked = true
 	player.can_move = true
+	sfx_server_boot.play()
 	_activate_floor_cables()
 
 	# Buka pintu server otomatis & siapkan Core Server
+	sfx_door_open.play()
 	server_door.play("opening")
 	await server_door.animation_finished
 	server_door.play("open")
@@ -139,6 +156,7 @@ func _interact_core_terminal() -> void:
 		return
 	if not core_server_online:
 		core_server_online = true
+		sfx_server_boot.play()
 		core_server.play("online")
 		server_fan.play("spin")
 		core_terminal.texture = tex_term_online
@@ -148,26 +166,32 @@ func _interact_core_terminal() -> void:
 		objective_label.text = "Periksa monitor keamanan (CCTV) untuk memantau area gedung."
 		await _show_dialogue("SYSTEM", "CORE SERVER REBOOTED. SECURITY FEED RESTORED.")
 	else:
+		sfx_system_beep.play()
 		await _show_dialogue("TERMINAL", "CORE SERVER STATUS: ONLINE [NORMAL].")
 
 # --- Seq 2.5: CCTV Glitch & Teaser Chapter 3 ---
 func _interact_security_console() -> void:
 	if not core_server_online:
+		sfx_door_locked.play()
 		await _show_dialogue("CONSOLE", "NO SIGNAL. CORE SERVER OFFLINE.")
 		return
 	if not cctv_viewed:
+		sfx_system_beep.play()
 		player.can_move = false
 		cctv_ui.start_cctv_sequence()
 	else:
+		sfx_cctv_static.play()
 		await _show_dialogue("CONSOLE", "ERROR // CAMERA FEED CORRUPTED.")
 
 func _on_cctv_finished() -> void:
 	cctv_viewed = true
 	security_console.texture = tex_console_glitch
+	sfx_cctv_static.play()
 	_trigger_error_flash()
 	await _show_dialogue("PLAYER", "Bayangan apa tadi di koridor Gedung Administrasi?!")
 
 	# Munculkan Master Keycard di terminal server
+	sfx_system_beep.play()
 	keycard_pickup.visible = true
 	keycard_pickup.play("sparkle")
 	current_state = SeqState.SEQ_2_6_KEYCARD_EXIT
@@ -179,6 +203,7 @@ func _pickup_master_keycard() -> void:
 	if not keycard_pickup.visible or has_master_keycard:
 		return
 	has_master_keycard = true
+	sfx_item_pickup.play()
 	keycard_pickup.visible = false
 	item_popup.visible = true
 	objective_label.text = "Buka pintu keluar menuju Gedung Administrasi Utama."
@@ -187,10 +212,14 @@ func _pickup_master_keycard() -> void:
 
 func _interact_admin_door() -> void:
 	if not has_master_keycard:
+		sfx_door_locked.play()
 		_trigger_error_flash()
 		await _show_dialogue("SECURITY SYSTEM", "MASTER KEYCARD REQUIRED.")
 		return
 
+	sfx_keycard_beep.play()
+	await get_tree().create_timer(0.3).timeout
+	sfx_door_open.play()
 	admin_door.play("open")
 	player.can_move = false
 	chapter_banner.visible = true
@@ -200,6 +229,7 @@ func _interact_admin_door() -> void:
 	tw.tween_property(fade_rect, "modulate:a", 1.0, 1.2)
 	await tw.finished
 	get_tree().change_scene_to_file("res://Chapter3.tscn")
+
 # --- Utilitas Visual & Dialog ---
 func _activate_floor_cables() -> void:
 	for cable in $WorldMap/FloorCables.get_children():
@@ -216,7 +246,11 @@ func _trigger_error_flash() -> void:
 
 func _start_flicker_loop() -> void:
 	while is_inside_tree():
-		flicker_light.texture = tex_light_on if randf() > 0.25 else tex_light_off
+		var is_on := randf() > 0.25
+		flicker_light.texture = tex_light_on if is_on else tex_light_off
+		# Bunyikan percikan sesekali saat lampu berkedip mati & pemain masih di koridor
+		if not is_on and not server_door_unlocked and randf() > 0.65 and not sfx_flicker_spark.playing:
+			sfx_flicker_spark.play()
 		await get_tree().create_timer(randf_range(0.08, 0.45)).timeout
 
 func _show_dialogue(speaker: String, text: String) -> void:

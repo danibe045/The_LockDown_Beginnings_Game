@@ -7,6 +7,8 @@ var exit_area: Area2D
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var shape: CollisionShape2D = $CollisionShape2D
+@onready var sfx_locked: AudioStreamPlayer = $SFXLocked
+@onready var sfx_open: AudioStreamPlayer = $SFXOpen
 
 func _ready() -> void:
 	anim.play("locked")
@@ -39,6 +41,7 @@ func open() -> void:
 	if state != State.UNLOCKED:
 		return
 	state = State.OPEN
+	sfx_open.play()
 	if anim.sprite_frames and anim.sprite_frames.has_animation("opening"):
 		anim.sprite_frames.set_animation_loop("opening", false)
 		anim.play("opening")
@@ -56,6 +59,7 @@ func open() -> void:
 func _on_interacted(_player: Node) -> void:
 	match state:
 		State.LOCKED:
+			sfx_locked.play()
 			Events.dialog_requested.emit("SISTEM", ["DOOR LOCKED"])
 		State.UNLOCKED:
 			open()

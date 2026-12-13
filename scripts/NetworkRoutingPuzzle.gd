@@ -34,6 +34,7 @@ var is_solving: bool = false
 
 @onready var grid_container: GridContainer = $Board/GridContainer
 @onready var status_label: Label = $Board/StatusLabel
+@onready var sfx_rotate: AudioStreamPlayer = $SFXRotate
 
 var textures := {
 	"straight_off": preload("res://art/chp2/puzzle_objects/route_pipe_straight_off.png"),
@@ -104,6 +105,7 @@ func _on_tile_clicked(r: int, c: int) -> void:
 	var t: String = grid_types[r][c]
 	if t in ["source", "target", "empty"]:
 		return
+	sfx_rotate.play()
 	rotations[r][c] = (rotations[r][c] + 1) % 4
 	_evaluate_network()
 

@@ -43,3 +43,9 @@ func set_active(enabled: bool) -> void:
 	active = enabled
 	cone_pivot.visible = enabled
 	vision_area.set_deferred("monitoring", enabled)
+	var hum := get_node_or_null("DroneHum")
+	if hum and hum is AudioStreamPlayer2D:
+		if enabled:
+			hum.play()
+		else:
+			hum.stop()

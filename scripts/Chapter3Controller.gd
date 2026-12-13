@@ -20,6 +20,7 @@ var terminal_b_synced: bool = false
 var exit_unlocked: bool = false
 var countdown_running: bool = false
 var time_remaining: float = 30.0
+var last_tick_sec: int = 30
 var is_resetting_alert: bool = false
 
 @onready var player: CharacterBody2D = $Player
@@ -51,6 +52,15 @@ var is_resetting_alert: bool = false
 
 @onready var overdrive_ui: Control = $UI/OverdriveSyncUI
 
+# Node Audio Chapter 3
+@onready var ambient_admin: AudioStreamPlayer = $AmbientAdmin
+@onready var sfx_item_pickup: AudioStreamPlayer = $SFXItemPickup
+@onready var sfx_door_open: AudioStreamPlayer = $SFXDoorOpen
+@onready var sfx_stealth_alarm: AudioStreamPlayer = $SFXStealthAlarm
+@onready var sfx_overdrive_synced: AudioStreamPlayer = $SFXOverdriveSynced
+@onready var sfx_timer_tick: AudioStreamPlayer = $SFXTimerTick
+@onready var sfx_system_beep: AudioStreamPlayer = $SFXSystemBeep
+
 var tex_gate_open := preload("res://art/chp3/admin_tiles/door_lobby_open.png")
 var tex_exit_unlocked := preload("res://art/chp3/admin_tiles/door_exit_unlocked.png")
 var tex_exit_open := preload("res://art/chp3/admin_tiles/door_exit_open.png")
@@ -80,6 +90,11 @@ func _process(delta: float) -> void:
 	if countdown_running and not overdrive_ui.visible:
 		time_remaining -= delta
 		timer_label.text = "OVERRIDE SYNC: %.1fs" % maxf(time_remaining, 0.0)
+		var current_sec := int(ceil(time_remaining))
+		if current_sec < last_tick_sec and current_sec > 0:
+			last_tick_sec = current_sec
+			sfx_timer_tick.pitch_scale = 1.25 if current_sec <= 10 else 1.0
+			sfx_timer_tick.play()
 		if time_remaining <= 0.0:
 			_on_overdrive_timeout()
 
@@ -115,10 +130,12 @@ func _pickup_override_chip() -> void:
 	if has_override_chip:
 		return
 	has_override_chip = true
+	sfx_item_pickup.play()
 	override_chip.visible = false
 	lobby_gate_open = true
 	lobby_gate.texture = tex_gate_open
 	lobby_gate_col.set_deferred("disabled", true)
+	sfx_door_open.play()
 
 	current_state = SeqState.SEQ_3_2_STEALTH_CORRIDOR
 	objective_label.text = "Lewati koridor pengawasan menuju Terminal Overdrive A (hindari sorot merah!)."
@@ -138,6 +155,7 @@ func _on_player_spotted() -> void:
 		return
 	is_resetting_alert = true
 	player.can_move = false
+	sfx_stealth_alarm.play()
 	beacon_1.texture = tex_beacon_on
 	beacon_2.texture = tex_beacon_on
 	_trigger_alert_flash()
@@ -156,6 +174,7 @@ func _interact_terminal_a() -> void:
 		return
 	current_state = SeqState.SEQ_3_3_DUAL_OVERDRIVE
 	player.can_move = false
+	sfx_system_beep.play()
 	overdrive_ui.open_puzzle("A")
 
 func _interact_terminal_b() -> void:
@@ -167,6 +186,7 @@ func _interact_terminal_b() -> void:
 		await _show_dialogue("NODE B", "ERROR: SYNC OVERDRIVE NODE A FIRST.")
 		return
 	player.can_move = false
+	sfx_system_beep.play()
 	overdrive_ui.open_puzzle("B")
 
 func _on_overdrive_closed() -> void:
@@ -174,10 +194,12 @@ func _on_overdrive_closed() -> void:
 
 func _on_overdrive_solved(terminal_id: String) -> void:
 	player.can_move = true
+	sfx_overdrive_synced.play()
 	if terminal_id == "A":
 		terminal_a_synced = true
 		term_a.texture = tex_term_a_on
 		time_remaining = overdrive_time_limit
+		last_tick_sec = int(ceil(overdrive_time_limit))
 		countdown_running = true
 		timer_panel.visible = true
 		objective_label.text = "CEPAT! Aktifkan Terminal Overdrive B sebelum waktu habis!"
@@ -194,6 +216,7 @@ func _on_overdrive_timeout() -> void:
 	timer_panel.visible = false
 	terminal_a_synced = false
 	term_a.texture = tex_term_a_off
+	sfx_stealth_alarm.play()
 	_trigger_alert_flash()
 	objective_label.text = "Waktu habis! Aktifkan ulang Terminal Overdrive A."
 	await _show_dialogue("SYSTEM", "SYNC TIMEOUT! NODE A CONNECTION RESET.")
@@ -203,6 +226,7 @@ func _complete_override_sequence() -> void:
 	patrol_cam.set_active(false)
 	patrol_drone.set_active(false)
 	main_exit.texture = tex_exit_unlocked
+	sfx_door_open.play()
 	current_state = SeqState.SEQ_3_4_FINAL_ESCAPE
 	objective_label.text = "Sistem keamanan mati! Keluar melalui Pintu Utama Gedung Administrasi."
 	await _show_dialogue("SYSTEM", "OVERRIDE COMPLETE. ALL SURVEILLANCE OFFLINE. MAIN EXIT UNLOCKED.")
@@ -215,6 +239,7 @@ func _interact_main_exit() -> void:
 		return
 
 	main_exit.texture = tex_exit_open
+	sfx_door_open.play()
 	player.can_move = false
 	banner_label.text = chapter_complete_title
 	chapter_banner.visible = true
@@ -240,6 +265,7 @@ func _trigger_alert_flash() -> void:
 	alert_flash.visible = false
 
 func _show_dialogue(speaker: String, text: String) -> void:
+	sfx_system_beep.play()
 	dialog_speaker.text = speaker
 	dialog_text.text = text
 	dialog_box.visible = true

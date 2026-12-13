@@ -7,6 +7,7 @@ signal released
 @export var tex_on: Texture2D
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var sfx_click: AudioStreamPlayer = $SFXClick
 var boxes_on_plate: int = 0
 
 func _ready() -> void:
@@ -21,6 +22,7 @@ func _on_body_entered(body: Node2D) -> void:
 		boxes_on_plate += 1
 		if boxes_on_plate == 1:
 			sprite.texture = tex_on
+			sfx_click.play()
 			pressed.emit()
 
 func _on_body_exited(body: Node2D) -> void:
@@ -30,6 +32,5 @@ func _on_body_exited(body: Node2D) -> void:
 			sprite.texture = tex_off
 			released.emit()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass

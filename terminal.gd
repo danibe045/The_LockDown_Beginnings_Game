@@ -6,6 +6,7 @@ extends Node2D
 @export var tex_granted: Texture2D
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var sfx_system_beep: AudioStreamPlayer = $SFXSystemBeep
 var busy: bool = false
 
 func _ready() -> void:
@@ -23,15 +24,16 @@ func _on_interacted(_player: Node) -> void:
 		Events.dialog_requested.emit("SISTEM", ["Terminal tidak merespons."])
 		return
 	if not GameState.has_access_disk:
+		sfx_system_beep.play()
 		Events.dialog_requested.emit("TERMINAL", ["INSERT ACCESS DEVICE"])
 		return
 	busy = true
+	sfx_system_beep.play()
 	sprite.texture = tex_verifying
 	await get_tree().create_timer(2.0).timeout
+	sfx_system_beep.play()
 	sprite.texture = tex_granted
 	Events.door_unlocked.emit()
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass

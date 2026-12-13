@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 @export var push_speed: float = 60.0   # kecepatan kotak saat didorong (piksel/detik)
 
+@onready var sfx_push: AudioStreamPlayer = $SFXPush
+
 var locked: bool = false
 var snapping: bool = false
 var tween: Tween
@@ -11,7 +13,11 @@ func try_push(dir: Vector2) -> bool:
 		return false
 	var motion := dir * push_speed * get_physics_process_delta_time()
 	var collision := move_and_collide(motion)
-	return collision == null
+	if collision == null:
+		if not sfx_push.playing:
+			sfx_push.play()
+		return true
+	return false
 
 func snap_to(target: Vector2) -> void:
 	snapping = true
@@ -21,10 +27,8 @@ func snap_to(target: Vector2) -> void:
 	tween.tween_property(self, "global_position", target, 0.1)
 	tween.finished.connect(func(): snapping = false)
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass

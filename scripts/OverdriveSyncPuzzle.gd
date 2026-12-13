@@ -12,6 +12,8 @@ var digit_buttons: Array[Button] = []
 @onready var target_label: Label = $Board/TargetLabel
 @onready var grid_box: HBoxContainer = $Board/TumblerRow
 @onready var status_label: Label = $Board/StatusLabel
+@onready var sfx_click: AudioStreamPlayer = $SFXClick
+@onready var sfx_match: AudioStreamPlayer = $SFXMatch
 
 func _ready() -> void:
 	visible = false
@@ -47,6 +49,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_tumbler_pressed(idx: int) -> void:
 	current_digits[idx] = (current_digits[idx] + 1) % 10
+	if current_digits[idx] == target_digits[idx]:
+		sfx_match.play()
+	else:
+		sfx_click.play()
 	_refresh_ui()
 	_check_solved()
 

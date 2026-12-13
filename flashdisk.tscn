@@ -1,10 +1,11 @@
-[gd_scene format=3 uid="uid://dpha8jgvrb0cl"]
+[gd_scene load_steps=9 format=3 uid="uid://dpha8jgvrb0cl"]
 
 [ext_resource type="Script" uid="uid://bhi62fkfmev5r" path="res://flashdisk.gd" id="1_suihk"]
 [ext_resource type="Texture2D" uid="uid://bf4fxsup16r4o" path="res://art/chp1/story_objects/flashdisk_icon.png" id="2_n4v3f"]
 [ext_resource type="Texture2D" uid="uid://de8w08b02p2a7" path="res://art/chp1/story_objects/flashdisk_on_desk_1.png" id="3_jqm2o"]
 [ext_resource type="Texture2D" uid="uid://c2fe41rvmxcq6" path="res://art/chp1/story_objects/flashdisk_on_desk_2.png" id="4_n0prf"]
 [ext_resource type="Script" uid="uid://claww4uwbbigf" path="res://scripts/interactable.gd" id="5_0565s"]
+[ext_resource type="AudioStream" uid="uid://barip1fjgjpxi" path="res://sound/07_sfx_item_pickup.wav" id="6_n4v3f"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_44w1s"]
 animations = [{
@@ -15,7 +16,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_n0prf")
 }],
-"loop": 1,
+"loop": true,
 "name": &"blink",
 "speed": 2.0
 }]
@@ -23,16 +24,19 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5ecm4"]
 size = Vector2(40, 40)
 
-[node name="Flashdisk" type="Node2D" unique_id=914547537]
+[node name="Flashdisk" type="Node2D"]
 script = ExtResource("1_suihk")
 icon = ExtResource("2_n4v3f")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1195196541]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_44w1s")
 animation = &"blink"
 
-[node name="Interactable" type="Area2D" parent="." unique_id=1396886696]
+[node name="Interactable" type="Area2D" parent="."]
 script = ExtResource("5_0565s")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1920749524]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
 shape = SubResource("RectangleShape2D_5ecm4")
+
+[node name="SFXPickup" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_n4v3f")

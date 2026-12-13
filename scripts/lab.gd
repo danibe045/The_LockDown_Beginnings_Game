@@ -6,6 +6,8 @@ const POWERED := Color(0.8, 0.86, 0.96)    # terang setelah listrik menyala
 @onready var ambient: CanvasModulate = $CanvasModulate
 @onready var emergency: Node2D = $Lights/EmergencyLights
 @onready var monitors: Node2D = $Lights/MonitorLights
+@onready var sfx_blackout: AudioStreamPlayer = $SFXBlackout
+@onready var sfx_power_restored: AudioStreamPlayer = $SFXPowerRestored
 
 var pulse: Tween
 
@@ -14,6 +16,7 @@ func _ready() -> void:
 	ambient.color = DARK
 	emergency.visible = true
 	monitors.visible = false
+	sfx_blackout.play()
 	_start_pulse()
 	$FloorObjects/PressurePlate.pressed.connect($World/PowerPanel.activate)
 	Events.power_restored.connect(_on_power_restored)
@@ -33,6 +36,7 @@ func _set_emergency_energy(value: float) -> void:
 
 func _on_power_restored() -> void:
 	pulse.kill()
+	sfx_power_restored.play()
 	# lampu berkedip beberapa kali, lalu menyala
 	var t := create_tween()
 	for c in [0.3, 0.9, 0.25, 0.8, 0.2, 1.0]:
@@ -46,6 +50,5 @@ func _finish_power_on() -> void:
 	for lamp in get_tree().get_nodes_in_group("emergency_lamp"):
 		lamp.texture = preload("res://art/chp1/extras_ch1/wall_face_emergency_off.png")
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
