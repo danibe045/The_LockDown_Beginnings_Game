@@ -67,6 +67,7 @@ var tex_term_a_on := preload("res://art/chp3/story_objects/terminal_node_a_on.pn
 var tex_term_b_on := preload("res://art/chp3/story_objects/terminal_node_b_on.png")
 
 
+
 func _ready() -> void:
 	dialog_box.visible = false
 	timer_panel.visible = false
@@ -78,6 +79,7 @@ func _ready() -> void:
 
 	_generate_random_pins()
 	_setup_clue_lockers()
+	_setup_terminal_collisions()
 
 	player.can_move = true
 	player.interacted_with.connect(_on_player_interact)
@@ -93,6 +95,26 @@ func _ready() -> void:
 
 	_run_intro_sequence()
 
+
+
+func _setup_terminal_collisions() -> void:
+	for term in [terminal_a, terminal_b]:
+		if term == null:
+			continue
+
+		if not term.has_node("SolidBody"):
+			var body := StaticBody2D.new()
+			body.name = "SolidBody"
+
+			var col := CollisionShape2D.new()
+			var rect := RectangleShape2D.new()
+
+			rect.size = Vector2(26, 16)
+			col.shape = rect
+			col.position = Vector2(0, 10)
+
+			body.add_child(col)
+			term.add_child(body)
 
 func _generate_random_pins() -> void:
 	randomize()
