@@ -10,9 +10,25 @@ const POWERED := Color(0.8, 0.86, 0.96)    # terang setelah listrik menyala
 @onready var rect: Rect2i = $WallLayer.get_used_rect()
 @onready var cam: Camera2D = $World/Player/Camera2D
 var pulse: Tween
+var marker: CanvasLayer
+var _door_unlocked := false
 
 func _ready() -> void:
 	GameState.reset()
+
+	# Tanda tanya merah penunjuk objective
+	marker = preload("res://objective_marker.gd").new()
+	add_child(marker)
+	move_child(marker, $HUD.get_index())   # di bawah HUD/dialog
+
+	# Mini map (tata letak + nama ruangan), tombol M untuk sembunyikan/tampilkan
+	var minimap: CanvasLayer = preload("res://minimap.gd").new()
+	minimap.floor_layer = $FloorLayer
+	minimap.wall_layer = $WallLayer
+	minimap.player = $World/Player
+	add_child(minimap)
+	move_child(minimap, $HUD.get_index())
+	Events.door_unlocked.connect(func(): _door_unlocked = true)
 	ambient.color = DARK
 	emergency.visible = true
 	monitors.visible = false
@@ -66,6 +82,36 @@ func _ready() -> void:
 	cam.limit_right = (rect.position.x + rect.size.x) * 32
 	cam.limit_bottom = (rect.position.y + rect.size.y) * 32
 	cam.limit_smoothed = true
+
+func _process(_delta: float) -> void:
+	marker.target = _find_target()
+
+# Tentukan objek yang harus didatangi pemain sekarang, berdasarkan GameState.
+func _find_target() -> CanvasItem:
+	var path := ""
+	if not GameState.has_keycard and not GameState.is_maintenance_open:
+		path = "World/KeyCard"
+	elif not GameState.is_maintenance_open:
+		path = "World/DoorSideMaintenance"
+	elif not GameState.has_fuse and not GameState.is_fuse_installed:
+		path = "FloorObjects/FloorVent" if GameState.has_wrench else "World/WorkbenchSide/Wrench"
+	elif not GameState.is_fuse_installed:
+		path = "World/FuseBox"
+	elif not GameState.is_valve_turned:
+		path = "World/PipeWallValve"
+	elif not GameState.is_generator_started:
+		path = "World/GeneratorMain"
+	elif not GameState.is_power_restored:
+		path = "FloorObjects/PressurePlateGudang" if has_node("FloorObjects/PressurePlateGudang") else "FloorObjects/PressurePlate"
+	elif not GameState.is_server_active:
+		path = "World/ServerRack"
+	elif not GameState.has_access_disk:
+		path = "World/Flashdisk"
+	elif not _door_unlocked:
+		path = "World/Terminal"
+	else:
+		path = "World/BlastDoorAirlock"
+	return get_node_or_null(path) as CanvasItem
 
 func _on_item_acquired(item_name: String, _icon: Texture2D) -> void:
 	match item_name:
