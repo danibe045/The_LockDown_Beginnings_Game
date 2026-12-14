@@ -8,6 +8,8 @@ var has_fuse: bool = false
 @export var texture_full: Texture2D
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var insert_audio: AudioStreamPlayer2D = $InsertAudio
+@onready var denied_audio: AudioStreamPlayer2D = $DeniedAudio
 
 func _ready() -> void:
 	if texture_missing:
@@ -28,6 +30,7 @@ func _on_interacted(player: Node) -> void:
 	if _cek_punya_fuse(player):
 		pasang_fuse()
 	else:
+		denied_audio.play()
 		Events.dialog_requested.emit("SISTEM", ["KOTAK SEKERING KOSONG. BUTUH SEKERING (FUSE)."])
 
 func _cek_punya_fuse(player: Node) -> bool:
@@ -45,6 +48,7 @@ func pasang_fuse() -> void:
 	if texture_full:
 		sprite.texture = texture_full
 	
+	insert_audio.play()
 	Events.dialog_requested.emit("SISTEM", ["SEKERING TERPASANG. SIRKUIT GENERATOR TERSAMBUNG."])
 	if Events.has_signal("fuse_installed"):
 		Events.fuse_installed.emit()

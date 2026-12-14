@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bgqu76gflaf4g" path="res://art/chp1/group1_structure/doors/blast_door_3x3_closed_unlocked.png" id="6_5lj1l"]
 [ext_resource type="AudioStream" uid="uid://clq5tlei6e4t8" path="res://audio/beep_unlock_c_klunk.wav" id="7_fsxlf"]
 [ext_resource type="AudioStream" uid="uid://coj1o3avmrlfi" path="res://audio/beep_denied_a_keycard.wav" id="8_gytx5"]
+[ext_resource type="AudioStream" uid="uid://cmqnp4n8cnkq1" path="res://audio/blast_door_open.wav" id="9_gytx5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5ecm4"]
 animations = [{
@@ -55,6 +56,7 @@ size = Vector2(70, 32)
 
 [node name="BlastDoorAirlock" type="StaticBody2D" unique_id=1727840992]
 script = ExtResource("1_6efes")
+next_scene_path = "uid://beyn0htsei655"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=376484263]
 sprite_frames = SubResource("SpriteFrames_5ecm4")
@@ -75,3 +77,6 @@ stream = ExtResource("7_fsxlf")
 
 [node name="DeniedAudio" type="AudioStreamPlayer2D" parent="." unique_id=13146523]
 stream = ExtResource("8_gytx5")
+
+[node name="OpenAudio" type="AudioStreamPlayer2D" parent="." unique_id=1978164910]
+stream = ExtResource("9_gytx5")

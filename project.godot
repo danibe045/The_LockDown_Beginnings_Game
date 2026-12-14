@@ -23,7 +23,6 @@ config/icon="res://icon.svg"
 
 Events="*uid://saputixw2grv"
 GameState="*uid://cp5hse748cwj6"
-SettingsManager="*uid://cve4icg5cnau6"
 
 [display]
 

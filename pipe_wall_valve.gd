@@ -3,6 +3,8 @@ extends Node2D
 var is_turned: bool = false
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var turn_audio: AudioStreamPlayer2D = $TurnAudio
+@onready var flow_audio: AudioStreamPlayer2D = $FlowAudio
 
 func _ready() -> void:
 	$Interactable.interacted.connect(_on_interacted)
@@ -13,6 +15,9 @@ func _on_interacted(_player: Node) -> void:
 	
 	is_turned = true
 	GameState.is_valve_turned = true
+	turn_audio.play()
+	await get_tree().create_timer(0.5).timeout # jeda
+	flow_audio.play()
 	
 	# Animasi katup dikencangkan (pantulan skala + terang sesaat) tanpa memutar batang pipanya
 	if sprite:

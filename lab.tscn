@@ -84,6 +84,9 @@
 [ext_resource type="PackedScene" uid="uid://diqjqsr2hnd5f" path="res://blast_door_airlock.tscn" id="76_uj36r"]
 [ext_resource type="PackedScene" uid="uid://bvmdr754fy2ex" path="res://key_card.tscn" id="81_ej4rg"]
 [ext_resource type="Texture2D" uid="uid://7ro6u87bc8or" path="res://art/chp1/group3_paths_items/items/keycard_icon.png" id="82_g56bb"]
+[ext_resource type="AudioStream" uid="uid://3odh8oe33xj5" path="res://audio/lights_flicker_on.wav" id="85_au1g5"]
+[ext_resource type="AudioStream" uid="uid://cqs23w700bp20" path="res://audio/power_on.wav" id="86_ej4rg"]
+[ext_resource type="AudioStream" uid="uid://w7et1aulnrbj" path="res://audio/Emergency_Alarm.ogg" id="87_g56bb"]
 
 [node name="Lab" type="Node2D" unique_id=264297620]
 script = ExtResource("1_ildyr")
@@ -839,3 +842,15 @@ icon = ExtResource("82_g56bb")
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1898507586]
 
 [node name="HUD" parent="." unique_id=339921257 instance=ExtResource("29_wpyio")]
+
+[node name="PickupAudio" type="AudioStreamPlayer" parent="." unique_id=849708000]
+
+[node name="FlickerAudio" type="AudioStreamPlayer" parent="." unique_id=334101261]
+stream = ExtResource("85_au1g5")
+
+[node name="PowerOnAudio" type="AudioStreamPlayer" parent="." unique_id=513093371]
+stream = ExtResource("86_ej4rg")
+
+[node name="AlarmAudio" type="AudioStreamPlayer" parent="." unique_id=1422747519]
+stream = ExtResource("87_g56bb")
+volume_db = -10.0

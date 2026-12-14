@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://clvgbri06qid0" path="res://main_menu.gd" id="1_06t4h"]
 [ext_resource type="Texture2D" uid="uid://b3je772qrm3fm" path="res://art/loading_screen/Main_menu.png" id="2_7vrkn"]
+[ext_resource type="AudioStream" uid="uid://dwinrghfrtywb" path="res://audio/bgm_main_menu.ogg" id="3_fu7sn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7vrkn"]
 bg_color = Color(0.043137256, 0.101960786, 0.2, 1)
@@ -143,3 +144,9 @@ text = "Ya"
 [node name="NoButton" type="Button" parent="ConfirmQuit/Panel/VBoxContainer/HBoxContainer" unique_id=222331078]
 layout_mode = 2
 text = "Tidak"
+
+[node name="BGMPlayer" type="AudioStreamPlayer" parent="." unique_id=2130887073]
+stream = ExtResource("3_fu7sn")
+volume_db = -12.0
+autoplay = true
+bus = &"Music"

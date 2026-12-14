@@ -1,14 +1,17 @@
 extends Node2D
 
-const DARK := Color(0.2, 0.22, 0.34)       # gelap saat blackout
-const POWERED := Color(0.8, 0.86, 0.96)    # terang setelah listrik menyala
+const DARK := Color(0.2, 0.22, 0.34)
+const POWERED := Color(0.8, 0.86, 0.96)
 
 @onready var ambient: CanvasModulate = $CanvasModulate
 @onready var emergency: Node2D = $Lights/EmergencyLights
 @onready var monitors: Node2D = $Lights/MonitorLights
-
-@onready var rect: Rect2i = $WallLayer.get_used_rect()
 @onready var cam: Camera2D = $World/Player/Camera2D
+@onready var pickup_audio: AudioStreamPlayer = $PickupAudio
+@onready var flicker_audio: AudioStreamPlayer = $FlickerAudio
+@onready var power_on_audio: AudioStreamPlayer = $PowerOnAudio
+@onready var alarm_audio: AudioStreamPlayer = $AlarmAudio
+
 var pulse: Tween
 var marker: CanvasLayer
 var _door_unlocked := false
@@ -39,7 +42,7 @@ func _ready() -> void:
 	monitors.visible = false
 	_start_pulse()
 
-	# Hubungkan pelat tekan gudang ke PowerPanel (aman untuk nama PressurePlate / PressurePlateGudang)
+	# Hubungkan pelat tekan gudang ke PowerPanel
 	var plate := get_node_or_null("FloorObjects/PressurePlateGudang")
 	if not plate:
 		plate = get_node_or_null("FloorObjects/PressurePlate")
@@ -49,8 +52,8 @@ func _ready() -> void:
 	# Efek pencahayaan saat listrik utama pulih
 	Events.power_restored.connect(_on_power_restored)
 
-	# --- ALUR PETUNJUK OBJECTIVE HUD (KIRI ATAS) ---
-	Events.objective_changed.emit("Jelajahi lab dan cari cara memulihkan daya listrik.")
+	# ALUR PETUNJUK 
+	Events.objective_changed.emit("Jelajahi lab dan cari cara memulihkan listrik.")
 	Events.item_acquired.connect(_on_item_acquired)
 
 	Events.maintenance_door_opened.connect(func():
@@ -62,18 +65,18 @@ func _ready() -> void:
 	Events.fuse_collected.connect(func():
 		Events.objective_changed.emit("Pasang sekering ke kotak sekering (Fuse Box)."))
 
-	Events.fuse_installed.connect(func():
-		Events.objective_changed.emit("Putar katup pipa dan nyalakan generator."))
-
 	Events.generator_started.connect(func():
 		Events.objective_changed.emit("Dorong peti ke atas pelat tekan di gudang."))
 
 	Events.power_restored.connect(func():
-		Events.objective_changed.emit("Aktifkan server utama, baca kode PIN, dan ambil access disk."))
+		Events.objective_changed.emit("Aktifkan server utama di ruang kontrol."))
 
 	if Events.has_signal("server_activated"):
 		Events.server_activated.connect(func():
-			Events.objective_changed.emit("Masukkan access disk dan PIN di terminal."))
+			if GameState.has_access_disk:
+				Events.objective_changed.emit("Masukkan access disk dan PIN di terminal.")
+			else:
+				Events.objective_changed.emit("Ambil access disk dan cek PIN di tablet dinding."))
 
 	Events.door_unlocked.connect(func():
 		Events.objective_changed.emit("Keluar melalui pintu airlock."))
@@ -81,12 +84,8 @@ func _ready() -> void:
 	Events.fuse_installed.connect(_cek_siap_nyalakan_generator)
 	Events.valve_turned.connect(_cek_siap_nyalakan_generator)
 
-	# Batas kamera mengikuti ukuran TileMap WallLayer
-	cam.limit_left = rect.position.x * 32
-	cam.limit_top = rect.position.y * 32
-	cam.limit_right = (rect.position.x + rect.size.x) * 32
-	cam.limit_bottom = (rect.position.y + rect.size.y) * 32
 	cam.limit_smoothed = true
+	alarm_audio.play()
 
 func _process(_delta: float) -> void:
 	marker.target = _find_target()
@@ -121,16 +120,25 @@ func _find_target() -> CanvasItem:
 func _on_item_acquired(item_name: String, _icon: Texture2D) -> void:
 	match item_name:
 		"Maintenance Keycard":
+			pickup_audio.stream = preload("res://audio/pickup_keycard.wav")
 			Events.objective_changed.emit("Buka pintu ruang maintenance dengan keycard.")
 		"Wrench":
+			pickup_audio.stream = preload("res://audio/pickup_metal.wav")
 			Events.objective_changed.emit("Bongkar ventilasi lantai di ruang maintenance.")
 		"Industrial Fuse":
+			pickup_audio.stream = preload("res://audio/pickup_metal.wav")
 			Events.objective_changed.emit("Pasang sekering ke kotak sekering (Fuse Box).")
 		"Security Access Disk":
+			pickup_audio.stream = preload("res://audio/pickup_data.wav")
 			if GameState.is_server_active:
 				Events.objective_changed.emit("Masukkan access disk dan PIN di terminal.")
 			else:
-				Events.objective_changed.emit("Aktifkan server utama dan baca kode PIN.")
+				Events.objective_changed.emit("Aktifkan server utama dan cek PIN di tablet.")
+		_:
+			pickup_audio.stream = preload("res://audio/pickup_generic.wav")
+
+	if pickup_audio.stream:
+		pickup_audio.play()
 
 func _start_pulse() -> void:
 	pulse = create_tween().set_loops()
@@ -143,6 +151,8 @@ func _set_emergency_energy(value: float) -> void:
 
 func _on_power_restored() -> void:
 	pulse.kill()
+	alarm_audio.stop()
+	flicker_audio.play()
 	# lampu berkedip beberapa kali, lalu menyala
 	var t := create_tween()
 	for c in [0.3, 0.9, 0.25, 0.8, 0.2, 1.0]:
@@ -150,6 +160,7 @@ func _on_power_restored() -> void:
 	t.tween_callback(_finish_power_on)
 
 func _finish_power_on() -> void:
+	power_on_audio.play()
 	emergency.visible = false
 	monitors.visible = true
 	get_tree().call_group("powered", "set_powered", true)
@@ -161,5 +172,5 @@ func _cek_siap_nyalakan_generator() -> void:
 		Events.objective_changed.emit("Nyalakan generator utama.")
 	elif GameState.is_fuse_installed:
 		Events.objective_changed.emit("Putar katup pipa bahan bakar.")
-	elif GameState.is_valve_turned:
+	elif GameState.is_valve_turned and GameState.has_fuse:
 		Events.objective_changed.emit("Pasang sekering ke kotak sekering (Fuse Box).")

@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://d1iedmbb05sy0" path="res://art/chp1/group1_structure/doors/door_side_opening_2.png" id="5_24eas"]
 [ext_resource type="Texture2D" uid="uid://dp8ddevh6cpg2" path="res://art/chp1/group1_structure/doors/door_side_unlocked.png" id="6_xg3tq"]
 [ext_resource type="Script" uid="uid://claww4uwbbigf" path="res://scripts/interactable.gd" id="8_6nm82"]
+[ext_resource type="AudioStream" uid="uid://cn426khtx32pg" path="res://audio/beep_unlock_b_chime.wav" id="8_24eas"]
+[ext_resource type="AudioStream" uid="uid://btjksytb4wnnc" path="res://audio/door_side_open.wav" id="8_ptf7r"]
+[ext_resource type="AudioStream" uid="uid://coj1o3avmrlfi" path="res://audio/beep_denied_a_keycard.wav" id="9_24eas"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_44w1s"]
 animations = [{
@@ -69,3 +72,12 @@ script = ExtResource("8_6nm82")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1395526596]
 position = Vector2(23, 0)
 shape = SubResource("RectangleShape2D_44w1s")
+
+[node name="UnlockAudio" type="AudioStreamPlayer2D" parent="." unique_id=1200971133]
+stream = ExtResource("8_24eas")
+
+[node name="DeniedAudio" type="AudioStreamPlayer2D" parent="." unique_id=1563570945]
+stream = ExtResource("9_24eas")
+
+[node name="OpenAudio" type="AudioStreamPlayer2D" parent="." unique_id=1224676578]
+stream = ExtResource("8_ptf7r")

@@ -6,15 +6,18 @@ enum DoorState { LOCKED, UNLOCKED, OPENING, OPEN }
 @export_file("*.tscn") var next_scene_path: String = ""
 
 var state: DoorState = DoorState.LOCKED
+var _is_transitioning: bool = false
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var door_col: CollisionShape2D = $CollisionShape2D
 @onready var exit_area: Area2D = $ExitArea
 @onready var unlock_audio: AudioStreamPlayer2D = $UnlockAudio
 @onready var denied_audio: AudioStreamPlayer2D = $DeniedAudio
+@onready var open_audio: AudioStreamPlayer2D = $OpenAudio
 
 func _ready() -> void:
 	state = DoorState.LOCKED
+	_is_transitioning = false
 
 	# Pastikan animasi transisi pintu tidak berputar terus (loop mati otomatis)
 	if anim and anim.sprite_frames:
@@ -59,6 +62,7 @@ func unlock_and_open() -> void:
 	
 	# 2. Pintu bergeser membuka (opening)
 	state = DoorState.OPENING
+	open_audio.play()
 	if anim and anim.sprite_frames and anim.sprite_frames.has_animation("opening"):
 		anim.play("opening")
 		await anim.animation_finished
@@ -78,11 +82,12 @@ func interact(_player: Node = null) -> void:
 			Events.dialog_requested.emit("AIRLOCK", ["PINTU KELUAR TERKUNCI. OTORISASI MELALUI TERMINAL UTAMA."])
 
 func _on_exit_area_body_entered(body: Node2D) -> void:
-	if state != DoorState.OPEN:
+	if state != DoorState.OPEN or _is_transitioning:
 		return
 	if body.name == "Player" or body.is_in_group("player"):
+		_is_transitioning = true
 		if next_scene_path != "" and ResourceLoader.exists(next_scene_path):
-			get_tree().change_scene_to_file(next_scene_path)
+			get_tree().call_deferred("change_scene_to_file", next_scene_path)
 		elif Events.has_signal("dialog_requested"):
 			Events.dialog_requested.emit("CHAPTER 1 SELESAI", ["AKSES AIRLOCK TERBUKA. BERSIAP MEMASUKI ZONA BERIKUTNYA..."])
 

@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://c73q41yett5fc" path="res://scripts/power_panel.gd" id="1_mq6nt"]
 [ext_resource type="Texture2D" uid="uid://bf6k146j7rbt3" path="res://art/chp1/puzzle_objects/power_panel_on.png" id="2_kyrho"]
 [ext_resource type="Texture2D" uid="uid://bpfr0mr522h1o" path="res://art/chp1/puzzle_objects/power_panel_off.png" id="3_euull"]
+[ext_resource type="AudioStream" uid="uid://dxb7vele6jqfc" path="res://audio/panel_connected.wav" id="4_euull"]
+[ext_resource type="AudioStream" uid="uid://prtwcjf4jjnq" path="res://audio/breaker_switch.wav" id="5_sl7b8"]
 
 [node name="PowerPanel" type="Node2D" unique_id=151607985]
 script = ExtResource("1_mq6nt")
@@ -10,3 +12,9 @@ tex_on = ExtResource("2_kyrho")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=234430642]
 texture = ExtResource("3_euull")
+
+[node name="PanelAudio" type="AudioStreamPlayer2D" parent="." unique_id=1042588242]
+stream = ExtResource("4_euull")
+
+[node name="SwitchAudio" type="AudioStreamPlayer2D" parent="." unique_id=1153760821]
+stream = ExtResource("5_sl7b8")

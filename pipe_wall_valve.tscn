@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://behwffpnxrsss" path="res://pipe_wall_valve.gd" id="1_oovhd"]
 [ext_resource type="Texture2D" uid="uid://bp2ogx33ikljj" path="res://art/chp1/group3_paths_items/pipes/pipe_wall_valve.png" id="2_wjsld"]
 [ext_resource type="Script" uid="uid://claww4uwbbigf" path="res://scripts/interactable.gd" id="3_oovhd"]
+[ext_resource type="AudioStream" uid="uid://c42t3wyoxcpsk" path="res://audio/fuel_valve_turn.wav" id="4_1aeq5"]
+[ext_resource type="AudioStream" uid="uid://cw6iyrcw0jrx3" path="res://audio/fuel_flow_pipe.wav" id="5_3mmby"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5ecm4"]
 size = Vector2(25, 40)
@@ -19,3 +21,9 @@ script = ExtResource("3_oovhd")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=123336018]
 position = Vector2(6, 0)
 shape = SubResource("RectangleShape2D_5ecm4")
+
+[node name="TurnAudio" type="AudioStreamPlayer2D" parent="." unique_id=994661766]
+stream = ExtResource("4_1aeq5")
+
+[node name="FlowAudio" type="AudioStreamPlayer2D" parent="." unique_id=762082731]
+stream = ExtResource("5_3mmby")

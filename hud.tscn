@@ -18,7 +18,7 @@ script = ExtResource("1_rftc2")
 [node name="Objective" type="NinePatchRect" parent="." unique_id=1842767506]
 offset_left = 6.0
 offset_top = 6.0
-offset_right = 182.0
+offset_right = 226.0
 offset_bottom = 40.0
 texture = ExtResource("2_61f8s")
 patch_margin_left = 6
@@ -37,9 +37,9 @@ texture = ExtResource("3_g10ll")
 [node name="Label" type="Label" parent="Objective" unique_id=647141531]
 layout_mode = 0
 offset_left = 40.0
-offset_top = 6.0
-offset_right = 170.0
-offset_bottom = 29.0
+offset_top = 5.0
+offset_right = 214.0
+offset_bottom = 28.0
 theme_override_constants/line_spacing = 1
 theme_override_fonts/font = ExtResource("4_g10ll")
 theme_override_font_sizes/font_size = 8
@@ -98,10 +98,11 @@ offset_bottom = 62.0
 texture = ExtResource("6_1fv7p")
 
 [node name="ItemPopup" type="NinePatchRect" parent="." unique_id=1908345529]
-offset_left = 300.0
-offset_top = 6.0
-offset_right = 472.0
-offset_bottom = 52.0
+offset_left = 346.0
+offset_top = 86.0
+offset_right = 518.0
+offset_bottom = 132.0
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("7_4u2vk")
 patch_margin_left = 8
 patch_margin_top = 8
@@ -110,24 +111,24 @@ patch_margin_bottom = 8
 
 [node name="Icon" type="TextureRect" parent="ItemPopup" unique_id=1317434587]
 layout_mode = 0
-offset_left = 5.0
+offset_left = 3.0
 offset_top = 5.0
-offset_right = 45.0
-offset_bottom = 45.0
+offset_right = 43.0
+offset_bottom = 42.0
 
 [node name="Title" type="Label" parent="ItemPopup" unique_id=890941446]
 layout_mode = 0
-offset_left = 46.0
+offset_left = 40.0
 offset_top = 8.0
-offset_right = 166.0
-offset_bottom = 38.0
+offset_right = 160.0
+offset_bottom = 36.0
 theme_override_fonts/font = ExtResource("4_g10ll")
 theme_override_font_sizes/font_size = 8
 
 [node name="ItemName" type="Label" parent="ItemPopup" unique_id=367578462]
 layout_mode = 0
-offset_left = 46.0
-offset_top = 24.0
-offset_right = 166.0
-offset_bottom = 47.0
+offset_left = 40.0
+offset_top = 23.0
+offset_right = 160.0
+offset_bottom = 44.0
 theme_override_fonts/font = ExtResource("7_gpiub")
