@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @export var speed: float = 110.0
 @export var step_interval: float = 0.35
+@export var continuous_step_audio: bool = false
 
 var facing: String = "down"
 var can_move: bool = true
@@ -17,11 +18,11 @@ var current_interactable: Node = null:
 
 const IDLE_FRAME := {"down": 0, "left": 1, "right": 2, "up": 3}
 
-func _ready() -> void:
-	if footsteps and footsteps.stream:
-		print("Footsteps stream: ", footsteps.stream.resource_path)
-	else:
-		print("Footsteps stream: KOSONG")
+#func _ready() -> void:
+	#if footsteps and footsteps.stream:
+		#print("Footsteps stream: ", footsteps.stream.resource_path)
+	#else:
+		#print("Footsteps stream: KOSONG")
 
 func _physics_process(delta: float) -> void:
 	if not can_move:
@@ -42,15 +43,22 @@ func _handle_footsteps(delta: float, dir: Vector2) -> void:
 	if not footsteps or not footsteps.stream:
 		return
 
-	if dir != Vector2.ZERO and get_slide_collision_count() >= 0:
+	var is_moving := can_move and dir != Vector2.ZERO and velocity.length() > 5.0
+	if not is_moving:
+		_step_timer = 0.0
+		_stop_footsteps()
+		return
+
+	if continuous_step_audio:
+		if not footsteps.playing:
+			footsteps.pitch_scale = randf_range(0.96, 1.04)
+			footsteps.play()
+	else:
 		_step_timer -= delta
 		if _step_timer <= 0.0:
 			_step_timer = step_interval
 			footsteps.pitch_scale = randf_range(0.95, 1.05)
 			footsteps.play()
-	else:
-		_step_timer = 0.0
-		_stop_footsteps()
 
 func _stop_footsteps() -> void:
 	if footsteps and footsteps.playing:

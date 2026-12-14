@@ -1,13 +1,15 @@
 extends CharacterBody2D
 
 @export var move_speed: float = 115.0
+@export var step_interval: float = 0.35
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var interact_area: Area2D = $InteractArea
-
+@onready var footsteps: AudioStreamPlayer = $Footsteps
 var last_dir: String = "down"
 var can_move: bool = true
 var nearby_interactables: Array[Node] = []
+var _step_timer: float = 0.0
 
 signal interacted_with(target: Node)
 
@@ -17,9 +19,11 @@ func _ready() -> void:
 	interact_area.area_entered.connect(_on_area_entered)
 	interact_area.area_exited.connect(_on_area_exited)
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not can_move:
 		velocity = Vector2.ZERO
+		_step_timer = 0.0
+		_stop_footsteps()
 		_play_idle()
 		return
 
@@ -30,8 +34,24 @@ func _physics_process(_delta: float) -> void:
 	if input_vec != Vector2.ZERO:
 		_update_direction(input_vec)
 		anim.play("walk_" + last_dir)
+		_handle_footsteps(delta)
 	else:
+		_step_timer = 0.0
+		_stop_footsteps()
 		_play_idle()
+
+func _handle_footsteps(delta: float) -> void:
+	if not footsteps or not footsteps.stream:
+		return
+	_step_timer -= delta
+	if _step_timer <= 0.0:
+		_step_timer = step_interval
+		footsteps.pitch_scale = randf_range(0.95, 1.05)
+		footsteps.play()
+
+func _stop_footsteps() -> void:
+	if footsteps and footsteps.playing:
+		footsteps.stop()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not can_move:

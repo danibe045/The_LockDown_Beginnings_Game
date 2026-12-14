@@ -1,7 +1,7 @@
-[gd_scene load_steps=74 format=3 uid="uid://1g2kul870o7j"]
+[gd_scene format=3 uid="uid://1g2kul870o7j"]
 
 [ext_resource type="Script" uid="uid://fax784cqr7hy" path="res://scripts/Chapter3Controller.gd" id="1_res"]
-[ext_resource type="Script" path="res://scripts/PlayerController.gd" id="2_res"]
+[ext_resource type="Script" uid="uid://4kdmg3un8wjt" path="res://scripts/PlayerController.gd" id="2_res"]
 [ext_resource type="Script" uid="uid://ys51yyoxdohy" path="res://scripts/SecurityPatrolUnit.gd" id="3_res"]
 [ext_resource type="Script" uid="uid://e6i02ml43dv" path="res://scripts/OverdriveSyncPuzzle.gd" id="4_res"]
 [ext_resource type="FontFile" uid="uid://64xwys1syued" path="res://fonts/Silkscreen/Silkscreen-Regular.ttf" id="5_res"]
@@ -49,6 +49,7 @@
 [ext_resource type="Texture2D" uid="uid://ctav4fk6nc3xg" path="res://art/chp3/ui_assets/chapter3_complete_banner_9slice.png" id="55_res"]
 [ext_resource type="AudioStream" uid="uid://cye8fdyq6sahl" path="res://sound/17_sfx_drone_hum.wav" id="56_res"]
 [ext_resource type="AudioStream" uid="uid://dygl302631fs" path="res://sound/19_sfx_tumbler_click.wav" id="57_res"]
+[ext_resource type="AudioStream" uid="uid://b3r0k3xlqln5r" path="res://sound/langkah_tunggal.wav" id="58_a2lmc"]
 [ext_resource type="AudioStream" uid="uid://deg6kp4fbjbrt" path="res://sound/20_sfx_tumbler_match.wav" id="58_res"]
 [ext_resource type="AudioStream" uid="uid://bx1fb4cecux4s" path="res://sound/16_ambient_admin_lobby.wav" id="59_res"]
 [ext_resource type="AudioStream" uid="uid://barip1fjgjpxi" path="res://sound/07_sfx_item_pickup.wav" id="60_res"]
@@ -125,7 +126,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("52_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"float",
 "speed": 4.0
 }]
@@ -145,7 +146,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("47_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"hover",
 "speed": 10.0
 }]
@@ -174,7 +175,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("8_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_down",
 "speed": 5.0
 }, {
@@ -182,7 +183,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("10_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_left",
 "speed": 5.0
 }, {
@@ -190,7 +191,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("11_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_right",
 "speed": 5.0
 }, {
@@ -198,7 +199,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("9_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_up",
 "speed": 5.0
 }, {
@@ -215,7 +216,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("15_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_down",
 "speed": 8.0
 }, {
@@ -232,7 +233,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("23_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_left",
 "speed": 8.0
 }, {
@@ -249,7 +250,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("27_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_right",
 "speed": 8.0
 }, {
@@ -266,7 +267,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("19_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_up",
 "speed": 8.0
 }]
@@ -277,301 +278,305 @@ size = Vector2(16, 12)
 [sub_resource type="CircleShape2D" id="CircleShape_player_interact"]
 radius = 24.0
 
-[node name="Chapter3" type="Node2D"]
+[node name="Chapter3" type="Node2D" unique_id=137559942]
 y_sort_enabled = true
 script = ExtResource("1_res")
 
-[node name="LockdownTint" type="CanvasModulate" parent="."]
+[node name="LockdownTint" type="CanvasModulate" parent="." unique_id=2032615165]
 color = Color(0.76, 0.82, 0.94, 1)
 
-[node name="WorldMap" type="Node2D" parent="."]
+[node name="WorldMap" type="Node2D" parent="." unique_id=868182023]
 y_sort_enabled = true
 
-[node name="Tiles" type="Node2D" parent="WorldMap"]
+[node name="Tiles" type="Node2D" parent="WorldMap" unique_id=1473654023]
 z_index = -2
 script = SubResource("GDScript_tile_builder")
 
-[node name="Props" type="Node2D" parent="WorldMap"]
+[node name="Props" type="Node2D" parent="WorldMap" unique_id=257463153]
 y_sort_enabled = true
 
-[node name="LockerLeft1" type="Sprite2D" parent="WorldMap/Props"]
+[node name="LockerLeft1" type="Sprite2D" parent="WorldMap/Props" unique_id=1976008085]
 position = Vector2(48, 84)
 texture = ExtResource("43_res")
 
-[node name="LockerLeft2" type="Sprite2D" parent="WorldMap/Props"]
+[node name="LockerLeft2" type="Sprite2D" parent="WorldMap/Props" unique_id=704260089]
 position = Vector2(48, 304)
 texture = ExtResource("43_res")
 
-[node name="AdminPillar1" type="Sprite2D" parent="WorldMap/Props"]
+[node name="AdminPillar1" type="Sprite2D" parent="WorldMap/Props" unique_id=1769124392]
 position = Vector2(416, 136)
 texture = ExtResource("42_res")
 
-[node name="AdminPillar2" type="Sprite2D" parent="WorldMap/Props"]
+[node name="AdminPillar2" type="Sprite2D" parent="WorldMap/Props" unique_id=1040820050]
 position = Vector2(416, 264)
 texture = ExtResource("42_res")
 
-[node name="LockerCoverMid1" type="Sprite2D" parent="WorldMap/Props"]
+[node name="LockerCoverMid1" type="Sprite2D" parent="WorldMap/Props" unique_id=674047463]
 position = Vector2(544, 192)
 texture = ExtResource("43_res")
 
-[node name="AdminPillar3" type="Sprite2D" parent="WorldMap/Props"]
+[node name="AdminPillar3" type="Sprite2D" parent="WorldMap/Props" unique_id=1876699460]
 position = Vector2(672, 136)
 texture = ExtResource("42_res")
 
-[node name="AdminPillar4" type="Sprite2D" parent="WorldMap/Props"]
+[node name="AdminPillar4" type="Sprite2D" parent="WorldMap/Props" unique_id=1133166921]
 position = Vector2(672, 264)
 texture = ExtResource("42_res")
 
-[node name="LockerEast1" type="Sprite2D" parent="WorldMap/Props"]
+[node name="LockerEast1" type="Sprite2D" parent="WorldMap/Props" unique_id=1654562912]
 position = Vector2(848, 84)
 texture = ExtResource("43_res")
 
-[node name="LockerEast2" type="Sprite2D" parent="WorldMap/Props"]
+[node name="LockerEast2" type="Sprite2D" parent="WorldMap/Props" unique_id=1095759453]
 position = Vector2(848, 304)
 texture = ExtResource("43_res")
 
-[node name="AlarmBeacon1" type="Sprite2D" parent="WorldMap"]
+[node name="AlarmBeacon1" type="Sprite2D" parent="WorldMap" unique_id=1315473880]
 position = Vector2(480, 48)
 texture = ExtResource("50_res")
 
-[node name="AlarmBeacon2" type="Sprite2D" parent="WorldMap"]
+[node name="AlarmBeacon2" type="Sprite2D" parent="WorldMap" unique_id=802993021]
 position = Vector2(864, 48)
 texture = ExtResource("50_res")
 
-[node name="CheckpointMarker" type="Marker2D" parent="WorldMap"]
+[node name="CheckpointMarker" type="Marker2D" parent="WorldMap" unique_id=409881865]
 position = Vector2(320, 192)
 
-[node name="SecurityDesk" type="Sprite2D" parent="WorldMap" groups=["interactable"]]
+[node name="SecurityDesk" type="Sprite2D" parent="WorldMap" unique_id=1109794326 groups=["interactable"]]
 position = Vector2(144, 112)
 texture = ExtResource("41_res")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="WorldMap/SecurityDesk"]
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldMap/SecurityDesk" unique_id=1693486889]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/SecurityDesk/StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/SecurityDesk/StaticBody2D" unique_id=130437605]
 position = Vector2(0, 4)
 shape = SubResource("RectShape_desk_col")
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/SecurityDesk"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/SecurityDesk" unique_id=218790356]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/SecurityDesk/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/SecurityDesk/InteractZone" unique_id=766943902]
 position = Vector2(0, 14)
 shape = SubResource("CircleShape_interact_26")
 
-[node name="OverrideChipPickup" type="AnimatedSprite2D" parent="WorldMap" groups=["interactable"]]
+[node name="OverrideChipPickup" type="AnimatedSprite2D" parent="WorldMap" unique_id=1624797120 groups=["interactable"]]
 position = Vector2(196, 256)
 sprite_frames = SubResource("SpriteFrames_chip")
 animation = &"float"
 autoplay = "float"
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/OverrideChipPickup"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/OverrideChipPickup" unique_id=1824593415]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/OverrideChipPickup/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/OverrideChipPickup/InteractZone" unique_id=895396020]
 shape = SubResource("CircleShape_interact_26")
 
-[node name="LobbyGate" type="Sprite2D" parent="WorldMap" groups=["interactable"]]
+[node name="LobbyGate" type="Sprite2D" parent="WorldMap" unique_id=380107275 groups=["interactable"]]
 position = Vector2(272, 192)
 texture = ExtResource("39_res")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="WorldMap/LobbyGate"]
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldMap/LobbyGate" unique_id=160070619]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/LobbyGate/StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/LobbyGate/StaticBody2D" unique_id=1406686456]
 position = Vector2(0, 4)
 shape = SubResource("RectShape_gate_block")
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/LobbyGate"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/LobbyGate" unique_id=551776282]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/LobbyGate/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/LobbyGate/InteractZone" unique_id=1503960779]
 position = Vector2(-14, 4)
 shape = SubResource("CircleShape_interact_26")
 
-[node name="PatrolCamera1" type="Node2D" parent="WorldMap"]
+[node name="PatrolCamera1" type="Node2D" parent="WorldMap" unique_id=679551111]
 z_index = 2
 position = Vector2(448, 60)
 script = ExtResource("3_res")
 sweep_angle_deg = 42.0
 sweep_speed = 1.35
 
-[node name="CamSprite" type="Sprite2D" parent="WorldMap/PatrolCamera1"]
+[node name="CamSprite" type="Sprite2D" parent="WorldMap/PatrolCamera1" unique_id=491030235]
 texture = ExtResource("44_res")
 
-[node name="ConePivot" type="Node2D" parent="WorldMap/PatrolCamera1"]
+[node name="ConePivot" type="Node2D" parent="WorldMap/PatrolCamera1" unique_id=1471862939]
 position = Vector2(0, 6)
 
-[node name="VisionSprite" type="Sprite2D" parent="WorldMap/PatrolCamera1/ConePivot"]
+[node name="VisionSprite" type="Sprite2D" parent="WorldMap/PatrolCamera1/ConePivot" unique_id=1068224380]
 modulate = Color(1, 0.28, 0.28, 0.45)
 position = Vector2(0, 34)
 texture = ExtResource("45_res")
 
-[node name="VisionArea" type="Area2D" parent="WorldMap/PatrolCamera1/ConePivot"]
+[node name="VisionArea" type="Area2D" parent="WorldMap/PatrolCamera1/ConePivot" unique_id=59873842]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/PatrolCamera1/ConePivot/VisionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/PatrolCamera1/ConePivot/VisionArea" unique_id=916923838]
 shape = SubResource("Convex_vision_cone")
 
-[node name="PatrolCamera2" type="Node2D" parent="WorldMap"]
+[node name="PatrolCamera2" type="Node2D" parent="WorldMap" unique_id=1524026970]
 z_index = 2
 position = Vector2(672, 60)
 script = ExtResource("3_res")
 sweep_angle_deg = 42.0
 sweep_speed = 1.6
 
-[node name="CamSprite" type="Sprite2D" parent="WorldMap/PatrolCamera2"]
+[node name="CamSprite" type="Sprite2D" parent="WorldMap/PatrolCamera2" unique_id=185690379]
 texture = ExtResource("44_res")
 
-[node name="ConePivot" type="Node2D" parent="WorldMap/PatrolCamera2"]
+[node name="ConePivot" type="Node2D" parent="WorldMap/PatrolCamera2" unique_id=1450413011]
 position = Vector2(0, 6)
 
-[node name="VisionSprite" type="Sprite2D" parent="WorldMap/PatrolCamera2/ConePivot"]
+[node name="VisionSprite" type="Sprite2D" parent="WorldMap/PatrolCamera2/ConePivot" unique_id=314094547]
 modulate = Color(1, 0.28, 0.28, 0.45)
 position = Vector2(0, 34)
 texture = ExtResource("45_res")
 
-[node name="VisionArea" type="Area2D" parent="WorldMap/PatrolCamera2/ConePivot"]
+[node name="VisionArea" type="Area2D" parent="WorldMap/PatrolCamera2/ConePivot" unique_id=491090718]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/PatrolCamera2/ConePivot/VisionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/PatrolCamera2/ConePivot/VisionArea" unique_id=375086739]
 shape = SubResource("Convex_vision_cone")
 
-[node name="PatrolDrone1" type="Node2D" parent="WorldMap"]
+[node name="PatrolDrone1" type="Node2D" parent="WorldMap" unique_id=402578132]
 z_index = 2
 position = Vector2(544, 112)
 script = ExtResource("3_res")
 patrol_mode = "patrol_drone"
 patrol_speed = 46.0
 
-[node name="DroneSprite" type="AnimatedSprite2D" parent="WorldMap/PatrolDrone1"]
+[node name="DroneSprite" type="AnimatedSprite2D" parent="WorldMap/PatrolDrone1" unique_id=244143751]
 sprite_frames = SubResource("SpriteFrames_drone")
 animation = &"hover"
 autoplay = "hover"
 
-[node name="ConePivot" type="Node2D" parent="WorldMap/PatrolDrone1"]
+[node name="ConePivot" type="Node2D" parent="WorldMap/PatrolDrone1" unique_id=298896225]
 position = Vector2(0, 6)
 
-[node name="VisionSprite" type="Sprite2D" parent="WorldMap/PatrolDrone1/ConePivot"]
+[node name="VisionSprite" type="Sprite2D" parent="WorldMap/PatrolDrone1/ConePivot" unique_id=426058445]
 modulate = Color(1, 0.28, 0.28, 0.45)
 position = Vector2(0, 34)
 texture = ExtResource("45_res")
 
-[node name="VisionArea" type="Area2D" parent="WorldMap/PatrolDrone1/ConePivot"]
+[node name="VisionArea" type="Area2D" parent="WorldMap/PatrolDrone1/ConePivot" unique_id=315920303]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/PatrolDrone1/ConePivot/VisionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/PatrolDrone1/ConePivot/VisionArea" unique_id=1639850840]
 shape = SubResource("Convex_vision_cone")
 
-[node name="DroneHum" type="AudioStreamPlayer2D" parent="WorldMap/PatrolDrone1"]
+[node name="DroneHum" type="AudioStreamPlayer2D" parent="WorldMap/PatrolDrone1" unique_id=943551060]
 stream = ExtResource("56_res")
 volume_db = -4.0
 autoplay = true
 max_distance = 240.0
 
-[node name="OverdriveTerminalA" type="Sprite2D" parent="WorldMap" groups=["interactable"]]
+[node name="OverdriveTerminalA" type="Sprite2D" parent="WorldMap" unique_id=1679622315 groups=["interactable"]]
 position = Vector2(752, 92)
 texture = ExtResource("48_res")
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/OverdriveTerminalA"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/OverdriveTerminalA" unique_id=1842773242]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/OverdriveTerminalA/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/OverdriveTerminalA/InteractZone" unique_id=966595810]
 position = Vector2(0, 14)
 shape = SubResource("CircleShape_interact_26")
 
-[node name="OverdriveTerminalB" type="Sprite2D" parent="WorldMap" groups=["interactable"]]
+[node name="OverdriveTerminalB" type="Sprite2D" parent="WorldMap" unique_id=47473143 groups=["interactable"]]
 position = Vector2(752, 296)
 texture = ExtResource("49_res")
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/OverdriveTerminalB"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/OverdriveTerminalB" unique_id=365995645]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/OverdriveTerminalB/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/OverdriveTerminalB/InteractZone" unique_id=1248720204]
 position = Vector2(0, -10)
 shape = SubResource("CircleShape_interact_26")
 
-[node name="MainExitDoor" type="Sprite2D" parent="WorldMap" groups=["interactable"]]
+[node name="MainExitDoor" type="Sprite2D" parent="WorldMap" unique_id=2047166852 groups=["interactable"]]
 position = Vector2(912, 192)
 texture = ExtResource("40_res")
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/MainExitDoor"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/MainExitDoor" unique_id=815313635]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/MainExitDoor/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/MainExitDoor/InteractZone" unique_id=1748601592]
 position = Vector2(-14, 4)
 shape = SubResource("CircleShape_interact_26")
 
-[node name="Collisions" type="StaticBody2D" parent="WorldMap"]
+[node name="Collisions" type="StaticBody2D" parent="WorldMap" unique_id=484016029]
 
-[node name="WallTop" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="WallTop" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=579459891]
 position = Vector2(480, 44)
 shape = SubResource("RectShape_wall_h_full")
 
-[node name="WallBottom" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="WallBottom" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=988372987]
 position = Vector2(480, 364)
 shape = SubResource("RectShape_wall_h_full")
 
-[node name="WallLeft" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="WallLeft" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=322859051]
 position = Vector2(-12, 192)
 shape = SubResource("RectShape_wall_v_full")
 
-[node name="WallRight" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="WallRight" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=229860863]
 position = Vector2(944, 192)
 shape = SubResource("RectShape_wall_v_full")
 
-[node name="DividerTop" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="DividerTop" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=1573571343]
 position = Vector2(272, 112)
 shape = SubResource("RectShape_divider_top")
 
-[node name="DividerBottom" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="DividerBottom" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=500356023]
 position = Vector2(272, 288)
 shape = SubResource("RectShape_divider_bot")
 
-[node name="Pillar1Col" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="Pillar1Col" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=943182042]
 position = Vector2(416, 152)
 shape = SubResource("RectShape_pillar_col")
 
-[node name="Pillar2Col" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="Pillar2Col" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=1460829276]
 position = Vector2(416, 280)
 shape = SubResource("RectShape_pillar_col")
 
-[node name="Pillar3Col" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="Pillar3Col" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=600666732]
 position = Vector2(672, 152)
 shape = SubResource("RectShape_pillar_col")
 
-[node name="Pillar4Col" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="Pillar4Col" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=969350584]
 position = Vector2(672, 280)
 shape = SubResource("RectShape_pillar_col")
 
-[node name="LockerMidCol" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="LockerMidCol" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=1643105300]
 position = Vector2(544, 206)
 shape = SubResource("RectShape_locker_col")
 
-[node name="LockerLeft1Col" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="LockerLeft1Col" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=717457952]
 position = Vector2(48, 98)
 shape = SubResource("RectShape_locker_col")
 
-[node name="LockerLeft2Col" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="LockerLeft2Col" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=1293959338]
 position = Vector2(48, 318)
 shape = SubResource("RectShape_locker_col")
 
-[node name="Player" type="CharacterBody2D" parent="."]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1455085906]
 position = Vector2(64, 192)
 script = ExtResource("2_res")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=939661665]
 sprite_frames = SubResource("SpriteFrames_player")
 animation = &"idle_right"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2119054629]
 position = Vector2(0, 8)
 shape = SubResource("RectShape_player_body")
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1214638691]
 zoom = Vector2(2.8, 2.8)
 limit_left = 0
 limit_top = 0
 limit_right = 960
 limit_bottom = 384
 
-[node name="InteractArea" type="Area2D" parent="Player"]
+[node name="InteractArea" type="Area2D" parent="Player" unique_id=941747977]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/InteractArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/InteractArea" unique_id=2067983419]
 shape = SubResource("CircleShape_player_interact")
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="Footsteps" type="AudioStreamPlayer" parent="Player" unique_id=380353310]
+stream = ExtResource("58_a2lmc")
+volume_db = -12.0
 
-[node name="HUD" type="Control" parent="UI"]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1927458485]
+
+[node name="HUD" type="Control" parent="UI" unique_id=200613710]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -580,7 +585,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ObjectivePanel" type="NinePatchRect" parent="UI/HUD"]
+[node name="ObjectivePanel" type="NinePatchRect" parent="UI/HUD" unique_id=878406820]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 16.0
@@ -592,7 +597,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="Label" type="Label" parent="UI/HUD/ObjectivePanel"]
+[node name="Label" type="Label" parent="UI/HUD/ObjectivePanel" unique_id=1600018184]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -609,7 +614,7 @@ text = "Periksa meja pos keamanan & ambil Security Override Chip."
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="TimerPanel" type="NinePatchRect" parent="UI/HUD"]
+[node name="TimerPanel" type="NinePatchRect" parent="UI/HUD" unique_id=166127534]
 visible = false
 layout_mode = 1
 anchors_preset = 1
@@ -626,7 +631,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="Label" type="Label" parent="UI/HUD/TimerPanel"]
+[node name="Label" type="Label" parent="UI/HUD/TimerPanel" unique_id=202936991]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -640,7 +645,7 @@ text = "OVERRIDE SYNC: 35.0s"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DialogBox" type="NinePatchRect" parent="UI/HUD"]
+[node name="DialogBox" type="NinePatchRect" parent="UI/HUD" unique_id=506678279]
 visible = false
 layout_mode = 1
 anchors_preset = 7
@@ -660,7 +665,7 @@ patch_margin_top = 10
 patch_margin_right = 10
 patch_margin_bottom = 10
 
-[node name="NameTag" type="NinePatchRect" parent="UI/HUD/DialogBox"]
+[node name="NameTag" type="NinePatchRect" parent="UI/HUD/DialogBox" unique_id=886457476]
 layout_mode = 0
 offset_left = 14.0
 offset_top = -18.0
@@ -672,7 +677,7 @@ patch_margin_top = 4
 patch_margin_right = 6
 patch_margin_bottom = 4
 
-[node name="Label" type="Label" parent="UI/HUD/DialogBox/NameTag"]
+[node name="Label" type="Label" parent="UI/HUD/DialogBox/NameTag" unique_id=1174131105]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -686,7 +691,7 @@ text = "SYSTEM"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TextLabel" type="Label" parent="UI/HUD/DialogBox"]
+[node name="TextLabel" type="Label" parent="UI/HUD/DialogBox" unique_id=1628444292]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -702,7 +707,7 @@ theme_override_font_sizes/font_size = 15
 text = "..."
 autowrap_mode = 2
 
-[node name="AlertFlash" type="TextureRect" parent="UI/HUD"]
+[node name="AlertFlash" type="TextureRect" parent="UI/HUD" unique_id=1675735375]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -714,7 +719,7 @@ mouse_filter = 2
 texture = ExtResource("54_res")
 expand_mode = 1
 
-[node name="ItemPopup" type="NinePatchRect" parent="UI/HUD"]
+[node name="ItemPopup" type="NinePatchRect" parent="UI/HUD" unique_id=287504962]
 visible = false
 layout_mode = 1
 anchors_preset = 5
@@ -731,7 +736,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="Icon" type="TextureRect" parent="UI/HUD/ItemPopup"]
+[node name="Icon" type="TextureRect" parent="UI/HUD/ItemPopup" unique_id=1561722017]
 layout_mode = 0
 offset_left = 14.0
 offset_top = 12.0
@@ -740,7 +745,7 @@ offset_bottom = 52.0
 texture = ExtResource("51_res")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/HUD/ItemPopup"]
+[node name="Label" type="Label" parent="UI/HUD/ItemPopup" unique_id=788242679]
 layout_mode = 0
 offset_left = 64.0
 offset_top = 12.0
@@ -753,7 +758,7 @@ text = "ITEM ACQUIRED:
 Security Override Chip"
 vertical_alignment = 1
 
-[node name="ChapterCompleteBanner" type="NinePatchRect" parent="UI/HUD"]
+[node name="ChapterCompleteBanner" type="NinePatchRect" parent="UI/HUD" unique_id=2022626303]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -773,7 +778,7 @@ patch_margin_top = 8
 patch_margin_right = 10
 patch_margin_bottom = 8
 
-[node name="Label" type="Label" parent="UI/HUD/ChapterCompleteBanner"]
+[node name="Label" type="Label" parent="UI/HUD/ChapterCompleteBanner" unique_id=578243458]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -787,7 +792,7 @@ text = "CHAPTER 3 - COMPLETED"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FadeRect" type="ColorRect" parent="UI/HUD"]
+[node name="FadeRect" type="ColorRect" parent="UI/HUD" unique_id=1577073686]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -797,7 +802,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
-[node name="EndScreen" type="Control" parent="UI/HUD"]
+[node name="EndScreen" type="Control" parent="UI/HUD" unique_id=1789169544]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -806,7 +811,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="UI/HUD/EndScreen"]
+[node name="Label" type="Label" parent="UI/HUD/EndScreen" unique_id=1179484550]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -827,7 +832,7 @@ CHAPTER 3 COMPLETED!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="OverdriveSyncUI" type="Control" parent="UI"]
+[node name="OverdriveSyncUI" type="Control" parent="UI" unique_id=145894752]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -837,7 +842,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("4_res")
 
-[node name="DimBg" type="ColorRect" parent="UI/OverdriveSyncUI"]
+[node name="DimBg" type="ColorRect" parent="UI/OverdriveSyncUI" unique_id=1730668037]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -846,7 +851,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.02, 0.04, 0.08, 0.8)
 
-[node name="Board" type="NinePatchRect" parent="UI/OverdriveSyncUI"]
+[node name="Board" type="NinePatchRect" parent="UI/OverdriveSyncUI" unique_id=1078171095]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -865,7 +870,7 @@ patch_margin_top = 10
 patch_margin_right = 10
 patch_margin_bottom = 10
 
-[node name="TitleLabel" type="Label" parent="UI/OverdriveSyncUI/Board"]
+[node name="TitleLabel" type="Label" parent="UI/OverdriveSyncUI/Board" unique_id=1126101567]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -878,7 +883,7 @@ theme_override_font_sizes/font_size = 14
 text = "OVERDRIVE NODE A // SECURITY SYNC"
 horizontal_alignment = 1
 
-[node name="TargetLabel" type="Label" parent="UI/OverdriveSyncUI/Board"]
+[node name="TargetLabel" type="Label" parent="UI/OverdriveSyncUI/Board" unique_id=1846135131]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -891,7 +896,7 @@ theme_override_font_sizes/font_size = 14
 text = "TARGET CODE: [ 04 ] [ 07 ] [ 02 ] [ 09 ]"
 horizontal_alignment = 1
 
-[node name="TumblerRow" type="HBoxContainer" parent="UI/OverdriveSyncUI/Board"]
+[node name="TumblerRow" type="HBoxContainer" parent="UI/OverdriveSyncUI/Board" unique_id=1208782806]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -907,7 +912,7 @@ grow_vertical = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="StatusLabel" type="Label" parent="UI/OverdriveSyncUI/Board"]
+[node name="StatusLabel" type="Label" parent="UI/OverdriveSyncUI/Board" unique_id=1215767329]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -922,31 +927,31 @@ theme_override_font_sizes/font_size = 12
 text = "ALIGNED: 0 / 4"
 horizontal_alignment = 1
 
-[node name="SFXClick" type="AudioStreamPlayer" parent="UI/OverdriveSyncUI"]
+[node name="SFXClick" type="AudioStreamPlayer" parent="UI/OverdriveSyncUI" unique_id=1847994151]
 stream = ExtResource("57_res")
 
-[node name="SFXMatch" type="AudioStreamPlayer" parent="UI/OverdriveSyncUI"]
+[node name="SFXMatch" type="AudioStreamPlayer" parent="UI/OverdriveSyncUI" unique_id=718873576]
 stream = ExtResource("58_res")
 
-[node name="AmbientAdmin" type="AudioStreamPlayer" parent="."]
+[node name="AmbientAdmin" type="AudioStreamPlayer" parent="." unique_id=1492202540]
 stream = ExtResource("59_res")
 volume_db = -6.0
 autoplay = true
 
-[node name="SFXItemPickup" type="AudioStreamPlayer" parent="."]
+[node name="SFXItemPickup" type="AudioStreamPlayer" parent="." unique_id=1196166315]
 stream = ExtResource("60_res")
 
-[node name="SFXDoorOpen" type="AudioStreamPlayer" parent="."]
+[node name="SFXDoorOpen" type="AudioStreamPlayer" parent="." unique_id=1526183878]
 stream = ExtResource("61_res")
 
-[node name="SFXStealthAlarm" type="AudioStreamPlayer" parent="."]
+[node name="SFXStealthAlarm" type="AudioStreamPlayer" parent="." unique_id=778943092]
 stream = ExtResource("62_res")
 
-[node name="SFXOverdriveSynced" type="AudioStreamPlayer" parent="."]
+[node name="SFXOverdriveSynced" type="AudioStreamPlayer" parent="." unique_id=321705006]
 stream = ExtResource("63_res")
 
-[node name="SFXTimerTick" type="AudioStreamPlayer" parent="."]
+[node name="SFXTimerTick" type="AudioStreamPlayer" parent="." unique_id=856378489]
 stream = ExtResource("64_res")
 
-[node name="SFXSystemBeep" type="AudioStreamPlayer" parent="."]
+[node name="SFXSystemBeep" type="AudioStreamPlayer" parent="." unique_id=1443449947]
 stream = ExtResource("65_res")

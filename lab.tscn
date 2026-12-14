@@ -85,7 +85,11 @@
 [ext_resource type="PackedScene" uid="uid://bvmdr754fy2ex" path="res://key_card.tscn" id="81_ej4rg"]
 [ext_resource type="Texture2D" uid="uid://7ro6u87bc8or" path="res://art/chp1/group3_paths_items/items/keycard_icon.png" id="82_g56bb"]
 [ext_resource type="AudioStream" uid="uid://10ajdf7gswvq" path="res://sound/01_ambient_lab_hum.wav" id="85_33u8x"]
-[ext_resource type="AudioStream" path="res://sound/06_sfx_power_restored.wav" id="86_power"]
+[ext_resource type="AudioStream" uid="uid://cwqmennmryucc" path="res://sound/06_sfx_power_restored.wav" id="86_power"]
+[ext_resource type="AudioStream" uid="uid://barip1fjgjpxi" path="res://sound/07_sfx_item_pickup.wav" id="87_g56bb"]
+[ext_resource type="AudioStream" uid="uid://kn5chdfakxv2" path="res://sound/05_sfx_pressure_plate_click.wav" id="88_71qpy"]
+[ext_resource type="AudioStream" uid="uid://cfdjdc8avxxdn" path="res://sound/08_sfx_door_open.wav" id="89_2x084"]
+[ext_resource type="AudioStream" uid="uid://cy6yk21pro016" path="res://sound/09_sfx_server_on.wav" id="90_71qpy"]
 
 [node name="Lab" type="Node2D" unique_id=1613433976]
 script = ExtResource("1_ildyr")
@@ -826,3 +830,15 @@ stream = ExtResource("85_33u8x")
 
 [node name="SFXPowerRestored" type="AudioStreamPlayer" parent="." unique_id=294050216]
 stream = ExtResource("86_power")
+
+[node name="SFXItem" type="AudioStreamPlayer" parent="." unique_id=715424266]
+stream = ExtResource("87_g56bb")
+
+[node name="SFXMechanical" type="AudioStreamPlayer" parent="." unique_id=1090736991]
+stream = ExtResource("88_71qpy")
+
+[node name="SFXDoor" type="AudioStreamPlayer" parent="." unique_id=1760180596]
+stream = ExtResource("89_2x084")
+
+[node name="SFXServer" type="AudioStreamPlayer" parent="." unique_id=1485610401]
+stream = ExtResource("90_71qpy")

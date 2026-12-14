@@ -16,7 +16,7 @@ const POWERED := Color(0.8, 0.86, 0.96)    # terang setelah listrik menyala
 @onready var sfx_mechanical: AudioStreamPlayer = $SFXMechanical
 @onready var sfx_door: AudioStreamPlayer = $SFXDoor
 @onready var sfx_server: AudioStreamPlayer = $SFXServer
-@onready var ambient_server: AudioStreamPlayer2D = $World/ServerRack/AmbientServer
+@onready var ambient_server: AudioStreamPlayer2D = get_node_or_null("World/ServerRack/AmbientServer")
 
 var pulse: Tween
 

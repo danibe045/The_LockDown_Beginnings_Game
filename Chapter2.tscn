@@ -1,10 +1,10 @@
-[gd_scene load_steps=115 format=3 uid="uid://bkh6vxelt0860"]
+[gd_scene format=3 uid="uid://bkh6vxelt0860"]
 
 [ext_resource type="Script" uid="uid://ex2h8k3nr2jx" path="res://scripts/Chapter2Controller.gd" id="1_res"]
-[ext_resource type="Script" path="res://scripts/PlayerController.gd" id="2_res"]
+[ext_resource type="Script" uid="uid://4kdmg3un8wjt" path="res://scripts/PlayerController.gd" id="2_res"]
 [ext_resource type="Script" uid="uid://biiv7owa5mejg" path="res://scripts/NetworkRoutingPuzzle.gd" id="3_res"]
-[ext_resource type="Script" path="res://scripts/CCTVMonitorUI.gd" id="4_res"]
-[ext_resource type="Script" path="res://scripts/FloorCableSegment.gd" id="5_res"]
+[ext_resource type="Script" uid="uid://b78fjx4nhpqho" path="res://scripts/CCTVMonitorUI.gd" id="4_res"]
+[ext_resource type="Script" uid="uid://cc1rcl6kxs0qd" path="res://scripts/FloorCableSegment.gd" id="5_res"]
 [ext_resource type="FontFile" uid="uid://64xwys1syued" path="res://fonts/Silkscreen/Silkscreen-Regular.ttf" id="6_res"]
 [ext_resource type="FontFile" uid="uid://bksn5jccanwyv" path="res://fonts/Silkscreen/Silkscreen-Bold.ttf" id="7_res"]
 [ext_resource type="Texture2D" uid="uid://cgef0giatjnv5" path="res://art/chp1/corridor_tiles/wall_c_cap.png" id="8_res"]
@@ -96,6 +96,7 @@
 [ext_resource type="AudioStream" uid="uid://cfdjdc8avxxdn" path="res://sound/08_sfx_door_open.wav" id="94_lwig5"]
 [ext_resource type="AudioStream" uid="uid://cu8ij74lvvbl0" path="res://sound/09_sfx_system_beep.wav" id="95_jp4rs"]
 [ext_resource type="AudioStream" uid="uid://barip1fjgjpxi" path="res://sound/07_sfx_item_pickup.wav" id="96_ecwjo"]
+[ext_resource type="AudioStream" uid="uid://b3r0k3xlqln5r" path="res://sound/langkah_tunggal.wav" id="97_ecwjo"]
 
 [sub_resource type="CircleShape2D" id="CircleShape_interact"]
 radius = 26.0
@@ -106,7 +107,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("41_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"locked",
 "speed": 5.0
 }, {
@@ -114,7 +115,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("45_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"open",
 "speed": 5.0
 }, {
@@ -128,7 +129,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("44_res")
 }],
-"loop": false,
+"loop": 0,
 "name": &"opening",
 "speed": 8.0
 }]
@@ -154,7 +155,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("50_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"boot",
 "speed": 5.0
 }, {
@@ -162,7 +163,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("48_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"off",
 "speed": 5.0
 }, {
@@ -173,7 +174,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("52_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"online",
 "speed": 4.0
 }]
@@ -184,7 +185,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("53_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }, {
@@ -195,7 +196,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("54_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"spin",
 "speed": 10.0
 }]
@@ -209,7 +210,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("56_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"sparkle",
 "speed": 4.0
 }]
@@ -220,7 +221,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("46_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"locked",
 "speed": 5.0
 }, {
@@ -228,7 +229,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("47_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"open",
 "speed": 5.0
 }]
@@ -260,7 +261,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("57_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_down",
 "speed": 5.0
 }, {
@@ -268,7 +269,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("59_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_left",
 "speed": 5.0
 }, {
@@ -276,7 +277,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("60_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_right",
 "speed": 5.0
 }, {
@@ -284,7 +285,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("58_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_up",
 "speed": 5.0
 }, {
@@ -301,7 +302,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("64_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_down",
 "speed": 8.0
 }, {
@@ -318,7 +319,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("72_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_left",
 "speed": 8.0
 }, {
@@ -335,7 +336,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("76_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_right",
 "speed": 8.0
 }, {
@@ -352,7 +353,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("68_res")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_up",
 "speed": 8.0
 }]
@@ -363,1194 +364,1198 @@ size = Vector2(16, 12)
 [sub_resource type="CircleShape2D" id="CircleShape_player_interact"]
 radius = 24.0
 
-[node name="Chapter2" type="Node2D"]
+[node name="Chapter2" type="Node2D" unique_id=554956354]
 y_sort_enabled = true
 script = ExtResource("1_res")
 
-[node name="WorldMap" type="Node2D" parent="."]
+[node name="WorldMap" type="Node2D" parent="." unique_id=1299732589]
 y_sort_enabled = true
 
-[node name="Tiles" type="Node2D" parent="WorldMap"]
+[node name="Tiles" type="Node2D" parent="WorldMap" unique_id=600373538]
 z_index = -2
 
-[node name="Srv_Cap_0_0" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Cap_0_0" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1844413714]
 position = Vector2(80, 80)
 texture = ExtResource("8_res")
 
-[node name="Srv_Cap_1_0" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Cap_1_0" type="Sprite2D" parent="WorldMap/Tiles" unique_id=86007391]
 position = Vector2(112, 80)
 texture = ExtResource("8_res")
 
-[node name="Srv_Cap_2_0" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Cap_2_0" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1881188210]
 position = Vector2(144, 80)
 texture = ExtResource("8_res")
 
-[node name="Srv_Cap_3_0" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Cap_3_0" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1444240464]
 position = Vector2(176, 80)
 texture = ExtResource("8_res")
 
-[node name="Srv_Cap_4_0" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Cap_4_0" type="Sprite2D" parent="WorldMap/Tiles" unique_id=686100924]
 position = Vector2(208, 80)
 texture = ExtResource("8_res")
 
-[node name="Srv_Cap_5_0" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Cap_5_0" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1389101576]
 position = Vector2(240, 80)
 texture = ExtResource("8_res")
 
-[node name="Srv_Cap_6_0" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Cap_6_0" type="Sprite2D" parent="WorldMap/Tiles" unique_id=295926527]
 position = Vector2(272, 80)
 texture = ExtResource("8_res")
 
-[node name="Srv_Cap_7_0" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Cap_7_0" type="Sprite2D" parent="WorldMap/Tiles" unique_id=754314822]
 position = Vector2(304, 80)
 texture = ExtResource("8_res")
 
-[node name="Srv_Cap_8_0" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Cap_8_0" type="Sprite2D" parent="WorldMap/Tiles" unique_id=347034026]
 position = Vector2(336, 80)
 texture = ExtResource("8_res")
 
-[node name="Srv_Cap_9_0" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Cap_9_0" type="Sprite2D" parent="WorldMap/Tiles" unique_id=657179273]
 position = Vector2(368, 80)
 texture = ExtResource("8_res")
 
-[node name="Srv_Cap_10_0" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Cap_10_0" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1981462103]
 position = Vector2(400, 80)
 texture = ExtResource("8_res")
 
-[node name="Srv_Wall_0" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Wall_0" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1720995569]
 position = Vector2(80, 112)
 texture = ExtResource("8_res")
 
-[node name="Srv_Wall_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Wall_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=639924642]
 position = Vector2(112, 112)
 texture = ExtResource("28_res")
 
-[node name="Srv_Wall_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Wall_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=508769246]
 position = Vector2(144, 112)
 texture = ExtResource("30_res")
 
-[node name="Srv_Wall_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Wall_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1425919141]
 position = Vector2(176, 112)
 texture = ExtResource("29_res")
 
-[node name="Srv_Wall_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Wall_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=2122462272]
 position = Vector2(208, 112)
 texture = ExtResource("28_res")
 
-[node name="Srv_Wall_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Wall_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1544234292]
 position = Vector2(240, 112)
 texture = ExtResource("28_res")
 
-[node name="Srv_Wall_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Wall_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=982464001]
 position = Vector2(272, 112)
 texture = ExtResource("28_res")
 
-[node name="Srv_Wall_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Wall_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=2077774865]
 position = Vector2(304, 112)
 texture = ExtResource("29_res")
 
-[node name="Srv_Wall_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Wall_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1425064233]
 position = Vector2(336, 112)
 texture = ExtResource("30_res")
 
-[node name="Srv_Wall_9" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Wall_9" type="Sprite2D" parent="WorldMap/Tiles" unique_id=990500460]
 position = Vector2(368, 112)
 texture = ExtResource("28_res")
 
-[node name="Srv_Wall_10" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Wall_10" type="Sprite2D" parent="WorldMap/Tiles" unique_id=368760144]
 position = Vector2(400, 112)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideL_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideL_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1382998456]
 position = Vector2(80, 144)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideL_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideL_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=506638960]
 position = Vector2(80, 176)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideL_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideL_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=455299236]
 position = Vector2(80, 208)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideL_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideL_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1200292070]
 position = Vector2(80, 240)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideL_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideL_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=643043233]
 position = Vector2(80, 272)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideL_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideL_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=816914627]
 position = Vector2(80, 304)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideL_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideL_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1646110407]
 position = Vector2(80, 336)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideL_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideL_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=2089984274]
 position = Vector2(80, 368)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideL_9" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideL_9" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1643026574]
 position = Vector2(80, 400)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideR_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideR_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=176357298]
 position = Vector2(400, 144)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideR_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideR_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=581758842]
 position = Vector2(400, 176)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideR_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideR_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1031817954]
 position = Vector2(400, 208)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideR_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideR_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1667905230]
 position = Vector2(400, 240)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideR_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideR_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=856183180]
 position = Vector2(400, 272)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideR_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideR_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1501230725]
 position = Vector2(400, 304)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideR_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideR_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1479664788]
 position = Vector2(400, 336)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideR_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideR_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1527184469]
 position = Vector2(400, 368)
 texture = ExtResource("8_res")
 
-[node name="Srv_SideR_9" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_SideR_9" type="Sprite2D" parent="WorldMap/Tiles" unique_id=769298770]
 position = Vector2(400, 400)
 texture = ExtResource("8_res")
 
-[node name="Srv_Floor_1_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_1_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1012119228]
 position = Vector2(112, 144)
 texture = ExtResource("27_res")
 
-[node name="Srv_Floor_2_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_2_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=583331442]
 position = Vector2(144, 144)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_3_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_3_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=983760967]
 position = Vector2(176, 144)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_4_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_4_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=687169411]
 position = Vector2(208, 144)
 texture = ExtResource("27_res")
 
-[node name="Srv_Floor_5_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_5_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=340974606]
 position = Vector2(240, 144)
 texture = ExtResource("27_res")
 
-[node name="Srv_Floor_6_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_6_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1555260872]
 position = Vector2(272, 144)
 texture = ExtResource("27_res")
 
-[node name="Srv_Floor_7_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_7_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=2057445957]
 position = Vector2(304, 144)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_8_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_8_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1080596007]
 position = Vector2(336, 144)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_9_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_9_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1519597625]
 position = Vector2(368, 144)
 texture = ExtResource("27_res")
 
-[node name="Srv_Floor_1_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_1_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1813909838]
 position = Vector2(112, 176)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_2_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_2_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1043638316]
 position = Vector2(144, 176)
 texture = ExtResource("27_res")
 
-[node name="Srv_Floor_3_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_3_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1200014536]
 position = Vector2(176, 176)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_4_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_4_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=2124716534]
 position = Vector2(208, 176)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_5_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_5_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=507171191]
 position = Vector2(240, 176)
 texture = ExtResource("26_res")
 
-[node name="Srv_Floor_6_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_6_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=509760909]
 position = Vector2(272, 176)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_7_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_7_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=381996761]
 position = Vector2(304, 176)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_8_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_8_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=25291486]
 position = Vector2(336, 176)
 texture = ExtResource("27_res")
 
-[node name="Srv_Floor_9_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_9_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=473024376]
 position = Vector2(368, 176)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_1_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_1_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=939423799]
 position = Vector2(112, 208)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_2_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_2_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=43900410]
 position = Vector2(144, 208)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_3_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_3_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1397177805]
 position = Vector2(176, 208)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_4_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_4_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=2004213738]
 position = Vector2(208, 208)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_5_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_5_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1286077476]
 position = Vector2(240, 208)
 texture = ExtResource("26_res")
 
-[node name="Srv_Floor_6_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_6_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=940038175]
 position = Vector2(272, 208)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_7_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_7_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1502567566]
 position = Vector2(304, 208)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_8_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_8_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1957466361]
 position = Vector2(336, 208)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_9_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_9_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1058869889]
 position = Vector2(368, 208)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_1_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_1_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=991564684]
 position = Vector2(112, 240)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_2_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_2_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=166708168]
 position = Vector2(144, 240)
 texture = ExtResource("27_res")
 
-[node name="Srv_Floor_3_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_3_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=805952555]
 position = Vector2(176, 240)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_4_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_4_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=614210898]
 position = Vector2(208, 240)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_5_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_5_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1499602627]
 position = Vector2(240, 240)
 texture = ExtResource("26_res")
 
-[node name="Srv_Floor_6_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_6_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=692888989]
 position = Vector2(272, 240)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_7_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_7_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=302072166]
 position = Vector2(304, 240)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_8_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_8_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=748512501]
 position = Vector2(336, 240)
 texture = ExtResource("27_res")
 
-[node name="Srv_Floor_9_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_9_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1113003882]
 position = Vector2(368, 240)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_1_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_1_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=34843059]
 position = Vector2(112, 272)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_2_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_2_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1591506983]
 position = Vector2(144, 272)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_3_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_3_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=2120371401]
 position = Vector2(176, 272)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_4_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_4_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1461579814]
 position = Vector2(208, 272)
 texture = ExtResource("27_res")
 
-[node name="Srv_Floor_5_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_5_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=400271380]
 position = Vector2(240, 272)
 texture = ExtResource("26_res")
 
-[node name="Srv_Floor_6_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_6_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=999617531]
 position = Vector2(272, 272)
 texture = ExtResource("27_res")
 
-[node name="Srv_Floor_7_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_7_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=2234986]
 position = Vector2(304, 272)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_8_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_8_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1112167038]
 position = Vector2(336, 272)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_9_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_9_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1561209040]
 position = Vector2(368, 272)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_1_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_1_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1940272778]
 position = Vector2(112, 304)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_2_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_2_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=381945033]
 position = Vector2(144, 304)
 texture = ExtResource("27_res")
 
-[node name="Srv_Floor_3_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_3_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=618967231]
 position = Vector2(176, 304)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_4_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_4_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1855262520]
 position = Vector2(208, 304)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_5_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_5_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=835444210]
 position = Vector2(240, 304)
 texture = ExtResource("26_res")
 
-[node name="Srv_Floor_6_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_6_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=792004326]
 position = Vector2(272, 304)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_7_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_7_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=619475530]
 position = Vector2(304, 304)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_8_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_8_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=175915730]
 position = Vector2(336, 304)
 texture = ExtResource("27_res")
 
-[node name="Srv_Floor_9_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_9_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=251361760]
 position = Vector2(368, 304)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_1_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_1_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1267913945]
 position = Vector2(112, 336)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_2_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_2_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1703964910]
 position = Vector2(144, 336)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_3_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_3_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1798352311]
 position = Vector2(176, 336)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_4_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_4_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=223917186]
 position = Vector2(208, 336)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_5_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_5_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1908281176]
 position = Vector2(240, 336)
 texture = ExtResource("26_res")
 
-[node name="Srv_Floor_6_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_6_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1830012754]
 position = Vector2(272, 336)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_7_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_7_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1223810900]
 position = Vector2(304, 336)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_8_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_8_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1223724213]
 position = Vector2(336, 336)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_9_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_9_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1289164490]
 position = Vector2(368, 336)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_1_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_1_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1770196931]
 position = Vector2(112, 368)
 texture = ExtResource("27_res")
 
-[node name="Srv_Floor_2_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_2_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=582683420]
 position = Vector2(144, 368)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_3_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_3_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=17932263]
 position = Vector2(176, 368)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_4_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_4_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=463396480]
 position = Vector2(208, 368)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_5_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_5_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1034147816]
 position = Vector2(240, 368)
 texture = ExtResource("26_res")
 
-[node name="Srv_Floor_6_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_6_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=2055356140]
 position = Vector2(272, 368)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_7_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_7_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=520093767]
 position = Vector2(304, 368)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_8_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_8_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=990789269]
 position = Vector2(336, 368)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_9_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_9_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=2028729235]
 position = Vector2(368, 368)
 texture = ExtResource("27_res")
 
-[node name="Srv_Floor_1_9" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_1_9" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1820805664]
 position = Vector2(112, 400)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_2_9" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_2_9" type="Sprite2D" parent="WorldMap/Tiles" unique_id=76888488]
 position = Vector2(144, 400)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_3_9" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_3_9" type="Sprite2D" parent="WorldMap/Tiles" unique_id=273336356]
 position = Vector2(176, 400)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_4_9" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_4_9" type="Sprite2D" parent="WorldMap/Tiles" unique_id=634817565]
 position = Vector2(208, 400)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_5_9" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_5_9" type="Sprite2D" parent="WorldMap/Tiles" unique_id=723961521]
 position = Vector2(240, 400)
 texture = ExtResource("27_res")
 
-[node name="Srv_Floor_6_9" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_6_9" type="Sprite2D" parent="WorldMap/Tiles" unique_id=384803745]
 position = Vector2(272, 400)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_7_9" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_7_9" type="Sprite2D" parent="WorldMap/Tiles" unique_id=143571884]
 position = Vector2(304, 400)
 texture = ExtResource("24_res")
 
-[node name="Srv_Floor_8_9" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_8_9" type="Sprite2D" parent="WorldMap/Tiles" unique_id=2046821831]
 position = Vector2(336, 400)
 texture = ExtResource("25_res")
 
-[node name="Srv_Floor_9_9" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Srv_Floor_9_9" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1904955558]
 position = Vector2(368, 400)
 texture = ExtResource("24_res")
 
-[node name="Div_Cap_0" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Div_Cap_0" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1406179989]
 position = Vector2(80, 432)
 texture = ExtResource("8_res")
 
-[node name="Div_Cap_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Div_Cap_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=44763399]
 position = Vector2(112, 432)
 texture = ExtResource("8_res")
 
-[node name="Div_Cap_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Div_Cap_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=328549549]
 position = Vector2(144, 432)
 texture = ExtResource("8_res")
 
-[node name="Div_Cap_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Div_Cap_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1224307699]
 position = Vector2(176, 432)
 texture = ExtResource("8_res")
 
-[node name="Div_Cap_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Div_Cap_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=818676918]
 position = Vector2(208, 432)
 texture = ExtResource("8_res")
 
-[node name="Div_Floor_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Div_Floor_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=755958782]
 position = Vector2(240, 432)
 texture = ExtResource("27_res")
 
-[node name="Div_Cap_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Div_Cap_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=193765284]
 position = Vector2(272, 432)
 texture = ExtResource("8_res")
 
-[node name="Div_Cap_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Div_Cap_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=736593298]
 position = Vector2(304, 432)
 texture = ExtResource("8_res")
 
-[node name="Div_Cap_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Div_Cap_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1000277972]
 position = Vector2(336, 432)
 texture = ExtResource("8_res")
 
-[node name="Div_Cap_9" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Div_Cap_9" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1805819945]
 position = Vector2(368, 432)
 texture = ExtResource("8_res")
 
-[node name="Div_Cap_10" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Div_Cap_10" type="Sprite2D" parent="WorldMap/Tiles" unique_id=275134027]
 position = Vector2(400, 432)
 texture = ExtResource("8_res")
 
-[node name="Cor_Wall_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Wall_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1108460976]
 position = Vector2(144, 464)
 texture = ExtResource("8_res")
 
-[node name="Cor_Wall_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Wall_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=877649633]
 position = Vector2(176, 464)
 texture = ExtResource("10_res")
 
-[node name="Cor_Wall_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Wall_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=2004747076]
 position = Vector2(208, 464)
 texture = ExtResource("9_res")
 
-[node name="Cor_Floor_5_0" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_5_0" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1364198001]
 position = Vector2(240, 464)
 texture = ExtResource("17_res")
 
-[node name="C_Wall_6" type="Sprite2D" parent="WorldMap/Tiles" groups=["interactable"]]
+[node name="C_Wall_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1031999771 groups=["interactable"]]
 position = Vector2(272, 464)
 texture = ExtResource("11_res")
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/Tiles/C_Wall_6"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/Tiles/C_Wall_6" unique_id=1377755381]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/Tiles/C_Wall_6/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/Tiles/C_Wall_6/InteractZone" unique_id=683322032]
 position = Vector2(0, 24)
 shape = SubResource("CircleShape_interact")
 
-[node name="Cor_Wall_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Wall_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=109460366]
 position = Vector2(304, 464)
 texture = ExtResource("12_res")
 
-[node name="Cor_Wall_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Wall_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1449865608]
 position = Vector2(336, 464)
 texture = ExtResource("8_res")
 
-[node name="Cor_SideL_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_SideL_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1481000750]
 position = Vector2(144, 496)
 texture = ExtResource("8_res")
 
-[node name="Cor_SideL_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_SideL_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=409620325]
 position = Vector2(144, 528)
 texture = ExtResource("8_res")
 
-[node name="Cor_SideL_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_SideL_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=2031577304]
 position = Vector2(144, 560)
 texture = ExtResource("8_res")
 
-[node name="Cor_SideL_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_SideL_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=458896903]
 position = Vector2(144, 592)
 texture = ExtResource("8_res")
 
-[node name="Cor_SideL_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_SideL_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1307346552]
 position = Vector2(144, 624)
 texture = ExtResource("8_res")
 
-[node name="Cor_SideL_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_SideL_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1559680109]
 position = Vector2(144, 656)
 texture = ExtResource("8_res")
 
-[node name="Cor_SideL_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_SideL_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1350366694]
 position = Vector2(144, 688)
 texture = ExtResource("8_res")
 
-[node name="Cor_SideL_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_SideL_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1165468667]
 position = Vector2(144, 720)
 texture = ExtResource("8_res")
 
-[node name="Cor_SideR_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_SideR_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1156040719]
 position = Vector2(336, 496)
 texture = ExtResource("8_res")
 
-[node name="Cor_SideR_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_SideR_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=287818924]
 position = Vector2(336, 528)
 texture = ExtResource("8_res")
 
-[node name="Cor_SideR_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_SideR_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1302452652]
 position = Vector2(336, 560)
 texture = ExtResource("8_res")
 
-[node name="Cor_SideR_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_SideR_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1915398435]
 position = Vector2(336, 592)
 texture = ExtResource("8_res")
 
-[node name="Cor_SideR_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_SideR_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=388630844]
 position = Vector2(336, 624)
 texture = ExtResource("8_res")
 
-[node name="Cor_SideR_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_SideR_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1567990252]
 position = Vector2(336, 656)
 texture = ExtResource("8_res")
 
-[node name="Cor_SideR_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_SideR_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=86310410]
 position = Vector2(336, 688)
 texture = ExtResource("8_res")
 
-[node name="Cor_SideR_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_SideR_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=363272387]
 position = Vector2(336, 720)
 texture = ExtResource("8_res")
 
-[node name="Cor_Floor_3_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_3_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=870668189]
 position = Vector2(176, 496)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_4_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_4_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1901052364]
 position = Vector2(208, 496)
 texture = ExtResource("16_res")
 
-[node name="Cor_Floor_5_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_5_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=287479446]
 position = Vector2(240, 496)
 texture = ExtResource("17_res")
 
-[node name="Cor_Floor_6_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_6_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1895869282]
 position = Vector2(272, 496)
 texture = ExtResource("16_res")
 
-[node name="Cor_Floor_7_1" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_7_1" type="Sprite2D" parent="WorldMap/Tiles" unique_id=55796357]
 position = Vector2(304, 496)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_3_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_3_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1441609412]
 position = Vector2(176, 528)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_4_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_4_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1144825689]
 position = Vector2(208, 528)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_5_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_5_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=64855171]
 position = Vector2(240, 528)
 texture = ExtResource("16_res")
 
-[node name="Cor_Floor_6_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_6_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=448277654]
 position = Vector2(272, 528)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_7_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_7_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1182198967]
 position = Vector2(304, 528)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_3_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_3_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=12022422]
 position = Vector2(176, 560)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_4_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_4_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=2039915692]
 position = Vector2(208, 560)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_5_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_5_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1071419568]
 position = Vector2(240, 560)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_6_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_6_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=536346068]
 position = Vector2(272, 560)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_7_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_7_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1949047656]
 position = Vector2(304, 560)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_3_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_3_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=73213541]
 position = Vector2(176, 592)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_4_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_4_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=482374256]
 position = Vector2(208, 592)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_5_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_5_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1807964321]
 position = Vector2(240, 592)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_6_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_6_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1149672635]
 position = Vector2(272, 592)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_7_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_7_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1739692202]
 position = Vector2(304, 592)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_3_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_3_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=481343015]
 position = Vector2(176, 624)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_4_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_4_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=108424946]
 position = Vector2(208, 624)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_5_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_5_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=123067568]
 position = Vector2(240, 624)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_6_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_6_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1873332372]
 position = Vector2(272, 624)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_7_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_7_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=520314246]
 position = Vector2(304, 624)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_3_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_3_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=432299004]
 position = Vector2(176, 656)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_4_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_4_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1303013482]
 position = Vector2(208, 656)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_5_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_5_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=180736406]
 position = Vector2(240, 656)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_6_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_6_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1029440521]
 position = Vector2(272, 656)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_7_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_7_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=522811146]
 position = Vector2(304, 656)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_3_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_3_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=942060657]
 position = Vector2(176, 688)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_4_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_4_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1487338978]
 position = Vector2(208, 688)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_5_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_5_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1198399376]
 position = Vector2(240, 688)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_6_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_6_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1855233940]
 position = Vector2(272, 688)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_7_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_7_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1016644731]
 position = Vector2(304, 688)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_3_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_3_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1961283651]
 position = Vector2(176, 720)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_4_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_4_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=332279632]
 position = Vector2(208, 720)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_5_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_5_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1929524762]
 position = Vector2(240, 720)
 texture = ExtResource("14_res")
 
-[node name="Cor_Floor_6_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_6_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=685116422]
 position = Vector2(272, 720)
 texture = ExtResource("13_res")
 
-[node name="Cor_Floor_7_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Floor_7_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=770578313]
 position = Vector2(304, 720)
 texture = ExtResource("13_res")
 
-[node name="Cor_Bot_2" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Bot_2" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1169277832]
 position = Vector2(144, 752)
 texture = ExtResource("8_res")
 
-[node name="Cor_Bot_3" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Bot_3" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1581998975]
 position = Vector2(176, 752)
 texture = ExtResource("8_res")
 
-[node name="Cor_Bot_4" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Bot_4" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1510411782]
 position = Vector2(208, 752)
 texture = ExtResource("8_res")
 
-[node name="Cor_Bot_5" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Bot_5" type="Sprite2D" parent="WorldMap/Tiles" unique_id=2094688745]
 position = Vector2(240, 752)
 texture = ExtResource("8_res")
 
-[node name="Cor_Bot_6" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Bot_6" type="Sprite2D" parent="WorldMap/Tiles" unique_id=671368314]
 position = Vector2(272, 752)
 texture = ExtResource("8_res")
 
-[node name="Cor_Bot_7" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Bot_7" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1625821118]
 position = Vector2(304, 752)
 texture = ExtResource("8_res")
 
-[node name="Cor_Bot_8" type="Sprite2D" parent="WorldMap/Tiles"]
+[node name="Cor_Bot_8" type="Sprite2D" parent="WorldMap/Tiles" unique_id=1734039213]
 position = Vector2(336, 752)
 texture = ExtResource("8_res")
 
-[node name="Props" type="Node2D" parent="WorldMap"]
+[node name="Props" type="Node2D" parent="WorldMap" unique_id=151919245]
 y_sort_enabled = true
 
-[node name="CorridorPuddle" type="Sprite2D" parent="WorldMap/Props"]
+[node name="CorridorPuddle" type="Sprite2D" parent="WorldMap/Props" unique_id=365861205]
 z_index = -1
 position = Vector2(208, 568)
 texture = ExtResource("21_res")
 
-[node name="CorridorPuddle2" type="Sprite2D" parent="WorldMap/Props"]
+[node name="CorridorPuddle2" type="Sprite2D" parent="WorldMap/Props" unique_id=1585863244]
 z_index = -1
 position = Vector2(288, 640)
 texture = ExtResource("21_res")
 
-[node name="BlueGlowFloor" type="Sprite2D" parent="WorldMap/Props"]
+[node name="BlueGlowFloor" type="Sprite2D" parent="WorldMap/Props" unique_id=2001360288]
 z_index = -1
 position = Vector2(240, 488)
 texture = ExtResource("23_res")
 
-[node name="PipeH1" type="Sprite2D" parent="WorldMap/Props"]
+[node name="PipeH1" type="Sprite2D" parent="WorldMap/Props" unique_id=1148026151]
 position = Vector2(184, 460)
 texture = ExtResource("22_res")
 
-[node name="PipeH2" type="Sprite2D" parent="WorldMap/Props"]
+[node name="PipeH2" type="Sprite2D" parent="WorldMap/Props" unique_id=1458197058]
 position = Vector2(296, 460)
 texture = ExtResource("22_res")
 
-[node name="CorridorTrashBin" type="Sprite2D" parent="WorldMap/Props"]
+[node name="CorridorTrashBin" type="Sprite2D" parent="WorldMap/Props" unique_id=760973458]
 position = Vector2(304, 712)
 texture = ExtResource("20_res")
 
-[node name="CorridorTrashBin2" type="Sprite2D" parent="WorldMap/Props"]
+[node name="CorridorTrashBin2" type="Sprite2D" parent="WorldMap/Props" unique_id=1299115770]
 position = Vector2(176, 712)
 texture = ExtResource("20_res")
 
-[node name="VendingMachine" type="Sprite2D" parent="WorldMap/Props" groups=["interactable"]]
+[node name="VendingMachine" type="Sprite2D" parent="WorldMap/Props" unique_id=777169517 groups=["interactable"]]
 position = Vector2(176, 544)
 texture = ExtResource("19_res")
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/Props/VendingMachine"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/Props/VendingMachine" unique_id=2146616745]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/Props/VendingMachine/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/Props/VendingMachine/InteractZone" unique_id=1877500356]
 position = Vector2(16, 4)
 shape = SubResource("CircleShape_interact")
 
-[node name="SwitchPanel" type="Sprite2D" parent="WorldMap/Props" groups=["interactable"]]
+[node name="SwitchPanel" type="Sprite2D" parent="WorldMap/Props" unique_id=1779673530 groups=["interactable"]]
 position = Vector2(176, 608)
 texture = ExtResource("32_res")
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/Props/SwitchPanel"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/Props/SwitchPanel" unique_id=2099462968]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/Props/SwitchPanel/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/Props/SwitchPanel/InteractZone" unique_id=1077727890]
 position = Vector2(16, 4)
 shape = SubResource("CircleShape_interact")
 
-[node name="ServerRackBackLeft" type="Sprite2D" parent="WorldMap/Props"]
+[node name="ServerRackBackLeft" type="Sprite2D" parent="WorldMap/Props" unique_id=668809274]
 position = Vector2(112, 144)
 texture = ExtResource("39_res")
 
-[node name="ServerRackBackRight" type="Sprite2D" parent="WorldMap/Props"]
+[node name="ServerRackBackRight" type="Sprite2D" parent="WorldMap/Props" unique_id=1499210161]
 position = Vector2(368, 144)
 texture = ExtResource("39_res")
 
-[node name="ServerRackLeft" type="Sprite2D" parent="WorldMap/Props" groups=["interactable"]]
+[node name="ServerRackLeft" type="Sprite2D" parent="WorldMap/Props" unique_id=1793560573 groups=["interactable"]]
 position = Vector2(144, 240)
 texture = ExtResource("39_res")
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/Props/ServerRackLeft"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/Props/ServerRackLeft" unique_id=1013091240]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/Props/ServerRackLeft/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/Props/ServerRackLeft/InteractZone" unique_id=1945714178]
 position = Vector2(0, 18)
 shape = SubResource("CircleShape_interact")
 
-[node name="ServerRackRight" type="Sprite2D" parent="WorldMap/Props" groups=["interactable"]]
+[node name="ServerRackRight" type="Sprite2D" parent="WorldMap/Props" unique_id=195042665 groups=["interactable"]]
 position = Vector2(336, 240)
 texture = ExtResource("39_res")
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/Props/ServerRackRight"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/Props/ServerRackRight" unique_id=114624716]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/Props/ServerRackRight/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/Props/ServerRackRight/InteractZone" unique_id=1336093598]
 position = Vector2(0, 18)
 shape = SubResource("CircleShape_interact")
 
-[node name="ServerRackMidLeft" type="Sprite2D" parent="WorldMap/Props"]
+[node name="ServerRackMidLeft" type="Sprite2D" parent="WorldMap/Props" unique_id=1668473944]
 position = Vector2(144, 304)
 texture = ExtResource("39_res")
 
-[node name="ServerRackMidRight" type="Sprite2D" parent="WorldMap/Props"]
+[node name="ServerRackMidRight" type="Sprite2D" parent="WorldMap/Props" unique_id=868695368]
 position = Vector2(336, 304)
 texture = ExtResource("39_res")
 
-[node name="WorkstationLeft" type="Sprite2D" parent="WorldMap/Props"]
+[node name="WorkstationLeft" type="Sprite2D" parent="WorldMap/Props" unique_id=1105467282]
 position = Vector2(112, 368)
 texture = ExtResource("38_res")
 
-[node name="WorkstationRight" type="Sprite2D" parent="WorldMap/Props"]
+[node name="WorkstationRight" type="Sprite2D" parent="WorldMap/Props" unique_id=1032856178]
 position = Vector2(368, 368)
 texture = ExtResource("37_res")
 
-[node name="FlickerLight" type="Sprite2D" parent="WorldMap"]
+[node name="FlickerLight" type="Sprite2D" parent="WorldMap" unique_id=1177152600]
 position = Vector2(208, 460)
 texture = ExtResource("18_res")
 
-[node name="FloorCables" type="Node2D" parent="WorldMap"]
+[node name="FloorCables" type="Node2D" parent="WorldMap" unique_id=466830401]
 z_index = -1
 
-[node name="Cable1" type="Sprite2D" parent="WorldMap/FloorCables"]
+[node name="Cable1" type="Sprite2D" parent="WorldMap/FloorCables" unique_id=63124754]
 position = Vector2(208, 496)
 texture = ExtResource("36_res")
 script = ExtResource("5_res")
 
-[node name="Cable2" type="Sprite2D" parent="WorldMap/FloorCables"]
+[node name="Cable2" type="Sprite2D" parent="WorldMap/FloorCables" unique_id=167783522]
 position = Vector2(240, 496)
 texture = ExtResource("34_res")
 script = ExtResource("5_res")
 orientation = "corner"
 
-[node name="Cable3" type="Sprite2D" parent="WorldMap/FloorCables"]
+[node name="Cable3" type="Sprite2D" parent="WorldMap/FloorCables" unique_id=124888813]
 position = Vector2(240, 432)
 texture = ExtResource("35_res")
 script = ExtResource("5_res")
 orientation = "v"
 start_error_red = true
 
-[node name="Cable4" type="Sprite2D" parent="WorldMap/FloorCables"]
+[node name="Cable4" type="Sprite2D" parent="WorldMap/FloorCables" unique_id=1908492474]
 position = Vector2(240, 368)
 texture = ExtResource("33_res")
 script = ExtResource("5_res")
 orientation = "v"
 
-[node name="Cable5" type="Sprite2D" parent="WorldMap/FloorCables"]
+[node name="Cable5" type="Sprite2D" parent="WorldMap/FloorCables" unique_id=748778343]
 position = Vector2(240, 336)
 texture = ExtResource("33_res")
 script = ExtResource("5_res")
 orientation = "v"
 
-[node name="Cable6" type="Sprite2D" parent="WorldMap/FloorCables"]
+[node name="Cable6" type="Sprite2D" parent="WorldMap/FloorCables" unique_id=62815018]
 position = Vector2(208, 240)
 texture = ExtResource("36_res")
 script = ExtResource("5_res")
 
-[node name="Cable7" type="Sprite2D" parent="WorldMap/FloorCables"]
+[node name="Cable7" type="Sprite2D" parent="WorldMap/FloorCables" unique_id=1693813469]
 position = Vector2(176, 240)
 texture = ExtResource("36_res")
 script = ExtResource("5_res")
 
-[node name="Cable8" type="Sprite2D" parent="WorldMap/FloorCables"]
+[node name="Cable8" type="Sprite2D" parent="WorldMap/FloorCables" unique_id=1049001193]
 position = Vector2(272, 240)
 texture = ExtResource("36_res")
 script = ExtResource("5_res")
 
-[node name="Cable9" type="Sprite2D" parent="WorldMap/FloorCables"]
+[node name="Cable9" type="Sprite2D" parent="WorldMap/FloorCables" unique_id=10091954]
 position = Vector2(304, 240)
 texture = ExtResource("36_res")
 script = ExtResource("5_res")
 
-[node name="ServerDoor" type="AnimatedSprite2D" parent="WorldMap" groups=["interactable"]]
+[node name="ServerDoor" type="AnimatedSprite2D" parent="WorldMap" unique_id=1223178065 groups=["interactable"]]
 position = Vector2(240, 456)
 sprite_frames = SubResource("SpriteFrames_server_door")
 animation = &"locked"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/ServerDoor"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/ServerDoor" unique_id=1431155198]
 shape = SubResource("RectShape_door_block")
 
-[node name="DoorStaticBody" type="StaticBody2D" parent="WorldMap/ServerDoor"]
+[node name="DoorStaticBody" type="StaticBody2D" parent="WorldMap/ServerDoor" unique_id=1959038605]
 script = SubResource("GDScript_door_blocker")
 
-[node name="BlockerShape" type="CollisionShape2D" parent="WorldMap/ServerDoor/DoorStaticBody"]
+[node name="BlockerShape" type="CollisionShape2D" parent="WorldMap/ServerDoor/DoorStaticBody" unique_id=561550454]
 shape = SubResource("RectShape_door_block")
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/ServerDoor"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/ServerDoor" unique_id=150715938]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/ServerDoor/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/ServerDoor/InteractZone" unique_id=1732811118]
 position = Vector2(0, 20)
 shape = SubResource("CircleShape_interact")
 
-[node name="NetworkDistBox" type="Sprite2D" parent="WorldMap" groups=["interactable"]]
+[node name="NetworkDistBox" type="Sprite2D" parent="WorldMap" unique_id=476484907 groups=["interactable"]]
 position = Vector2(208, 464)
 texture = ExtResource("31_res")
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/NetworkDistBox"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/NetworkDistBox" unique_id=2138541895]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/NetworkDistBox/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/NetworkDistBox/InteractZone" unique_id=84998016]
 position = Vector2(0, 24)
 shape = SubResource("CircleShape_interact")
 
-[node name="CoreServer" type="AnimatedSprite2D" parent="WorldMap"]
+[node name="CoreServer" type="AnimatedSprite2D" parent="WorldMap" unique_id=501579036]
 position = Vector2(176, 124)
 sprite_frames = SubResource("SpriteFrames_core_server")
 animation = &"off"
 
-[node name="ServerFan" type="AnimatedSprite2D" parent="WorldMap" groups=["interactable"]]
+[node name="ServerFan" type="AnimatedSprite2D" parent="WorldMap" unique_id=800857953 groups=["interactable"]]
 position = Vector2(304, 112)
 sprite_frames = SubResource("SpriteFrames_server_fan")
 animation = &"idle"
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/ServerFan"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/ServerFan" unique_id=2025531302]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/ServerFan/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/ServerFan/InteractZone" unique_id=2061391557]
 position = Vector2(0, 24)
 shape = SubResource("CircleShape_interact")
 
-[node name="CoreTerminal" type="Sprite2D" parent="WorldMap" groups=["interactable"]]
+[node name="CoreTerminal" type="Sprite2D" parent="WorldMap" unique_id=1019503087 groups=["interactable"]]
 position = Vector2(240, 272)
 texture = ExtResource("37_res")
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/CoreTerminal"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/CoreTerminal" unique_id=614088926]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/CoreTerminal/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/CoreTerminal/InteractZone" unique_id=1781878257]
 position = Vector2(0, 14)
 shape = SubResource("CircleShape_interact")
 
-[node name="SecurityConsole" type="Sprite2D" parent="WorldMap" groups=["interactable"]]
+[node name="SecurityConsole" type="Sprite2D" parent="WorldMap" unique_id=349819366 groups=["interactable"]]
 position = Vector2(240, 368)
 texture = ExtResource("38_res")
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/SecurityConsole"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/SecurityConsole" unique_id=1962768310]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/SecurityConsole/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/SecurityConsole/InteractZone" unique_id=1653671536]
 position = Vector2(0, 14)
 shape = SubResource("CircleShape_interact")
 
-[node name="MasterKeycardPickup" type="AnimatedSprite2D" parent="WorldMap" groups=["interactable"]]
+[node name="MasterKeycardPickup" type="AnimatedSprite2D" parent="WorldMap" unique_id=749580853 groups=["interactable"]]
 visible = false
 position = Vector2(208, 272)
 sprite_frames = SubResource("SpriteFrames_keycard")
 animation = &"sparkle"
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/MasterKeycardPickup"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/MasterKeycardPickup" unique_id=673337254]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/MasterKeycardPickup/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/MasterKeycardPickup/InteractZone" unique_id=1486876102]
 shape = SubResource("CircleShape_interact")
 
-[node name="AdminDoor" type="AnimatedSprite2D" parent="WorldMap" groups=["interactable"]]
+[node name="AdminDoor" type="AnimatedSprite2D" parent="WorldMap" unique_id=1621307834 groups=["interactable"]]
 position = Vector2(240, 112)
 sprite_frames = SubResource("SpriteFrames_admin_door")
 animation = &"locked"
 
-[node name="InteractZone" type="Area2D" parent="WorldMap/AdminDoor"]
+[node name="InteractZone" type="Area2D" parent="WorldMap/AdminDoor" unique_id=548172346]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/AdminDoor/InteractZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldMap/AdminDoor/InteractZone" unique_id=368527519]
 position = Vector2(0, 24)
 shape = SubResource("CircleShape_interact")
 
-[node name="Collisions" type="StaticBody2D" parent="WorldMap"]
+[node name="Collisions" type="StaticBody2D" parent="WorldMap" unique_id=307101633]
 
-[node name="ServerTopWall" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="ServerTopWall" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=929011165]
 position = Vector2(240, 96)
 shape = SubResource("RectShape_srv_top_wall")
 
-[node name="ServerLeftWall" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="ServerLeftWall" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=1351166398]
 position = Vector2(80, 272)
 shape = SubResource("RectShape_srv_side_wall")
 
-[node name="ServerRightWall" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="ServerRightWall" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=1843147494]
 position = Vector2(400, 272)
 shape = SubResource("RectShape_srv_side_wall")
 
-[node name="DividerLeft" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="DividerLeft" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=431651302]
 position = Vector2(144, 448)
 shape = SubResource("RectShape_mid_divider")
 
-[node name="DividerRight" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="DividerRight" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=948860789]
 position = Vector2(336, 448)
 shape = SubResource("RectShape_mid_divider")
 
-[node name="CorridorLeftWall" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="CorridorLeftWall" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=651062021]
 position = Vector2(144, 608)
 shape = SubResource("RectShape_cor_side_wall")
 
-[node name="CorridorRightWall" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="CorridorRightWall" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=1475944254]
 position = Vector2(336, 608)
 shape = SubResource("RectShape_cor_side_wall")
 
-[node name="CorridorBottomWall" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="CorridorBottomWall" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=427733223]
 position = Vector2(240, 752)
 shape = SubResource("RectShape_cor_bottom_wall")
 
-[node name="VendingCol" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="VendingCol" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=825596949]
 position = Vector2(176, 550)
 shape = SubResource("RectShape_prop_solid")
 
-[node name="SwitchPanelCol" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="SwitchPanelCol" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=661932296]
 position = Vector2(176, 614)
 shape = SubResource("RectShape_prop_solid")
 
-[node name="TrashBinCol" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="TrashBinCol" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=830672803]
 position = Vector2(304, 716)
 shape = SubResource("RectShape_prop_solid")
 
-[node name="TrashBin2Col" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="TrashBin2Col" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=1668829967]
 position = Vector2(176, 716)
 shape = SubResource("RectShape_prop_solid")
 
-[node name="CoreServerCol" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="CoreServerCol" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=462885018]
 position = Vector2(176, 134)
 shape = SubResource("RectShape_prop_solid")
 
-[node name="ServerRackBackLeftCol" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="ServerRackBackLeftCol" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=70037587]
 position = Vector2(112, 150)
 shape = SubResource("RectShape_prop_solid")
 
-[node name="ServerRackBackRightCol" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="ServerRackBackRightCol" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=1891049087]
 position = Vector2(368, 150)
 shape = SubResource("RectShape_prop_solid")
 
-[node name="ServerRackLeftCol" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="ServerRackLeftCol" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=850862892]
 position = Vector2(144, 246)
 shape = SubResource("RectShape_prop_solid")
 
-[node name="ServerRackRightCol" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="ServerRackRightCol" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=138870567]
 position = Vector2(336, 246)
 shape = SubResource("RectShape_prop_solid")
 
-[node name="ServerRackMidLeftCol" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="ServerRackMidLeftCol" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=2103003486]
 position = Vector2(144, 310)
 shape = SubResource("RectShape_prop_solid")
 
-[node name="ServerRackMidRightCol" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="ServerRackMidRightCol" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=547778345]
 position = Vector2(336, 310)
 shape = SubResource("RectShape_prop_solid")
 
-[node name="WorkstationLeftCol" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="WorkstationLeftCol" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=2062934452]
 position = Vector2(112, 374)
 shape = SubResource("RectShape_terminal_solid")
 
-[node name="WorkstationRightCol" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="WorkstationRightCol" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=1087762460]
 position = Vector2(368, 374)
 shape = SubResource("RectShape_terminal_solid")
 
-[node name="CoreTerminalCol" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="CoreTerminalCol" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=1228096114]
 position = Vector2(240, 278)
 shape = SubResource("RectShape_terminal_solid")
 
-[node name="SecurityConsoleCol" type="CollisionShape2D" parent="WorldMap/Collisions"]
+[node name="SecurityConsoleCol" type="CollisionShape2D" parent="WorldMap/Collisions" unique_id=83544739]
 position = Vector2(240, 374)
 shape = SubResource("RectShape_terminal_solid")
 
-[node name="Player" type="CharacterBody2D" parent="."]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1650775260]
 position = Vector2(240, 704)
 script = ExtResource("2_res")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=536966473]
 sprite_frames = SubResource("SpriteFrames_player")
 animation = &"idle_up"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1589440743]
 position = Vector2(0, 8)
 shape = SubResource("RectShape_player_body")
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=229542465]
 zoom = Vector2(3, 3)
 limit_left = 64
 limit_top = 64
 limit_right = 416
 limit_bottom = 768
 
-[node name="InteractArea" type="Area2D" parent="Player"]
+[node name="InteractArea" type="Area2D" parent="Player" unique_id=107509639]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/InteractArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/InteractArea" unique_id=1214193414]
 shape = SubResource("CircleShape_player_interact")
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="Footsteps" type="AudioStreamPlayer" parent="Player" unique_id=211472875]
+stream = ExtResource("97_ecwjo")
+volume_db = -12.0
 
-[node name="HUD" type="Control" parent="UI"]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1616355930]
+
+[node name="HUD" type="Control" parent="UI" unique_id=1101250899]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -1559,7 +1564,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ObjectivePanel" type="NinePatchRect" parent="UI/HUD"]
+[node name="ObjectivePanel" type="NinePatchRect" parent="UI/HUD" unique_id=1637629268]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 16.0
@@ -1571,7 +1576,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="Label" type="Label" parent="UI/HUD/ObjectivePanel"]
+[node name="Label" type="Label" parent="UI/HUD/ObjectivePanel" unique_id=618145734]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1588,7 +1593,7 @@ text = "Periksa pintu Ruang Server di ujung koridor."
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="DialogBox" type="NinePatchRect" parent="UI/HUD"]
+[node name="DialogBox" type="NinePatchRect" parent="UI/HUD" unique_id=857950236]
 visible = false
 layout_mode = 1
 anchors_preset = 7
@@ -1608,7 +1613,7 @@ patch_margin_top = 10
 patch_margin_right = 10
 patch_margin_bottom = 10
 
-[node name="NameTag" type="NinePatchRect" parent="UI/HUD/DialogBox"]
+[node name="NameTag" type="NinePatchRect" parent="UI/HUD/DialogBox" unique_id=1477265934]
 layout_mode = 0
 offset_left = 14.0
 offset_top = -18.0
@@ -1620,7 +1625,7 @@ patch_margin_top = 4
 patch_margin_right = 6
 patch_margin_bottom = 4
 
-[node name="Label" type="Label" parent="UI/HUD/DialogBox/NameTag"]
+[node name="Label" type="Label" parent="UI/HUD/DialogBox/NameTag" unique_id=921258877]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1634,7 +1639,7 @@ text = "SYSTEM"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TextLabel" type="Label" parent="UI/HUD/DialogBox"]
+[node name="TextLabel" type="Label" parent="UI/HUD/DialogBox" unique_id=1261392691]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1650,7 +1655,7 @@ theme_override_font_sizes/font_size = 15
 text = "..."
 autowrap_mode = 2
 
-[node name="ErrorFlash" type="TextureRect" parent="UI/HUD"]
+[node name="ErrorFlash" type="TextureRect" parent="UI/HUD" unique_id=1655240205]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -1662,7 +1667,7 @@ mouse_filter = 2
 texture = ExtResource("81_res")
 expand_mode = 1
 
-[node name="ItemPopup" type="NinePatchRect" parent="UI/HUD"]
+[node name="ItemPopup" type="NinePatchRect" parent="UI/HUD" unique_id=1945017095]
 visible = false
 layout_mode = 1
 anchors_preset = 5
@@ -1679,7 +1684,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="Icon" type="TextureRect" parent="UI/HUD/ItemPopup"]
+[node name="Icon" type="TextureRect" parent="UI/HUD/ItemPopup" unique_id=641379848]
 layout_mode = 0
 offset_left = 14.0
 offset_top = 12.0
@@ -1688,7 +1693,7 @@ offset_bottom = 52.0
 texture = ExtResource("40_res")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/HUD/ItemPopup"]
+[node name="Label" type="Label" parent="UI/HUD/ItemPopup" unique_id=1728993863]
 layout_mode = 0
 offset_left = 64.0
 offset_top = 12.0
@@ -1701,7 +1706,7 @@ text = "ITEM ACQUIRED:
 Master Keycard"
 vertical_alignment = 1
 
-[node name="ChapterCompleteBanner" type="NinePatchRect" parent="UI/HUD"]
+[node name="ChapterCompleteBanner" type="NinePatchRect" parent="UI/HUD" unique_id=119786325]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -1721,7 +1726,7 @@ patch_margin_top = 8
 patch_margin_right = 10
 patch_margin_bottom = 8
 
-[node name="Label" type="Label" parent="UI/HUD/ChapterCompleteBanner"]
+[node name="Label" type="Label" parent="UI/HUD/ChapterCompleteBanner" unique_id=2067201837]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1735,7 +1740,7 @@ text = "CHAPTER 2 - COMPLETED"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FadeRect" type="ColorRect" parent="UI/HUD"]
+[node name="FadeRect" type="ColorRect" parent="UI/HUD" unique_id=1275941888]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1745,7 +1750,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
-[node name="NetworkPuzzleUI" type="Control" parent="UI"]
+[node name="NetworkPuzzleUI" type="Control" parent="UI" unique_id=301435026]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -1755,7 +1760,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_res")
 
-[node name="DimBg" type="ColorRect" parent="UI/NetworkPuzzleUI"]
+[node name="DimBg" type="ColorRect" parent="UI/NetworkPuzzleUI" unique_id=421165377]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1764,7 +1769,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.02, 0.04, 0.08, 0.78)
 
-[node name="Board" type="NinePatchRect" parent="UI/NetworkPuzzleUI"]
+[node name="Board" type="NinePatchRect" parent="UI/NetworkPuzzleUI" unique_id=1580160031]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1783,7 +1788,7 @@ patch_margin_top = 10
 patch_margin_right = 10
 patch_margin_bottom = 10
 
-[node name="TitleLabel" type="Label" parent="UI/NetworkPuzzleUI/Board"]
+[node name="TitleLabel" type="Label" parent="UI/NetworkPuzzleUI/Board" unique_id=801998451]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -1796,7 +1801,7 @@ theme_override_font_sizes/font_size = 14
 text = "NETWORK CABLE ROUTING [ESC: CLOSE]"
 horizontal_alignment = 1
 
-[node name="GridContainer" type="GridContainer" parent="UI/NetworkPuzzleUI/Board"]
+[node name="GridContainer" type="GridContainer" parent="UI/NetworkPuzzleUI/Board" unique_id=1192147888]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1813,7 +1818,7 @@ theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
 columns = 5
 
-[node name="StatusLabel" type="Label" parent="UI/NetworkPuzzleUI/Board"]
+[node name="StatusLabel" type="Label" parent="UI/NetworkPuzzleUI/Board" unique_id=156693093]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -1828,10 +1833,10 @@ theme_override_font_sizes/font_size = 12
 text = "ROUTING INCOMPLETE - CLICK NODES TO ALIGN"
 horizontal_alignment = 1
 
-[node name="SFXRotate" type="AudioStreamPlayer" parent="UI/NetworkPuzzleUI"]
+[node name="SFXRotate" type="AudioStreamPlayer" parent="UI/NetworkPuzzleUI" unique_id=194214978]
 stream = ExtResource("83_6rwid")
 
-[node name="CCTVMonitorUI" type="Control" parent="UI"]
+[node name="CCTVMonitorUI" type="Control" parent="UI" unique_id=1735092381]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -1841,7 +1846,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("4_res")
 
-[node name="DimBg" type="ColorRect" parent="UI/CCTVMonitorUI"]
+[node name="DimBg" type="ColorRect" parent="UI/CCTVMonitorUI" unique_id=207069133]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1850,7 +1855,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.02, 0.04, 0.08, 0.82)
 
-[node name="Frame" type="NinePatchRect" parent="UI/CCTVMonitorUI"]
+[node name="Frame" type="NinePatchRect" parent="UI/CCTVMonitorUI" unique_id=1054684933]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1869,7 +1874,7 @@ patch_margin_top = 10
 patch_margin_right = 10
 patch_margin_bottom = 10
 
-[node name="FeedScreen" type="TextureRect" parent="UI/CCTVMonitorUI/Frame"]
+[node name="FeedScreen" type="TextureRect" parent="UI/CCTVMonitorUI/Frame" unique_id=63437692]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1884,7 +1889,7 @@ texture = ExtResource("85_res")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Scanlines" type="TextureRect" parent="UI/CCTVMonitorUI/Frame"]
+[node name="Scanlines" type="TextureRect" parent="UI/CCTVMonitorUI/Frame" unique_id=1676026215]
 modulate = Color(1, 1, 1, 0.25)
 layout_mode = 1
 anchors_preset = 15
@@ -1899,7 +1904,7 @@ grow_vertical = 2
 texture = ExtResource("87_res")
 stretch_mode = 1
 
-[node name="CamLabel" type="Label" parent="UI/CCTVMonitorUI/Frame"]
+[node name="CamLabel" type="Label" parent="UI/CCTVMonitorUI/Frame" unique_id=1703091437]
 layout_mode = 0
 offset_left = 22.0
 offset_top = 14.0
@@ -1910,7 +1915,7 @@ theme_override_fonts/font = ExtResource("7_res")
 theme_override_font_sizes/font_size = 13
 text = "CAM-04 // ADMIN BUILDING CORRIDOR"
 
-[node name="RecDot" type="TextureRect" parent="UI/CCTVMonitorUI/Frame"]
+[node name="RecDot" type="TextureRect" parent="UI/CCTVMonitorUI/Frame" unique_id=489165081]
 layout_mode = 0
 offset_left = 434.0
 offset_top = 16.0
@@ -1919,32 +1924,32 @@ offset_bottom = 36.0
 texture = ExtResource("86_res")
 stretch_mode = 5
 
-[node name="AmbientServer" type="AudioStreamPlayer" parent="."]
+[node name="AmbientServer" type="AudioStreamPlayer" parent="." unique_id=252970140]
 stream = ExtResource("88_wg3s7")
 volume_db = -6.0
 autoplay = true
 
-[node name="SFXFlickerSpark" type="AudioStreamPlayer" parent="."]
+[node name="SFXFlickerSpark" type="AudioStreamPlayer" parent="." unique_id=1375080069]
 stream = ExtResource("89_dra4p")
 volume_db = -10.0
 
-[node name="SFXServerBoot" type="AudioStreamPlayer" parent="."]
+[node name="SFXServerBoot" type="AudioStreamPlayer" parent="." unique_id=642530813]
 stream = ExtResource("90_6rwid")
 
-[node name="SFXCCTVStatic" type="AudioStreamPlayer" parent="."]
+[node name="SFXCCTVStatic" type="AudioStreamPlayer" parent="." unique_id=99681974]
 stream = ExtResource("91_ecwjo")
 
-[node name="SFXKeycardBeep" type="AudioStreamPlayer" parent="."]
+[node name="SFXKeycardBeep" type="AudioStreamPlayer" parent="." unique_id=1474847769]
 stream = ExtResource("92_tkrlw")
 
-[node name="SFXDoorLocked" type="AudioStreamPlayer" parent="."]
+[node name="SFXDoorLocked" type="AudioStreamPlayer" parent="." unique_id=974473107]
 stream = ExtResource("93_a57y1")
 
-[node name="SFXDoorOpen" type="AudioStreamPlayer" parent="."]
+[node name="SFXDoorOpen" type="AudioStreamPlayer" parent="." unique_id=2038438005]
 stream = ExtResource("94_lwig5")
 
-[node name="SFXItemPickup" type="AudioStreamPlayer" parent="."]
+[node name="SFXItemPickup" type="AudioStreamPlayer" parent="." unique_id=481180692]
 stream = ExtResource("96_ecwjo")
 
-[node name="SFXSystemBeep" type="AudioStreamPlayer" parent="."]
+[node name="SFXSystemBeep" type="AudioStreamPlayer" parent="." unique_id=1180400495]
 stream = ExtResource("95_jp4rs")
