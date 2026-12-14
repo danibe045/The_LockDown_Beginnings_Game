@@ -33,6 +33,11 @@ func _ready() -> void:
 	var pause_menu := preload("res://PauseMenu.tscn").instantiate()
 	pause_menu.player = $World/Player
 	add_child(pause_menu)
+
+	# Pintu airlock membawa pemain ke Chapter 2 (kalau belum diatur di inspector)
+	var airlock := get_node_or_null("World/BlastDoorAirlock")
+	if airlock and airlock.get("next_scene_path") == "":
+		airlock.set("next_scene_path", SaveData.scene_for(2))
 	Events.door_unlocked.connect(func(): _door_unlocked = true)
 	ambient.color = DARK
 	emergency.visible = true

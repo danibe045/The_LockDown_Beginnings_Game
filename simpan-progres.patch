@@ -1,0 +1,185 @@
+diff --git a/loading_screen.gd b/loading_screen.gd
+index e33b8ec..73b4423 100644
+--- a/loading_screen.gd
++++ b/loading_screen.gd
+@@ -1,6 +1,7 @@
+ extends Control
+ 
+-const TARGET_SCENE = "res://lab.tscn"
++const DEFAULT_SCENE = "res://lab.tscn"
++var target_scene: String = SaveData.pending_scene if SaveData.pending_scene != "" else DEFAULT_SCENE
+ const MIN_TIME = 2.0  # detik, supaya loading tidak cuma berkedip
+ 
+ @onready var progress_bar: ProgressBar = $ProgressBar
+@@ -11,12 +12,12 @@ var shown := 0.0
+ 
+ func _ready():
+ 	progress_bar.value = 0
+-	ResourceLoader.load_threaded_request(TARGET_SCENE)
++	ResourceLoader.load_threaded_request(target_scene)
+ 
+ func _process(delta):
+ 	elapsed += delta
+ 	var progress = []
+-	var status = ResourceLoader.load_threaded_get_status(TARGET_SCENE, progress)
++	var status = ResourceLoader.load_threaded_get_status(target_scene, progress)
+ 
+ 	match status:
+ 		ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+@@ -34,4 +35,5 @@ func _process(delta):
+ 
+ 	if progress_bar.value >= 100.0 and status == ResourceLoader.THREAD_LOAD_LOADED:
+ 		set_process(false)
+-		get_tree().change_scene_to_packed(ResourceLoader.load_threaded_get(TARGET_SCENE))
++		SaveData.pending_scene = ""
++		get_tree().change_scene_to_packed(ResourceLoader.load_threaded_get(target_scene))
+diff --git a/main_menu.gd b/main_menu.gd
+index 689e655..4e46200 100644
+--- a/main_menu.gd
++++ b/main_menu.gd
+@@ -8,6 +8,8 @@ const DARK_HOVER := Color("0a2a40")
+ @onready var settings_btn: Button = $VBoxContainer/SettingsButton
+ @onready var quit_btn: Button = $VBoxContainer/QuitButton
+ 
++var continue_btn: Button = null   # hanya ada kalau sudah ada progres tersimpan
++
+ @onready var confirm: Control = $ConfirmQuit
+ @onready var yes_btn: Button = $ConfirmQuit/Panel/VBoxContainer/HBoxContainer/YesButton
+ @onready var no_btn: Button = $ConfirmQuit/Panel/VBoxContainer/HBoxContainer/NoButton
+@@ -27,8 +29,10 @@ func _ready():
+ 	yes_btn.pressed.connect(func(): get_tree().quit())
+ 	no_btn.pressed.connect(_close_confirm)
+ 
++	_setup_continue_button()
++
+ 	confirm.hide()
+-	start_btn.grab_focus()
++	(continue_btn if continue_btn else start_btn).grab_focus()
+ 
+ 	# fade-in dari hitam
+ 	var black = ColorRect.new()
+@@ -59,7 +63,23 @@ func _unhandled_input(event):
+ 
+ # ---------- Menu ----------
+ 
++func _setup_continue_button():
++	var chapter := SaveData.get_chapter()
++	if chapter < 2:
++		return
++	continue_btn = Button.new()
++	continue_btn.text = "Lanjutkan (Ch. %d)" % chapter
++	_style_neon(continue_btn)
++	continue_btn.pressed.connect(_on_continue_pressed)
++	$VBoxContainer.add_child(continue_btn)
++	$VBoxContainer.move_child(continue_btn, 0)
++
++func _on_continue_pressed():
++	SaveData.pending_scene = SaveData.scene_for(SaveData.get_chapter())
++	get_tree().change_scene_to_file("res://LoadingScreen.tscn")
++
+ func _on_start_pressed():
++	SaveData.pending_scene = ""   # Mulai = dari Chapter 1 (progres tersimpan tidak dihapus)
+ 	get_tree().change_scene_to_file("res://LoadingScreen.tscn")
+ 
+ func _on_settings_pressed():
+@@ -72,8 +92,9 @@ func _on_settings_pressed():
+ 
+ func _set_menu_focus(on: bool):
+ 	var mode = Control.FOCUS_ALL if on else Control.FOCUS_NONE
+-	for b in [start_btn, settings_btn, quit_btn]:
+-		b.focus_mode = mode
++	for b in [start_btn, settings_btn, quit_btn, continue_btn]:
++		if b:
++			b.focus_mode = mode
+ 
+ # ---------- Gaya neon ----------
+ 
+diff --git a/save_data.gd b/save_data.gd
+new file mode 100644
+index 0000000..7c20d0a
+--- /dev/null
++++ b/save_data.gd
+@@ -0,0 +1,41 @@
++class_name SaveData
++# Menyimpan progres chapter tertinggi yang pernah dicapai pemain.
++# File: user://save.cfg  (di Windows: %APPDATA%\Godot\app_userdata\<nama project>\)
++#
++# Dipanggil dari tiap chapter saat dimulai:  SaveData.reach_chapter(2)
++# Menu utama memakai get_chapter() untuk menampilkan tombol "Lanjutkan".
++
++const PATH := "user://save.cfg"
++
++# Scene awal tiap chapter. Tambahkan baris baru di sini saat ada Chapter 4+.
++const CHAPTER_SCENES := {
++	1: "res://lab.tscn",
++	2: "res://Chapter2.tscn",
++	3: "res://Chapter3.tscn",
++}
++
++# Scene yang harus dimuat LoadingScreen (kosong = mulai dari Chapter 1).
++static var pending_scene := ""
++
++# Chapter tertinggi yang pernah dicapai (0 = belum ada progres tersimpan).
++static func get_chapter() -> int:
++	var cfg := ConfigFile.new()
++	if cfg.load(PATH) != OK:
++		return 0
++	return clampi(int(cfg.get_value("progress", "chapter", 0)), 0, CHAPTER_SCENES.size())
++
++static func scene_for(chapter: int) -> String:
++	return CHAPTER_SCENES.get(chapter, CHAPTER_SCENES[1])
++
++# Catat bahwa pemain mencapai chapter ini. Tidak pernah menurunkan progres.
++static func reach_chapter(chapter: int) -> void:
++	if chapter <= get_chapter():
++		return
++	var cfg := ConfigFile.new()
++	cfg.load(PATH)   # pertahankan isi lain kalau file sudah ada
++	cfg.set_value("progress", "chapter", chapter)
++	cfg.save(PATH)
++
++static func clear() -> void:
++	if FileAccess.file_exists(PATH):
++		DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))
+diff --git a/scripts/Chapter2Controller.gd b/scripts/Chapter2Controller.gd
+index f78f699..7d10f81 100644
+--- a/scripts/Chapter2Controller.gd
++++ b/scripts/Chapter2Controller.gd
+@@ -53,6 +53,8 @@ func _ready() -> void:
+ 	pause_menu.player = player
+ 	add_child(pause_menu)
+ 
++	SaveData.reach_chapter(2)
++
+ 	player.interacted_with.connect(_on_player_interact)
+ 	routing_ui.puzzle_solved.connect(_on_routing_puzzle_solved)
+ 	routing_ui.puzzle_closed.connect(func(): player.can_move = true)
+diff --git a/scripts/Chapter3Controller.gd b/scripts/Chapter3Controller.gd
+index faf4b50..34378da 100644
+--- a/scripts/Chapter3Controller.gd
++++ b/scripts/Chapter3Controller.gd
+@@ -66,6 +66,8 @@ func _ready() -> void:
+ 	pause_menu.player = player
+ 	add_child(pause_menu)
+ 
++	SaveData.reach_chapter(3)
++
+ 	player.interacted_with.connect(_on_player_interact)
+ 	patrol_cam.player_spotted.connect(_on_player_spotted)
+ 	patrol_drone.player_spotted.connect(_on_player_spotted)
+diff --git a/scripts/lab.gd b/scripts/lab.gd
+index 39f6322..4d06546 100644
+--- a/scripts/lab.gd
++++ b/scripts/lab.gd
+@@ -33,6 +33,11 @@ func _ready() -> void:
+ 	var pause_menu := preload("res://PauseMenu.tscn").instantiate()
+ 	pause_menu.player = $World/Player
+ 	add_child(pause_menu)
++
++	# Pintu airlock membawa pemain ke Chapter 2 (kalau belum diatur di inspector)
++	var airlock := get_node_or_null("World/BlastDoorAirlock")
++	if airlock and airlock.get("next_scene_path") == "":
++		airlock.set("next_scene_path", SaveData.scene_for(2))
+ 	Events.door_unlocked.connect(func(): _door_unlocked = true)
+ 	ambient.color = DARK
+ 	emergency.visible = true

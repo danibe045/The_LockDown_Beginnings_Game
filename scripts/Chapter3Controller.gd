@@ -66,6 +66,8 @@ func _ready() -> void:
 	pause_menu.player = player
 	add_child(pause_menu)
 
+	SaveData.reach_chapter(3)
+
 	player.interacted_with.connect(_on_player_interact)
 	patrol_cam.player_spotted.connect(_on_player_spotted)
 	patrol_drone.player_spotted.connect(_on_player_spotted)

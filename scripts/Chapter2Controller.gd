@@ -53,6 +53,8 @@ func _ready() -> void:
 	pause_menu.player = player
 	add_child(pause_menu)
 
+	SaveData.reach_chapter(2)
+
 	player.interacted_with.connect(_on_player_interact)
 	routing_ui.puzzle_solved.connect(_on_routing_puzzle_solved)
 	routing_ui.puzzle_closed.connect(func(): player.can_move = true)

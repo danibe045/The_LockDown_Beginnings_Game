@@ -8,9 +8,16 @@ const DARK_HOVER := Color("0a2a40")
 @onready var settings_btn: Button = $VBoxContainer/SettingsButton
 @onready var quit_btn: Button = $VBoxContainer/QuitButton
 
+var continue_btn: Button = null   # hanya ada kalau sudah ada progres tersimpan
+var restart_btn: Button = null    # "Mulai Lagi" (hapus progres), juga hanya kalau ada progres
+
 @onready var confirm: Control = $ConfirmQuit
 @onready var yes_btn: Button = $ConfirmQuit/Panel/VBoxContainer/HBoxContainer/YesButton
 @onready var no_btn: Button = $ConfirmQuit/Panel/VBoxContainer/HBoxContainer/NoButton
+@onready var confirm_label: Label = $ConfirmQuit/Panel/VBoxContainer/Label
+
+var _confirm_action: Callable = func(): get_tree().quit()
+var _confirm_origin: Button = null   # tombol yang kembali difokuskan saat popup ditutup
 
 func _ready():
 	for b in [start_btn, settings_btn, quit_btn, yes_btn, no_btn]:
@@ -24,11 +31,13 @@ func _ready():
 
 	start_btn.pressed.connect(_on_start_pressed)
 	quit_btn.pressed.connect(_on_quit_pressed)
-	yes_btn.pressed.connect(func(): get_tree().quit())
+	yes_btn.pressed.connect(func(): _confirm_action.call())
 	no_btn.pressed.connect(_close_confirm)
 
+	_setup_continue_button()
+
 	confirm.hide()
-	start_btn.grab_focus()
+	(continue_btn if continue_btn else start_btn).grab_focus()
 
 	# fade-in dari hitam
 	var black = ColorRect.new()
@@ -41,6 +50,20 @@ func _ready():
 # ---------- Popup keluar ----------
 
 func _on_quit_pressed():
+	_open_confirm("Keluar dari game?", func(): get_tree().quit(), quit_btn)
+
+func _on_restart_pressed():
+	_open_confirm("Hapus progres dan\nmulai dari awal?", _restart_game, restart_btn)
+
+func _restart_game():
+	SaveData.clear()
+	SaveData.pending_scene = ""
+	get_tree().change_scene_to_file("res://LoadingScreen.tscn")
+
+func _open_confirm(text: String, action: Callable, origin: Button):
+	confirm_label.text = text
+	_confirm_action = action
+	_confirm_origin = origin
 	_set_menu_focus(false)
 	confirm.modulate.a = 0.0
 	confirm.show()
@@ -50,7 +73,7 @@ func _on_quit_pressed():
 func _close_confirm():
 	confirm.hide()
 	_set_menu_focus(true)
-	quit_btn.grab_focus()
+	(_confirm_origin if _confirm_origin else quit_btn).grab_focus()
 
 func _unhandled_input(event):
 	if confirm.visible and event.is_action_pressed("ui_cancel"):
@@ -59,7 +82,30 @@ func _unhandled_input(event):
 
 # ---------- Menu ----------
 
+func _setup_continue_button():
+	var chapter := SaveData.get_chapter()
+	if chapter < 2:
+		return
+	continue_btn = Button.new()
+	continue_btn.text = "Lanjutkan (Ch. %d)" % chapter
+	_style_neon(continue_btn)
+	continue_btn.pressed.connect(_on_continue_pressed)
+	$VBoxContainer.add_child(continue_btn)
+	$VBoxContainer.move_child(continue_btn, 0)
+
+	restart_btn = Button.new()
+	restart_btn.text = "Mulai Lagi"
+	_style_neon(restart_btn)
+	restart_btn.pressed.connect(_on_restart_pressed)
+	$VBoxContainer.add_child(restart_btn)
+	$VBoxContainer.move_child(restart_btn, start_btn.get_index() + 1)
+
+func _on_continue_pressed():
+	SaveData.pending_scene = SaveData.scene_for(SaveData.get_chapter())
+	get_tree().change_scene_to_file("res://LoadingScreen.tscn")
+
 func _on_start_pressed():
+	SaveData.pending_scene = ""   # Mulai = dari Chapter 1 (progres tersimpan tidak dihapus)
 	get_tree().change_scene_to_file("res://LoadingScreen.tscn")
 
 func _on_settings_pressed():
@@ -72,8 +118,9 @@ func _on_settings_pressed():
 
 func _set_menu_focus(on: bool):
 	var mode = Control.FOCUS_ALL if on else Control.FOCUS_NONE
-	for b in [start_btn, settings_btn, quit_btn]:
-		b.focus_mode = mode
+	for b in [start_btn, settings_btn, quit_btn, continue_btn, restart_btn]:
+		if b:
+			b.focus_mode = mode
 
 # ---------- Gaya neon ----------
 
